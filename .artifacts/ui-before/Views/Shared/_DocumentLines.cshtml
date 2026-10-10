@@ -1,0 +1,2 @@
+@model MaterialDocument
+<h2>البنود</h2><div class="table-responsive"><table class="table mb-0"><thead><tr><th>المادة</th><th>كجم</th><th>السعر</th><th>القيمة ج.م</th><th>دفعات البيع</th></tr></thead><tbody>@foreach(var l in Model.Lines){<tr><td>@l.Item.Name</td><td>@l.Quantity</td><td>@l.UnitPrice</td><td>@l.Total.ToString("N2")</td><td>@foreach(var a in l.Allocations){<p><a href="/Inventory/Details/@a.BatchId">@a.Batch.Number</a> · @a.Quantity كجم</p>}</td></tr>}</tbody></table></div>

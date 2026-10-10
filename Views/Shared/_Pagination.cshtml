@@ -1,0 +1,3 @@
+@{int page=ViewBag.Page??1;var values=Context.Request.Query.ToDictionary(x=>x.Key,x=>x.Value.ToString());string Link(int p){values["page"]=p.ToString();return Context.Request.Path+"?"+string.Join("&",values.Select(x=>Uri.EscapeDataString(x.Key)+"="+Uri.EscapeDataString(x.Value)));}}
+<div class="toolbar">@if(page>1){<a href="@Link(page-1)" class="btn btn-light">السابق</a>}<span>صفحة @(page)</span><a href="@Link(page+1)" class="btn btn-light">التالي</a></div>
+

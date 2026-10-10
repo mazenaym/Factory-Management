@@ -1,0 +1,20 @@
+@model CreateAssociationViewModel
+@{ViewData["Title"]="جمعية جديدة";}
+<h1>جمعية جديدة</h1>
+<form method="post" class="panel compact-form">
+<div asp-validation-summary="All"></div>
+<label asp-for="Date">بداية الجمعية</label>
+<input asp-for="Date" type="date" class="form-control" />
+<label asp-for="Name">اسم الجمعية</label>
+<input asp-for="Name" type="text" class="form-control" required/>
+<label asp-for="Amount">القسط الشهري ج.م</label>
+<input asp-for="Amount" type="number" class="form-control" step=".01" min=".01" required/>
+<label asp-for="Months">عدد الأدوار / الشهور</label>
+<input asp-for="Months" type="number" class="form-control" min="1" max="120"/>
+<label asp-for="PayoutTurn">دوري الكام؟</label>
+<input asp-for="PayoutTurn" type="number" class="form-control" min="1"/>
+<label asp-for="PaymentDay">يوم الدفع الشهري</label>
+<input asp-for="PaymentDay" type="number" class="form-control" min="1" max="31"/>
+
+<button class="btn btn-primary mt-4">حفظ الجمعية</button>
+</form>

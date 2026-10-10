@@ -1,0 +1,10 @@
+@model EditExpenseCategoryViewModel
+@{ViewData["Title"]="إضافة / تعديل فئات المصروفات";}
+<h1>إضافة / تعديل فئات المصروفات</h1>
+<form method="post" class="panel">
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"/>
+<label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/>
+<button class="btn btn-primary mt-4">حفظ</button>
+</form>

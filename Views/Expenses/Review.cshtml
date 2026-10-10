@@ -1,0 +1,7 @@
+@model ReviewExpenseViewModel
+@{ ViewData["Title"]="مراجعة تصنيف مصروف تاريخي"; }
+<div class="page-heading"><div><h1>مراجعة تصنيف مصروف تاريخي</h1></div></div><p class="notice">المبلغ والتاريخ والوصف الأصلي تبقى محفوظة. المراجعة سجل منفصل باسم المراجع وسببه؛ لا تزيد المخزون أو تنشئ مصروفاً آخر.</p>
+<p>مصروف @Model.Id · @Model.Expense?.Description · @Model.Expense?.Amount.ToDisplayNumber() ج.م</p>
+<form method="post" class="panel"><div asp-validation-summary="All"></div><input asp-for="RequestKey" type="hidden"/><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+<partial name="_TreatmentFields" model="@(new CreateExpenseViewModel { AccountingTreatment=Model.AccountingTreatment, DocumentId=Model.DocumentId, InventoryBatchId=Model.InventoryBatchId, Reference=Model.Reference, ConfirmIncludedInOperationCost=Model.ConfirmIncludedInOperationCost })"/>
+<label asp-for="Reason">سبب التصنيف ودليل المراجعة</label><textarea asp-for="Reason" class="form-control" required maxlength="1000"></textarea><button class="btn btn-primary mt-3">اعتماد مراجعة التصنيف</button><a href="/Expenses/Details/@Model.Id">رجوع</a></form>

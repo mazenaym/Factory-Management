@@ -1,0 +1,3 @@
+@model List<MaterialDocument>
+@{ViewData["Title"]="الصادر";}
+<div class="page-heading"><div><h1>الصادر</h1><p>سجّل المبيعات وتابع الكميات والتحصيلات</p></div><div class="actions"><a asp-action="Create" class="btn btn-primary">+ إضافة الصادر</a></div></div><form method="get" class="toolbar"><input name="q" value="@Context.Request.Query["q"]" placeholder="رقم المستند أو الطرف" aria-label="بحث برقم المستند أو الطرف" class="form-control"/><input name="from" type="date" value="@Context.Request.Query["from"]" class="form-control" aria-label="من"/><input name="to" type="date" value="@Context.Request.Query["to"]" class="form-control" aria-label="إلى"/><button class="btn btn-outline-secondary">بحث</button></form><partial name="_DocumentList" model="Model"/>

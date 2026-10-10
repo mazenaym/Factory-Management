@@ -1,0 +1,24 @@
+@model CreateExpenseViewModel
+@using PlasticFactoryManagement.Services
+<label asp-for="AccountingTreatment">المعالجة المحاسبية (مختلفة عن فئة المصروف)</label>
+<select asp-for="AccountingTreatment" class="form-select" required><option value="">اختر المعالجة</option>@foreach(var treatment in Enum.GetValues<ExpenseAccountingTreatment>()){<option value="@treatment">@ExpenseClassificationService.Label(treatment)</option>}</select>
+<div id="direct-expense-fields">
+    <p class="notice">المصروف المباشر يوثق مبلغاً داخل تكلفة التشغيل بالفعل، ولا يضيف رسملة جديدة. لا تسجل نفس المصروف بمرجع مختلف. مبلغ غير داخل التشغيل يحتاج مسار تصحيح تكلفة معتمداً.</p>
+    <label asp-for="DocumentId">عملية الفرز / التصنيع</label><select asp-for="DocumentId" class="form-select"><option value="">اختر العملية</option>@foreach(MaterialDocument operation in ViewBag.Documents){<option value="@operation.Id">@operation.Number · @operation.Date · تكلفة تشغيل @operation.DirectCost.ToDisplayNumber()</option>}</select>
+    <label asp-for="InventoryBatchId">دفعة من مدخلات / مخرجات العملية (اختياري)</label><select asp-for="InventoryBatchId" class="form-select"><option value="">بدون دفعة محددة</option>@foreach(InventoryBatch batch in ViewBag.CostBatches){<option value="@batch.Id">@batch.Number · @batch.Item.Name</option>}</select>
+    <label><input asp-for="ConfirmIncludedInOperationCost"/> أؤكد أن هذا المبلغ داخل تكلفة العملية المسجلة بالفعل وليس إضافة أو نسخة مكررة</label>
+</div>
+<label asp-for="Reference">المرجع (مطلوب وثابت للمصروف المباشر)</label><input asp-for="Reference" class="form-control"/>
+<p class="muted">مصروف التصنيع العام يبقى غير موزع دون سياسة معتمدة. مصروف الفترة لا يزيد المخزون. للمباشر: مرجع حتى 100 حرف ومبلغ ضمن تكلفة التشغيل غير الموثقة.</p>
+<script>
+(()=>{const treatment=document.getElementById('AccountingTreatment'), fields=document.getElementById('direct-expense-fields');
+const operation=document.getElementById('DocumentId'), batch=document.getElementById('InventoryBatchId'), confirm=document.getElementById('ConfirmIncludedInOperationCost');
+const reference=document.getElementById('Reference');
+const relations=@Html.Raw(System.Text.Json.JsonSerializer.Serialize((Dictionary<int,int[]>)ViewBag.BatchOperationMap));
+function batches(){for(const option of batch.options){if(!option.value)continue; const relevant=(relations[option.value]||[]).includes(Number(operation.value));option.hidden=!relevant;option.disabled=!relevant;}
+if(batch.selectedOptions[0]?.disabled)batch.value='';}
+function update(){const direct=treatment.value==='DirectProduction'||treatment.value==='1';fields.hidden=!direct;
+operation.disabled=batch.disabled=confirm.disabled=!direct;operation.required=confirm.required=reference.required=direct;
+if(!direct){operation.value='';batch.value='';confirm.checked=false;} batches();}
+operation.addEventListener('change',batches);treatment.addEventListener('change',update); update();})();
+</script>

@@ -1,0 +1,20 @@
+@model CreateChequeViewModel
+@{ViewData["Title"]="تسجيل الشيكات";}
+<div class="page-heading"><div><h1>تسجيل الشيكات</h1></div></div>
+<form method="post" class="panel">
+<div asp-validation-summary="All"></div>
+<label asp-for="Date">التاريخ</label>
+<input asp-for="Date" type="date" class="form-control" />
+<label asp-for="Amount">المبلغ ج.م</label>
+<input asp-for="Amount" type="number" class="form-control" step=".01" min=".01" required/>
+<label asp-for="PartyId">الطرف (عميل = وارد، مورد = صادر)</label>
+<select asp-for="PartyId" class="form-select" required><option value="">اختر</option>@foreach(Party choice in ViewBag.Parties){<option value="@choice.Id">@choice.Name</option>}</select>
+<label asp-for="Reference">رقم الشيك</label>
+<input asp-for="Reference" type="text" class="form-control" required/>
+<label asp-for="Bank">البنك</label>
+<input asp-for="Bank" type="text" class="form-control" required/>
+<label asp-for="DueDate">تاريخ الاستحقاق</label>
+<input asp-for="DueDate" type="date" class="form-control" />
+<p class="notice mt-3">تسجيل الشيك لا يغير الرصيد؛ يتم السداد عند تأكيد الصرف فقط.</p><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<button class="btn btn-primary mt-4">حفظ</button>
+</form>

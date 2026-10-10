@@ -1,0 +1,10 @@
+{
+  "description": "Streamline operations for plastic recycling factories in Egypt with an intuitive management system that simplifies purchases, production, sales, and financial tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

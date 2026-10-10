@@ -1,0 +1,17 @@
+@model EditItemViewModel
+@{ViewData["Title"]="إضافة / تعديل المواد";}
+<div class="page-heading"><div><h1>إضافة / تعديل المواد</h1></div></div>
+<form method="post" class="panel">
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"/><input asp-for="OriginalRowVersion" type="hidden"/>
+<label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/>
+<label asp-for="Code">الكود</label>
+<input asp-for="Code" type="text" class="form-control" required/>
+<label asp-for="Category">الفئة</label>
+<input asp-for="Category" type="text" class="form-control" />
+<label>المرحلة</label><select asp-for="Stage" class="form-select">@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s">@Labels.Name(s)</option>}</select><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
+@if(Model.Id != 0){<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-light mt-4">فتح أحدث نسخة</a>}
+</form>
+

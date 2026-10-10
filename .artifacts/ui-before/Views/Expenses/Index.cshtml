@@ -1,0 +1,5 @@
+@model ReportPageViewModel
+@{ViewData["Title"]=Model.Title;ViewBag.Page=Model.Page;}
+<h1>@Model.Title</h1><div class="toolbar"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a><a href="/Reports?type=@Model.Type" class="btn btn-light">التقرير والفلاتر</a></div>
+@foreach(var notice in Model.Notices){<p class="notice">@notice</p>}
+<partial name="_ReportTable" model="Model"/><partial name="_Pagination"/>

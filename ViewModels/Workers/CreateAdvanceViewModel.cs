@@ -1,0 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace PlasticFactoryManagement.ViewModels.Workers;
+public class CreateAdvanceViewModel
+{
+    [Microsoft.AspNetCore.Mvc.ModelBinding.BindRequired]
+    public Guid RequestKey { get; set; } = Guid.NewGuid();
+    public DateOnly Date { get; set; } = BusinessClock.Today;
+    public string Notes { get; set; } = "";
+    public int WorkerId { get; set; }
+    public decimal Amount { get; set; }
+}
+

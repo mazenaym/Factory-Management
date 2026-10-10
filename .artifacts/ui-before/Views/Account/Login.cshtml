@@ -1,0 +1,54 @@
+@model LoginViewModel
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "تسجيل الدخول";
+}
+<div class="login-shell">
+    <section class="login-intro" aria-labelledby="intro-title">
+        <a class="login-brand" asp-controller="Home" asp-action="Index">
+            <span class="login-brand-mark" aria-hidden="true">♻</span>
+            <span>دفتر المصنع<small>كل شغل اليوم، في مكان واحد</small></span>
+        </a>
+        <div class="login-intro-content">
+            <span class="login-eyebrow">إدارة المصنع، ببساطة</span>
+            <h2 id="intro-title">دفتر واضح.<br /> ويوم عمل أسهل.</h2>
+            <p>تابع حركة المخزون والحسابات وفريق العمل من مكان واحد، وابدأ يومك بصورة أوضح.</p>
+            <ul class="login-features">
+                <li><span aria-hidden="true">↓↑</span><div><strong>الوارد والصادر</strong><small>متابعة المشتريات والمبيعات وحركة المخزون</small></div></li>
+                <li><span aria-hidden="true">◫</span><div><strong>الحسابات والمصروفات</strong><small>صورة واضحة للمدفوعات والأرصدة</small></div></li>
+                <li><span aria-hidden="true">✓</span><div><strong>الحضور والأجور</strong><small>تنظيم يوم العمل ومتابعة مستحقات العمال</small></div></li>
+            </ul>
+        </div>
+        <p class="login-intro-footer">تفاصيل أقل تشتتًا. متابعة أكثر وضوحًا.</p>
+    </section>
+    <section class="login-form-section" aria-labelledby="login-title">
+        <div class="login-form-content">
+            <span class="login-welcome">أهلًا بعودتك</span>
+            <h1 id="login-title">تسجيل الدخول</h1>
+            <p class="login-description">أدخل بيانات حسابك لمتابعة العمل اليومي.</p>
+            <form asp-controller="Account" asp-action="Login" method="post" class="login-form">
+                <div asp-validation-summary="ModelOnly" class="login-errors" role="alert"></div>
+                <div class="login-field">
+                    <label asp-for="Email">البريد الإلكتروني</label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" dir="ltr" placeholder="name@example.com" aria-describedby="email-error" spellcheck="false" autocapitalize="none" />
+                    <span asp-validation-for="Email" id="email-error" class="login-field-error"></span>
+                </div>
+                <div class="login-field">
+                    <label asp-for="Password">كلمة المرور</label>
+                    <div class="login-password">
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" dir="ltr" placeholder="أدخل كلمة المرور" aria-describedby="password-error" />
+                        <button type="button" class="login-password-toggle" aria-controls="Password" aria-pressed="false" aria-label="إظهار كلمة المرور" hidden>إظهار</button>
+                    </div>
+                    <span asp-validation-for="Password" id="password-error" class="login-field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary login-submit">تسجيل الدخول <span aria-hidden="true">←</span></button>
+            </form>
+            <p class="login-help">تحتاج مساعدة في الدخول؟ تواصل مع مسؤول النظام.</p>
+        </div>
+        <footer class="login-form-footer">دفتر المصنع <span aria-hidden="true">·</span> نظام إدارة العمل اليومي</footer>
+    </section>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}

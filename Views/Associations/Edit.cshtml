@@ -1,0 +1,12 @@
+@model EditAssociationViewModel
+@{ViewData["Title"]="تعديل الجمعية";}
+<div class="page-heading"><div><span class="eyebrow">الجمعيات</span><h1>تعديل الجمعية</h1></div><a href="/Associations?focusId=@Model.Id">رجوع للجمعية ←</a></div>
+<form method="post" class="panel compact-form"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+<label asp-for="Name">اسم الجمعية</label><input asp-for="Name" class="form-control" required maxlength="160"/>
+<div class="form-grid"><div><label asp-for="MonthlyAmount">قيمة القسط المعتادة ج.م</label><input asp-for="MonthlyAmount" type="number" step=".01" min=".01" class="form-control" required/></div><div><label asp-for="PaymentDay">يوم الدفع المعتاد</label><input asp-for="PaymentDay" type="number" min="1" max="31" class="form-control" required/></div></div>
+<label asp-for="Start">بداية الجمعية</label><input asp-for="Start" type="date" class="form-control" required/>
+<div class="form-grid"><div><label asp-for="Months">عدد الأدوار</label><input asp-for="Months" type="number" min="1" max="120" class="form-control" required/></div><div><label asp-for="PayoutTurn">دوري الكام؟</label><input asp-for="PayoutTurn" type="number" min="1" max="120" class="form-control" required/></div></div>
+<label class="attendance-choice mt-3"><input asp-for="ApplyToUnpaid"/> طبّق المبلغ والمواعيد الجديدة على الأقساط اللي ما اتدفعش منها شيء</label>
+<p class="muted mt-2">من غير الاختيار ده، الأقساط الحالية تفضل بمبالغها ومواعيدها. الأقساط المدفوعة أو الجزئية لا تتغير هنا؛ تقدر تعدل كل قسط لوحده.</p>
+<details><summary>لو هتغير عدد الأدوار</summary><p>زيادة المدة تضيف أدوار جديدة. تقليلها ينقل الأدوار الزائدة غير المدفوعة للمحذوفات. الأدوار المحذوفة قبل كده لا ترجع تلقائياً؛ استرجعها من المحذوفات بعد زيادة المدة.</p></details>
+<div class="form-footer"><button class="btn btn-primary">حفظ التعديلات</button><a href="/Associations/Edit/@Model.Id">تحديث البيانات</a></div></form>

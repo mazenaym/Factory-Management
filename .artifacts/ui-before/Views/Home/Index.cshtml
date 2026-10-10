@@ -1,0 +1,26 @@
+@model PlasticFactoryManagement.ViewModels.Dashboard.DailyDashboardViewModel
+@{ViewData["Title"]="الرئيسية"; var today=BusinessClock.Today; var m=Model.Metrics;}
+<div class="page-heading"><div><span class="eyebrow">دفتر يومك</span><h1>أهلاً، نبدأ شغل اليوم</h1><p class="muted">الوارد والتشغيل والحسابات… كل شيء من هنا.</p></div><span class="date-chip">@today.ToString("yyyy/MM/dd")</span></div>
+<div class="quick-actions">
+<a href="/Purchases/Create"><span aria-hidden="true">↓</span><strong>+ إضافة وارد</strong><small>نقلة جديدة أو شراء خام</small></a>
+<a href="/Operations"><span aria-hidden="true">↻</span><strong>+ تشغيل دفعة</strong><small>فرز، كسارة أو خرازة</small></a>
+<a href="/Sales/Create"><span aria-hidden="true">↑</span><strong>+ إضافة صادر</strong><small>بيع وتحصيل في خطوة</small></a>
+<a href="/Expenses/Create"><span aria-hidden="true">−</span><strong>+ تسجيل مصروف</strong><small>سجل مصروفك بسرعة</small></a>
+<a href="/Payments/Pay"><span aria-hidden="true">↔</span><strong>+ تحصيل / سداد</strong><small>قبض من عميل أو دفع لمورد</small></a>
+</div>
+<div class="section-heading"><h2>@(Model.From==today && Model.To==today?"اليوم":"ملخص الفترة")</h2><div class="period-links"><a href="/">اليوم</a><a href="/?from=@today.AddDays(-6).ToString("yyyy-MM-dd")&to=@today.ToString("yyyy-MM-dd")">٧ أيام</a><a href="/?from=@(new DateOnly(today.Year,today.Month,1).ToString("yyyy-MM-dd"))&to=@today.ToString("yyyy-MM-dd")">الشهر</a><details><summary>فترة أخرى</summary><form class="toolbar" method="get"><input name="from" aria-label="من" type="date" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/><input name="to" aria-label="إلى" type="date" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/><button class="btn btn-primary">عرض</button></form></details></div></div>
+<div class="metrics daily-metrics">
+@foreach(var key in new[]{"قيمة المشتريات","قيمة المبيعات","المصروفات","التحصيلات"}){<div class="metric"><span>@key.Replace("قيمة ","")</span><strong>@m[key].ToString("N2") <small>ج.م</small></strong></div>}
+</div>
+<div class="dashboard-grid">
+<section class="panel"><div class="section-heading"><h2>الحسابات الآن</h2><a href="/Accounts">كل الحسابات ←</a></div><div class="balance-pair"><a href="/Accounts"><span>لينا عند العملاء</span><strong>@m["مستحق على العملاء"].ToString("N2")</strong><small>ج.م · صافي الرصيد</small></a><a href="/Accounts?tab=suppliers"><span>علينا للموردين</span><strong>@m["مستحق للموردين"].ToString("N2")</strong><small>ج.م · صافي الرصيد</small></a></div></section>
+<section class="panel"><div class="section-heading"><h2>المخزون الآن</h2><a href="/Inventory">عرض المخزون ←</a></div><div class="stock-total">@m["المخزون الحالي كجم"].ToString("N3") <small>كجم</small></div><div class="stock-list">@foreach(var s in Model.Stock){<a href="/Inventory?itemId=@s.ItemId"><span>@s.Name</span><strong>@s.Quantity.ToString("N3") <small>كجم</small></strong></a>}@if(Model.Stock.Count==0){<p class="muted">لا يوجد مخزون بعد. ابدأ بإضافة وارد.</p>}</div></section>
+<section class="panel"><div class="section-heading"><h2>محتاج متابعة</h2><span class="status-badge">القادم خلال ٧ أيام والمتأخر</span></div>
+@foreach(var c in Model.Cheques){<a class="activity-row" href="/Cheques?focusId=@c.Id#cheque-@c.Id"><span class="alert-dot"></span><span>شيك @c.Amount.ToString("N2") ج.م <small>@c.Party.Name · @c.DueDate.ToString("dd/MM") · @(c.DueDate<today?"متأخر":"قريب")</small></span><span>←</span></a>}
+@foreach(var i in Model.Installments){<a class="activity-row" href="/Associations?focusId=@i.SavingAssociationId#association-@i.SavingAssociationId"><span class="alert-dot"></span><span>@i.SavingAssociation.Name · @((i.Amount-i.Payments.Where(p => p.Correction == null).Sum(p => p.Amount)).ToString("N2")) ج.م <small>مستحق @i.DueDate.ToString("dd/MM")</small></span><span>←</span></a>}
+@if(Model.Cheques.Count==0 && Model.Installments.Count==0){<p class="empty-state">✓ لا توجد شيكات أو أقساط مستحقة قريباً.</p>}
+<h3 class="mt-3">أكبر المديونيات الحالية</h3>@foreach(var p in Model.Debts.Take(3)){<a class="activity-row" href="/@(p.Kind==PartyKind.Customer?"Customers":"Suppliers")/Details/@p.Id"><span>@p.Name <small>@(p.Kind==PartyKind.Customer?"لينا عنده":"له عندنا")</small></span><strong>@p.Balance.ToString("N2")</strong></a>}</section>
+<section class="panel"><div class="section-heading"><h2>آخر التعاملات</h2><span class="muted">للفترة المختارة</span></div>@foreach(var activity in Model.Recent){<a class="activity-row" href="@activity.Url"><span class="activity-icon">@activity.Icon</span><span>@activity.Title · @activity.Detail<small>@activity.Date</small></span><strong>@activity.Amount.ToString("N2") <small>ج.م</small></strong></a>}@if(Model.Recent.Count==0){<p class="empty-state">لا توجد تعاملات في الفترة المختارة.</p>}</section>
+</div>
+<details class="panel"><summary>تفاصيل التشغيل والأجور للفترة</summary><div class="metrics mt-3">@foreach(var key in new[]{"تكاليف التشغيل","مدخلات التصنيع والفرز كجم","الناتج الجيد كجم","نسبة الناتج الجيد %","الهالك المستبعد كجم","صافي أجور الفترة","السلف المتبقية"}){<div class="metric"><span>@key</span><strong>@m[key].ToString("N2")</strong></div>}</div></details>
+

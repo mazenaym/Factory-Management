@@ -1,0 +1,40 @@
+PASS HTTP: admin@factory.local authenticates
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: RTL entry separates category and required accounting treatment
+PASS HTTP: operation and batch controls are conditional on direct treatment
+PASS HTTP: classified expense posts through MVC
+PASS HTTP: period detail retains classification and original notes
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: classified expense posts through MVC
+PASS HTTP: same classified request replays original expense
+PASS HTTP: direct detail shows included-cost evidence without extra capitalization
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: duplicate physical-cost reference rejected with useful form error
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: unrelated operation rejected server-side
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: missing required treatment cannot post expense
+PASS HTTP: /Expenses/Create renders RTL form
+PASS HTTP: classified expense posts through MVC
+PASS HTTP: shared overhead visibly remains unallocated
+PASS HTTP: all classifications leave existing inventory quantities and costs untouched
+PASS HTTP: expense list shows treatment and allocation status
+PASS HTTP: historical unknown expense stays readable and visibly flagged
+PASS HTTP: unresolved classification prevents finalized profitability with warning
+PASS HTTP: explicit historical classification review posts
+PASS HTTP: historical review leaves original expense and audit version unchanged
+PASS HTTP: separate review reason and actor evidence displayed
+PASS HTTP: controlled reversal records exact negative amount without removing original
+PASS HTTP: expense-owner@factory.local authenticates
+PASS HTTP: expense-employee@factory.local authenticates
+PASS HTTP: Owner authorized /Expenses/Create
+PASS HTTP: Employee denied /Expenses/Create
+PASS HTTP: anonymous challenged /Expenses/Create
+PASS HTTP: Owner authorized /Expenses/Details/2
+PASS HTTP: Employee denied /Expenses/Details/2
+PASS HTTP: anonymous challenged /Expenses/Details/2
+PASS HTTP: Owner authorized /Expenses/Review/4
+PASS HTTP: Employee denied /Expenses/Review/4
+PASS HTTP: anonymous challenged /Expenses/Review/4
+38 HTTP checks passed.
+Disposable expense-classification HTTP database cleanup: OK

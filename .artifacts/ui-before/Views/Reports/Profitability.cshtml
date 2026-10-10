@@ -1,0 +1,44 @@
+@model ProfitabilityReportViewModel
+@using PlasticFactoryManagement.Services
+@{ ViewData["Title"] = Model.Title; var f = Model.Filter; }
+<h1>@Model.Title</h1>
+<nav class="panel d-flex flex-wrap gap-2" aria-label="أقسام تقارير الربحية">
+    <a href="/Reports" class="btn btn-light">كل التقارير</a>
+    @foreach(var reportSection in ProfitabilityReportService.Sections){
+        <a href="@Url.Action("Profitability", new { section = reportSection.Key, from = f.From?.ToString("yyyy-MM-dd"), to = f.To?.ToString("yyyy-MM-dd") })" class="btn @(reportSection.Key == f.Section ? "btn-primary" : "btn-light")">@reportSection.Value</a>
+    }
+</nav>
+<form method="get" class="panel">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" name="section" value="@f.Section" />
+    <div class="row g-3">
+        <div class="col-md-3"><label for="from">من</label><input id="from" name="from" type="date" value="@f.From?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        <div class="col-md-3"><label for="to">إلى</label><input id="to" name="to" type="date" value="@f.To?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        @if(f.Section != "Expenses"){
+            <div class="col-md-3"><label for="itemId">المادة (الناتج المباع / المخزون)</label><select id="itemId" name="itemId" class="form-select"><option value="">كل الأصناف</option>@foreach(var item in Model.Items){<option value="@item.Id" selected="@(f.ItemId == item.Id)">@item.Name · @Labels.Name(item.Stage) · @item.Code</option>}</select></div>
+            <div class="col-md-3"><label for="stage">مرحلة المادة</label><select id="stage" name="stage" class="form-select"><option value="">كل المراحل</option>@foreach(var stage in Enum.GetValues<MaterialStage>()){<option value="@stage" selected="@(f.Stage == stage)">@Labels.Name(stage)</option>}</select></div>
+            <div class="col-md-3"><label for="supplierId">مورد دفعة المصدر</label><select id="supplierId" name="supplierId" class="form-select"><option value="">كل المصادر، بما فيها الافتتاح</option>@foreach(var supplier in Model.Suppliers){<option value="@supplier.Id" selected="@(f.SupplierId == supplier.Id)">@supplier.Name</option>}</select></div>
+            @if(f.Section != "Valuation"){
+                <div class="col-md-3"><label for="customerId">عميل البيع</label><select id="customerId" name="customerId" class="form-select"><option value="">كل العملاء</option>@foreach(var customer in Model.Customers){<option value="@customer.Id" selected="@(f.CustomerId == customer.Id)">@customer.Name</option>}</select></div>
+            }
+            <div class="col-md-6"><label for="batchId">دفعة الشراء / الافتتاح</label><select id="batchId" name="batchId" class="form-select"><option value="">كل المصادر</option>@foreach(var batch in Model.SourceBatches){<option value="@batch.Id" selected="@(f.BatchId == batch.Id)">@batch.Number · @Labels.Name(batch.DocumentLine.Document.Kind)</option>}</select></div>
+        }
+    </div>
+    <button class="btn btn-primary mt-3">عرض النتائج</button>
+    <button type="button" onclick="window.print()" class="btn btn-light mt-3">طباعة</button>
+</form>
+@foreach(var notice in Model.Notices){<p class="notice">@notice</p>}
+@if(Model.Totals.Count > 0){
+    <section class="panel" aria-labelledby="profit-totals"><h2 id="profit-totals">إجماليات النتائج المطابقة</h2>
+        <dl class="row g-3">@foreach(var total in Model.Totals){<div class="col-md-4"><dt>@total.Label</dt><dd>@(total.Value?.ToString(total.Format) ?? "غير متاح")</dd></div>}</dl>
+    </section>
+}
+<div class="table-responsive panel"><table class="table"><thead><tr>@foreach(var column in Model.Columns){<th scope="col">@column</th>}</tr></thead><tbody>
+@foreach(var row in Model.Rows){<tr>@for(var c = 0; c < row.Length; c++){<td>@if(f.Section == "Source" && c == 0){var batch = Model.SourceBatches.Single(x => x.Number == row[c]);<a href="/Inventory/Details/@batch.Id">@row[c]</a>}else{@row[c]}</td>}</tr>}
+@if(Model.Rows.Count == 0){<tr><td colspan="@Math.Max(1, Model.Columns.Length)">لا توجد نتائج مطابقة متاحة.</td></tr>}
+</tbody></table></div>
+<p>عدد النتائج: @Model.RowCount · الصفحة: @f.Page · 50 نتيجة في الصفحة</p>
+<nav class="d-flex gap-2" aria-label="صفحات تقرير الربحية">
+@if(f.Page > 1){<a class="btn btn-light" href="@Url.Action("Profitability", new { section = f.Section, from = f.From?.ToString("yyyy-MM-dd"), to = f.To?.ToString("yyyy-MM-dd"), itemId = f.ItemId, stage = f.Stage, supplierId = f.SupplierId, customerId = f.CustomerId, batchId = f.BatchId, page = f.Page - 1 })">السابق</a>}
+@if(f.Page * 50 < Model.RowCount){<a class="btn btn-light" href="@Url.Action("Profitability", new { section = f.Section, from = f.From?.ToString("yyyy-MM-dd"), to = f.To?.ToString("yyyy-MM-dd"), itemId = f.ItemId, stage = f.Stage, supplierId = f.SupplierId, customerId = f.CustomerId, batchId = f.BatchId, page = f.Page + 1 })">التالي</a>}
+</nav>

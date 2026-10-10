@@ -1,0 +1,30 @@
+@model EditAttendanceViewModel
+@{ViewData["Title"]="تصحيح الحضور";var attendance=(Attendance)ViewBag.Attendance;var history=(List<AttendanceCorrection>)ViewBag.Corrections;bool locked=ViewBag.IsLocked;}
+<div class="page-heading"><div><h1>تصحيح الحضور</h1><p>@attendance.Worker.Name · @attendance.Date.ToString("dd/MM/yyyy")</p></div><a href="/Attendance/Day?date=@attendance.Date.ToString("yyyy-MM-dd")">رجوع لليوم</a></div>
+<div asp-validation-summary="All"></div>
+@if(locked){<p class="notice">هذا اليوم مرتبط بأجور معتمدة أو مدفوعة؛ السجل متاح للعرض فقط.</p>}else{
+<form method="post" class="panel compact-form">
+<input asp-for="Id" type="hidden"/><input asp-for="RequestKey" type="hidden"/><input asp-for="OriginalRowVersion" type="hidden"/>
+<p class="notice">سيُحفظ سبب التصحيح والقيم السابقة، وتُحدّث مسودة أجور هذا العامل تلقائياً. لا يتغير العامل أو تاريخ اليوم.</p>
+@foreach(PayrollLine line in ViewBag.Drafts){<p><a href="/Payroll/Details/@line.PayrollId">أجور @line.Payroll.Start — @line.Payroll.End</a> · الأجر الأساسي @line.BaseWage.ToString("N2") ج.م · سعر ساعة الإضافي @line.OvertimeRate.ToString("N2") ج.م</p>}
+<label asp-for="Status">الحالة الصحيحة</label><select asp-for="Status" class="form-select">@foreach(var status in Enum.GetValues<AttendanceStatus>()){<option value="@status">@Labels.Name(status)</option>}</select>
+<label asp-for="DayFraction">نسبة اليوم الجزئي (مثال 0.5)</label><input asp-for="DayFraction" type="number" min="0" max="1" step=".001" class="form-control"/>
+<small>الحاضر يُحسب يوماً كاملاً والغائب صفراً؛ النسبة تُستخدم لليوم الجزئي فقط.</small>
+<label asp-for="OvertimeHours">ساعات الإضافي الصحيحة</label><input asp-for="OvertimeHours" type="number" min="0" max="24" step=".001" class="form-control" required/>
+<label asp-for="Notes">ملاحظات اليوم</label><textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+<label asp-for="Reason">سبب التصحيح</label><textarea asp-for="Reason" class="form-control" rows="3" maxlength="1000" required></textarea>
+<div class="form-footer"><button class="btn btn-primary">حفظ التصحيح وتحديث المسودة</button><a asp-action="Edit" asp-route-id="@Model.Id">فتح أحدث نسخة</a></div>
+</form>}
+<section class="panel"><h2>سجل التصحيحات — آخر ٥٠ تعديل</h2>
+@if(history.Count==0){<p class="muted">لم يُسجل أي تصحيح لهذا اليوم.</p>}
+@foreach(var correction in history){
+<details><summary>@correction.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC · @correction.CreatedBy · @correction.Reason</summary>
+<div class="table-responsive"><table class="table"><thead><tr><th>البيانات</th><th>قبل</th><th>بعد</th></tr></thead><tbody>
+<tr><td>الحالة</td><td>@Labels.Name(correction.PreviousStatus)</td><td>@Labels.Name(correction.NewStatus)</td></tr>
+<tr><td>نسبة اليوم</td><td>@correction.PreviousDayFraction</td><td>@correction.NewDayFraction</td></tr>
+<tr><td>ساعات إضافية</td><td>@correction.PreviousOvertimeHours</td><td>@correction.NewOvertimeHours</td></tr>
+<tr><td>الملاحظات</td><td>@correction.PreviousNotes</td><td>@correction.NewNotes</td></tr>
+</tbody></table></div>
+@foreach(var change in correction.PayrollChanges){<p><a href="/Payroll/Details/@change.PayrollLine.PayrollId">مسودة @change.PayrollLine.Payroll.Number</a> · صافي الأجر: @change.PreviousNet.ToString("N2") ← @change.NewNet.ToString("N2") ج.م</p>}
+</details>}
+</section>

@@ -1,0 +1,42 @@
+@model PlasticFactoryManagement.ViewModels.Inventory.CreateOpeningInventoryViewModel
+@{ ViewData["Title"] = "رصيد مخزون افتتاحي"; }
+<h1>رصيد مخزون افتتاحي</h1>
+<p class="notice">سجّل المخزون الموجود فعلياً بتكلفته التاريخية. هذا الرصيد لا يسجل شراءً أو ديناً لمورد. راجع الرصيد الموجود لتجنب تسجيل نفس المخزون مرتين.</p>
+<form asp-action="Opening" method="post" class="panel">
+    <div asp-validation-summary="All" role="alert"></div>
+    <input asp-for="RequestKey" type="hidden" />
+    <label asp-for="ItemId">المادة والمرحلة المسجلة</label>
+    <input type="search" data-filter-select="ItemId" class="form-control mb-2" placeholder="ابحث عن المادة" aria-label="ابحث عن المادة" />
+    <select asp-for="ItemId" class="form-select" required>
+        <option value="">اختر المادة</option>
+        @foreach (Item item in ViewBag.Items)
+        {
+            <option value="@item.Id">@item.Name — @Labels.Name(item.Stage) (@item.Code)</option>
+        }
+    </select>
+    <label asp-for="Stage">مرحلة المادة</label>
+    <select asp-for="Stage" class="form-select" required>
+        @foreach (var stage in Enum.GetValues<MaterialStage>())
+        {
+            <option value="@stage">@Labels.Name(stage)</option>
+        }
+    </select>
+    <p class="muted">يجب أن تطابق المرحلة مادة الدفعة. لن تتغير مرحلة المادة عند الحفظ. للمرحلة المختلفة اختر مادة مسجلة بتلك المرحلة.</p>
+    <label asp-for="Date">تاريخ الرصيد الافتتاحي الفعلي</label>
+    <input asp-for="Date" type="date" class="form-control" required />
+    <label asp-for="Quantity">الكمية كجم</label>
+    <input asp-for="Quantity" type="number" min=".001" max="999999999" step=".001" class="form-control" required />
+    <label asp-for="HistoricalCost">إجمالي التكلفة التاريخية ج.م</label>
+    <input asp-for="HistoricalCost" type="number" min="0" max="999999999" step=".01" class="form-control" required />
+    <p>تكلفة الكيلو: <output id="opening-unit-cost" aria-live="polite">—</output> ج.م / كجم</p>
+    <label asp-for="Notes">المرجع / ملاحظات (اختياري)</label>
+    <textarea asp-for="Notes" class="form-control" maxlength="2000"></textarea>
+    <div class="form-footer">
+        <button class="btn btn-primary btn-lg">حفظ الرصيد الافتتاحي</button>
+        <a asp-action="Index">رجوع للمخزون</a>
+        <span class="muted">بعد الحفظ تبقى الحركة محفوظة؛ التصحيح بعكس الرصيد غير المستخدم وتسجيل رصيد صحيح.</span>
+    </div>
+</form>
+@section Scripts {
+    <script src="~/js/opening-inventory.js" asp-append-version="true"></script>
+}

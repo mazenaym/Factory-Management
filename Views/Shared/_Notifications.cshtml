@@ -1,0 +1,2 @@
+@if(TempData["Success"] != null){<div class="alert alert-success" role="status"><partial name="_Icon" model='@("check")'/> @TempData["Success"]</div>}
+@if(TempData["Error"] != null){<div class="alert alert-danger" role="alert"><partial name="_Icon" model='@("alert")'/> @TempData["Error"]</div>}

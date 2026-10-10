@@ -1,0 +1,15 @@
+@model CreateAdvanceViewModel
+@{ViewData["Title"]="تسجيل السلف";}
+<h1>تسجيل السلف</h1>
+<form method="post" class="panel">
+<input asp-for="RequestKey" type="hidden"/><div asp-validation-summary="All"></div>
+<label asp-for="Date">التاريخ</label>
+<input asp-for="Date" type="date" class="form-control" />
+<label asp-for="Amount">المبلغ ج.م</label>
+<input asp-for="Amount" type="number" class="form-control" step=".01" min=".01" required/>
+<label asp-for="WorkerId">العامل</label>
+<select asp-for="WorkerId" class="form-select" required><option value="">اختر</option>@foreach(Worker choice in ViewBag.Workers){<option value="@choice.Id">@choice.Name</option>}</select>
+<label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<button class="btn btn-primary mt-4">حفظ</button>
+</form>
+

@@ -1,0 +1,14 @@
+@model Expense
+@using PlasticFactoryManagement.Services
+@{ ViewData["Title"]="تفاصيل المصروف"; var state=ExpenseClassificationService.State(Model); }
+<h1>مصروف رقم @Model.Id</h1>
+<div class="panel"><dl><dt>الفئة</dt><dd>@Model.ExpenseCategory.Name</dd><dt>الوصف</dt><dd>@Model.Description</dd><dt>التاريخ والمبلغ الأصلي</dt><dd>@Model.Date · @Model.Amount.ToString("N2") ج.م</dd><dt>المرجع</dt><dd>@Model.Reference</dd><dt>الملاحظات</dt><dd>@Model.Notes</dd><dt>المعالجة</dt><dd>@ExpenseClassificationService.Label(state.Treatment)</dd><dt>حالة التوزيع</dt><dd>@ExpenseClassificationService.StatusLabel(state.Status)</dd></dl>
+@if(state.OperationId.HasValue){<p>العملية: <a href="@(Model.DirectCostLink?.Document.Kind==DocumentKind.Sorting?"/Sorting/Details/":"/Production/Details/")@state.OperationId">@state.OperationId</a> · مرجع التكلفة الفريد: @Model.DirectCostLink?.CostKey</p>}
+@if(state.BatchId.HasValue){<p><a href="/Inventory/Details/@state.BatchId">دفعة @state.BatchId</a></p>}
+<p>أنشأه: @Model.CreatedBy · @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</p></div>
+@if(Model.ClassificationReview is {} review){<div class="panel"><h2>مراجعة التصنيف التاريخي</h2><p>التصنيف الأصلي غير معروف؛ الأصل محفوظ دون تعديل. رابط المستند الأصلي: @(Model.DocumentId?.ToString() ?? "بدون")</p><p>@review.Reason</p><p>@review.CreatedBy · @review.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</p></div>}
+@if(Model.Correction is {} correction){<p class="notice">معكوس بتاريخ @correction.Date: @correction.Amount.ToString("N2") · @correction.Reason. الأصل محفوظ؛ العكس مالي ولا يغير تكلفة التشغيل أو COGS التاريخية.</p>}
+else{
+@if(state.Treatment==null){<p class="notice">يحتاج مراجعة صريحة؛ مستبعد من نتيجة تشغيل نهائية حتى المراجعة.</p><a href="/Expenses/Review/@Model.Id" class="btn btn-primary">مراجعة المعالجة المحاسبية</a>}
+<a href="/FinancialCorrections/Reverse?kind=Expense&id=@Model.Id" class="btn btn-outline-danger">عكس المصروف بسبب موثق</a><p class="muted">تصحيح مبلغ أو تصنيف مصروف معتمد: عكس ثم تسجيل بديل بمرجع تصحيح واضح؛ لا يُعدل الأصل. مرجع تكلفة مباشر سبق تسجيله يبقى محجوزاً للتدقيق.</p>}
+<a href="/Expenses" class="btn btn-light">المصروفات</a>

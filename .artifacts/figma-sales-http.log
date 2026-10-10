@@ -1,0 +1,28 @@
+PASS HTTP: admin@factory.local authenticates
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Sales/Create renders RTL form
+PASS HTTP: ordinary sales entry keeps internal costing out of the form
+PASS HTTP: FIFO sale posts through MVC
+PASS HTTP: sale detail renders Arabic RTL cost summary
+PASS HTTP: detail shows saved revenue COGS gross profit margin and unit snapshots
+PASS HTTP: MVC sale creates two historical allocations
+PASS HTTP: MVC partial sale preserves unsold batch cost
+PASS HTTP: MVC retry returns original sale without double consumption
+PASS HTTP: sales report renders full-filter COGS summary
+PASS HTTP: cogs-owner@factory.local authenticates
+PASS HTTP: cogs-employee@factory.local authenticates
+PASS HTTP: Owner can view financial costs /Sales/Details/8
+PASS HTTP: Employee cannot view financial costs /Sales/Details/8
+PASS HTTP: anonymous cannot view financial costs /Sales/Details/8
+PASS HTTP: Owner can view financial costs /Reports?type=Sale&from=2026-10-01&to=2026-10-31&itemId=4&q=SAL-2026-000015
+PASS HTTP: Employee cannot view financial costs /Reports?type=Sale&from=2026-10-01&to=2026-10-31&itemId=4&q=SAL-2026-000015
+PASS HTTP: anonymous cannot view financial costs /Reports?type=Sale&from=2026-10-01&to=2026-10-31&itemId=4&q=SAL-2026-000015
+PASS HTTP: MVC sale cancellation posts
+PASS HTTP: cancelled detail retains original costs with audit notice
+PASS HTTP: active sales report excludes cancellation and identifies period limitation
+PASS HTTP: MVC cancellation restores exact inventory value
+26 HTTP checks passed.
+Disposable sales-COGS HTTP database cleanup: OK

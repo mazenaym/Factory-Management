@@ -1,0 +1,17 @@
+@model MaterialDocument
+@{ViewData["Title"]=Model.Number;}
+<div class="page-heading"><div><h1>المبيعات · @Model.Number</h1></div><a asp-controller="Sales" asp-action="Index" class="btn btn-outline-primary">الرجوع لصفحة الصادر</a></div><div class="panel"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p><p>@Model.Notes</p><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p>@if(Model.Status==DocumentStatus.Cancelled){<p>سبب الإلغاء: @Model.CancellationReason</p>}</div>
+@{var payments=(List<PartyPayment>)ViewBag.Payments;}
+@if(Model.Status==DocumentStatus.Cancelled){<p class="notice">البيع ملغى. الأرقام التالية تحفظ إيراده وتكلفته الأصلية للتدقيق؛ يُستبعد من تقرير المبيعات الحالي.</p>}
+<partial name="_SaleCostSummary" model="(SaleCostSummaryViewModel)ViewBag.CostSummary"/>
+<div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p><p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
+<partial name="_DocumentLines" model="Model"/>
+<details class="panel"><summary>تفاصيل تكلفة تخصيصات البيع التاريخية</summary>
+<p class="muted">تكلفة التخصيص المحفوظة هي المرجع النهائي؛ لا يُعاد حسابها من سعر السوق أو رصيد الدفعة الحالي أو ضرب تكلفة الكيلو المقربة. الكميات غير المباعة تبقى في المخزون.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>بند البيع</th><th>الدفعة</th><th>كجم مخصص</th><th>تكلفة الكيلو وقت البيع ج.م</th><th>التكلفة التاريخية المخصصة ج.م</th></tr></thead><tbody>
+@foreach(var line in Model.Lines){foreach(var allocation in line.Allocations){<tr><td>@line.Item.Name</td><td><a href="/Inventory/Details/@allocation.BatchId">@allocation.Batch.Number</a></td><td>@allocation.Quantity.ToDisplayNumber()</td><td>@allocation.UnitCost.ToDisplayNumber()</td><td>@allocation.Cost.ToDisplayNumber()</td></tr>}}
+</tbody></table></div></details>
+<details class="panel"><summary>عرض مصادر الكميات المباعة</summary><partial name="_SaleSources"/></details>
+<h2>سجل السداد</h2><div class="panel">@foreach(var p in payments){<p>@p.Date · @p.Amount.ToDisplayNumber() · @Labels.Name(p.Method) · @(p.Cancelled?"ملغى":"مسجل")</p>}@if(Model.Status==DocumentStatus.Finalized){<a class="btn btn-primary" href="/Payments/Pay?partyId=@Model.PartyId&documentId=@Model.Id">تسجيل سداد / تحصيل</a>}</div>
+<partial name="_DocumentCancellation" model="Model"/>
+

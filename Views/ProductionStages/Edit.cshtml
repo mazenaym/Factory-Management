@@ -1,0 +1,11 @@
+@model EditProductionStageViewModel
+@{ViewData["Title"]="إضافة / تعديل مراحل التصنيع";}
+<div class="page-heading"><div><h1>إضافة / تعديل مراحل التصنيع</h1></div></div>
+<form method="post" class="panel">
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"/>
+<label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/>
+<label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
+</form>

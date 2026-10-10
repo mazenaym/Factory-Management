@@ -1,0 +1,25 @@
+@{
+    var area = ViewData["NavigationArea"]?.ToString();
+    var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
+    var links = new[] {
+        ("home", "/", "الرئيسية", "home"), ("incoming", "/Purchases", "الوارد", "in"),
+        ("operations", "/Operations", "التشغيل", "factory"), ("outgoing", "/Sales", "الصادر", "out"),
+        ("accounts", "/Accounts", "الحسابات", "wallet"), ("workers", "/Workers", "العمال", "users"),
+        ("reports", "/Reports", "التقارير", "chart")
+    };
+    var name = User.Identity?.Name ?? "";
+}
+<aside class="factory-sidebar" id="main-nav" aria-label="أقسام العمل">
+    <a class="factory-brand" href="/"><span class="brand-mark"><partial name="_Icon" model='@("factory")'/></span><span><strong>إدارة المصنع</strong><small>دفتر مصنع البلاستيك</small></span></a>
+    <button type="button" class="drawer-close icon-button" aria-label="إغلاق القائمة"><partial name="_Icon" model='@("x")'/></button>
+    <nav class="factory-nav">
+        @if(finance){
+            @foreach(var link in links){<a href="@link.Item2" class="factory-nav-item @(area == link.Item1 ? "active" : "")" aria-current="@(area == link.Item1 ? "page" : null)"><partial name="_Icon" model="link.Item4"/><span>@link.Item3</span></a>}
+        }else{<a href="/Inventory" class="factory-nav-item active" aria-current="page"><partial name="_Icon" model='@("box")'/><span>المخزون</span></a>}
+    </nav>
+    <div class="sidebar-bottom">
+        @if(finance){<a href="/More" class="factory-nav-item @(area == "more" ? "active" : "")" aria-current="@(area == "more" ? "page" : null)"><partial name="_Icon" model='@("settings")'/><span>الإعدادات والمزيد</span><partial name="_Icon" model='@("chevron")'/></a>}
+        <div class="user-card"><span class="avatar">@(name.Length > 0 ? name[..1] : "م")</span><div><strong dir="auto">@name</strong><small>@(User.IsInRole("Owner") ? "صاحب المصنع" : User.IsInRole("Admin") ? "مسؤول النظام" : "المخزون")</small></div></div>
+    </div>
+</aside>
+<button type="button" class="drawer-overlay" aria-label="إغلاق القائمة" hidden></button>

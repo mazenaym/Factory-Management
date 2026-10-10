@@ -1,0 +1,49 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
+    var area = controller switch {
+        "Purchases" => "incoming", "Sales" => "outgoing",
+        "Operations" or "Sorting" or "Production" or "Inventory" => "operations",
+        "Accounts" or "Suppliers" or "Customers" or "Payments" or "Expenses" or "Cheques" or "Associations" => "accounts",
+        "Workers" or "Attendance" or "WorkerAdvances" or "Payroll" => "workers",
+        "More" or "Items" or "ProductionStages" or "ExpenseCategories" or "Reports" => "more", _ => "home"
+    };
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>@ViewData["Title"] · دفتر المصنع</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body>
+<header class="app-header">
+<a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">♻</span><span>دفتر المصنع<small>كل شغل اليوم، في مكان واحد</small></span></a>
+@if(User.Identity?.IsAuthenticated==true){
+<button type="button" class="nav-toggle" aria-controls="main-nav" aria-expanded="true" aria-label="إظهار أو إخفاء القائمة">☰</button>
+<form asp-controller="Account" asp-action="Logout" method="post"><span class="user-name">@User.Identity.Name</span><button class="btn btn-sm btn-outline-light">خروج</button></form>}
+</header>
+<div class="shell">
+@if(User.Identity?.IsAuthenticated==true){
+<aside id="main-nav" aria-label="أقسام العمل">
+<nav>
+@if(finance){
+<a class="@(area=="home"?"active":"")" href="/" aria-current="@(area=="home"?"page":null)"><span aria-hidden="true">⌂</span> الرئيسية</a>
+<a class="@(area=="incoming"?"active":"")" href="/Purchases"><span aria-hidden="true">↓</span> الوارد</a>
+<a class="@(area=="operations"?"active":"")" href="/Operations"><span aria-hidden="true">↻</span> التشغيل</a>
+<a class="@(area=="outgoing"?"active":"")" href="/Sales"><span aria-hidden="true">↑</span> الصادر</a>
+<a class="@(area=="accounts"?"active":"")" href="/Accounts"><span aria-hidden="true">◫</span> الحسابات</a>
+<a class="@(area=="workers"?"active":"")" href="/Workers"><span aria-hidden="true">♧</span> العمال</a>
+<a class="@(area=="more"?"active":"")" href="/More"><span aria-hidden="true">···</span> المزيد</a>
+}else{<a href="/Inventory">المخزون</a>}
+</nav><div class="nav-foot">دفتر واضح.<br/>ويوم عمل أسهل.</div></aside>}
+<main id="main-content">
+@if(finance && area=="accounts" && controller!="Accounts") {<partial name="_AccountsNav"/>}
+@if(finance && area=="workers" && controller!="Workers") {<div class="section-nav"><a href="/Workers">العمال</a><a href="/Attendance/Day">حضور اليوم</a><a href="/Payroll">أجور الأسبوع</a><a href="/WorkerAdvances">السلف</a></div>}
+@if(finance && area=="operations" && controller!="Operations") {<div class="section-nav"><a href="/Operations">تشغيل دفعة</a><a href="/Inventory">المخزون</a><a href="/Sorting">سجل الفرز</a><a href="/Production">سجل التشغيل</a></div>}
+@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">✓ @TempData["Success"]</div>}
+@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
+@RenderBody()
+</main></div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts",required:false)
+</body></html>

@@ -1,0 +1,19 @@
+using System.ComponentModel.DataAnnotations;
+using PlasticFactoryManagement.Models;
+
+namespace PlasticFactoryManagement.ViewModels.Finance;
+public class RecordPaymentViewModel
+{
+    [Microsoft.AspNetCore.Mvc.ModelBinding.BindRequired]
+    public Guid RequestKey { get; set; } = Guid.NewGuid();
+    public int PartyId { get; set; }
+    public int? DocumentId { get; set; }
+    public DateOnly Date { get; set; } = BusinessClock.Today;
+
+    [Range(0.01, 999999999, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")]
+    public decimal Amount { get; set; }
+    public PaymentMethod Method { get; set; }
+    public string Reference { get; set; } = "";
+    public string Notes { get; set; } = "";
+}
+

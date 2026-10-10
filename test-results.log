@@ -1,0 +1,88 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  PlasticFactoryManagement -> E:\Projects\inventory\bin\Debug\net10.0\PlasticFactoryManagement.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.65
+Using launch settings from E:\Projects\inventory\Properties\launchSettings.json...
+PASS: purchase stock
+PASS: credit and partial supplier balance
+PASS: sorting output
+PASS: proportional multi-source lineage
+PASS: waste cost absorbed
+PASS: reject output exceeds input
+PASS: partial batch consumption
+PASS: multi-level lineage
+PASS: persisted FIFO sale allocation
+PASS: customer credit
+PASS: insufficient stock rollback
+PASS: atomic rollback
+PASS: manual allocation
+PASS: sale origins remain historical after later consumption
+PASS: expense notes persisted
+PASS: supplier payment
+PASS: cheque settles on cashing
+PASS: cheque settles once
+PASS: month-end association dates
+PASS: payroll absence overtime advance
+PASS: replayed finalization cannot mark payroll paid
+PASS: advance deduction once
+PASS: finalized attendance locked
+PASS: overlapping payroll rejected
+PASS: daily attendance rejects invalid later row
+PASS: daily attendance rolls back the whole roster
+PASS: daily attendance saves every worker together
+PASS: daily attendance preserves partial day and overtime
+PASS: daily attendance replay cannot duplicate records
+PASS: daily roster cannot add attendance to finalized payroll
+PASS: daily roster preserves previously recorded workers
+PASS: concurrent sales only one succeeds
+PASS: concurrent stock stays nonnegative
+PASS: purchase request idempotency
+PASS: FIFO spans oldest batches
+PASS: sale reversal restores inventory
+PASS: cannot cancel consumed purchase
+PASS: purchase with historical movements cannot be cancelled
+PASS: returned pending cheque does not settle debt
+PASS: association partial payment
+PASS: association overpayment rejected
+PASS: monthly prices weighted by kilograms
+PASS: origin attribution conserves output mass
+PASS: consolidated dashboard uses current inventory
+PASS: accounts hub preserves ledger balances
+PASS: batch workbench separates historical origins from remaining stock
+PASS: association month summary counts all scheduled associations
+PASS: association month summary separates partial payments and future prepayments
+PASS: association summary finds next unpaid due date
+PASS: association card preserves own turn and clamped due dates
+PASS: association full payment refreshes remaining monthly obligations
+PASS: association focus and pagination do not change monthly totals
+PASS: association delete rejects a preview predating a payment
+PASS: association metadata and added rounds save
+PASS: metadata editing preserves existing installment overrides
+PASS: schedule update changes only completely unpaid rounds
+PASS: installment cannot be reduced below its recorded payments
+PASS: individual installment editing preserves payment history
+PASS: stale installment edit rejected
+PASS: deleted installment is excluded from monthly totals and paid summary
+PASS: deleted installment and payments leave active summaries
+PASS: deleted installment retains recoverable payment records
+PASS: restoring installment restores monthly totals exactly
+PASS: installment restore recovers original payments
+PASS: whole association deletion excludes all related active records
+PASS: cannot pay a deleted association
+PASS: association restore preserves individually deleted rounds and payment history
+PASS: shortening cannot silently discard rounds with payments
+PASS: failed schedule change leaves all rounds intact
+PASS: stock reconciliation LOT-2026-000002
+PASS: stock reconciliation LOT-2026-000004
+PASS: stock reconciliation LOT-2026-000006
+PASS: stock reconciliation LOT-2026-000007
+PASS: stock reconciliation LOT-2026-000009
+PASS: stock reconciliation LOT-2026-000011
+PASS: stock reconciliation LOT-2026-000017
+PASS: stock reconciliation LOT-2026-000021
+77 checks passed.

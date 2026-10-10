@@ -1,0 +1,2 @@
+@model MaterialDocument
+<h2>كمل شغل الدفعات الناتجة</h2><div class="panel">@foreach(InventoryBatch b in ViewBag.Batches){<p><a href="/Inventory/Details/@b.Id">@b.Number — @b.Item.Name</a> · أصلي @b.OriginalKg كجم · متبقٍ @b.AvailableKg كجم @if(b.AvailableKg>0 && Model.Status==DocumentStatus.Finalized){<a class="btn btn-sm btn-primary" href="/Operations?batchId=@b.Id">تشغيل / متابعة ←</a>}</p>}</div>

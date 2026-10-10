@@ -1,0 +1,39 @@
+PASS HTTP: Admin authenticates
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Sorting/Create renders RTL form
+PASS HTTP: sorting form identifies estimated ancestry and newly added costs
+PASS HTTP: /Sorting/Create posts
+PASS HTTP: /Sorting/Details/8 renders saved six-decimal cost breakdown
+PASS HTTP: /Sorting/Details/8 original output costs match expectation
+PASS HTTP: /Sorting/Details/8 cent document totals reconcile
+PASS HTTP: /Production/Create renders RTL form
+PASS HTTP: production form explains incremental cost and overhead boundary
+PASS HTTP: /Production/Create posts
+PASS HTTP: /Production/Details/9 renders saved six-decimal cost breakdown
+PASS HTTP: /Production/Details/9 original output costs match expectation
+PASS HTTP: /Production/Details/9 cent document totals reconcile
+PASS HTTP: /Production/Create renders RTL form
+PASS HTTP: /Production/Create posts
+PASS HTTP: /Production/Details/10 renders saved six-decimal cost breakdown
+PASS HTTP: /Production/Details/10 original output costs match expectation
+PASS HTTP: /Production/Details/10 cent document totals reconcile
+PASS HTTP: granulation shows inherited cost plus only its new cost and zero difference
+PASS HTTP: production retry returns original operation
+PASS HTTP: anonymous cannot read costing /Sorting/Details/8
+PASS HTTP: anonymous cannot read costing /Production/Details/10
+PASS HTTP: batch lineage explicitly identified as estimated
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Sorting/Create renders RTL form
+PASS HTTP: /Sorting/Create posts
+PASS HTTP: /Sorting/Details/12 renders saved six-decimal cost breakdown
+PASS HTTP: /Sorting/Details/12 original output costs match expectation
+PASS HTTP: /Sorting/Details/12 cent document totals reconcile
+PASS HTTP: fractional allocations render with exact residual
+PASS HTTP: legacy mismatch is shown for review without rewriting it
+PASS HTTP: legacy document line amounts remain untouched after reading
+37 HTTP checks passed.
+Disposable production-cost HTTP database cleanup: OK

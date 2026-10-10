@@ -1,0 +1,43 @@
+@model MaterialDocument
+@{ ViewData["Title"] = "رصيد افتتاحي · " + Model.Number; }
+<div class="page-heading"><div><h1>رصيد افتتاحي · <span class="number">@Model.Number</span></h1></div></div>
+<div class="panel">
+    <p>تاريخ الرصيد الفعلي: @Model.Date.ToString("yyyy-MM-dd") · الحالة: @Labels.Name(Model.Status)</p>
+    <p>إجمالي التكلفة التاريخية: @Model.Total.ToDisplayNumber() ج.م</p>
+    <p>المرجع / ملاحظات: @Model.Notes</p>
+    <p>سجله: @Model.CreatedBy · وقت التسجيل UTC: @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</p>
+    @if (Model.Status == DocumentStatus.Cancelled)
+    {
+        <p>سبب العكس: @Model.CancellationReason</p>
+        <p>نفذه: @Model.UpdatedBy · وقت التنفيذ UTC: @Model.UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss")</p>
+    }
+</div>
+@foreach (InventoryBatch batch in ViewBag.Batches)
+{
+    <div class="panel">
+        <h2><a asp-action="Details" asp-route-id="@batch.Id">@batch.Number — @batch.Item.Name</a></h2>
+        <p>الأصل: رصيد افتتاحي · المرحلة: @Labels.Name(batch.Item.Stage)</p>
+        <p>الكمية الأصلية: @batch.OriginalKg.ToDisplayNumber() كجم · المتاحة: @batch.AvailableKg.ToDisplayNumber() كجم</p>
+        <p>التكلفة التاريخية للكيلو: @((batch.OriginalCost / batch.OriginalKg).ToDisplayNumber()) ج.م / كجم</p>
+        <p>القيمة المتبقية: @batch.RemainingCost.ToDisplayNumber() ج.م</p>
+        @if (batch.AvailableKg > 0)
+        {
+            <a class="btn btn-primary" href="/Operations?batchId=@batch.Id">تشغيل هذه الدفعة</a>
+        }
+    </div>
+}
+@if (Model.Status == DocumentStatus.Finalized)
+{
+    <details class="panel">
+        <summary>عكس الرصيد الافتتاحي للتصحيح</summary>
+        <p>يُمنع العكس إذا كانت للدفعة أي حركة لاحقة، حتى إذا عُكست تلك الحركة. تبقى الحركة الأصلية وتكلفتها وتاريخها محفوظة. بعد العكس سجّل رصيداً صحيحاً جديداً.</p>
+        <form asp-action="ReverseOpening" method="post">
+            <input name="id" type="hidden" value="@Model.Id" />
+            <label for="opening-reversal-reason">سبب العكس</label>
+            <input id="opening-reversal-reason" name="reason" class="form-control" required />
+            <label><input type="checkbox" required /> تأكيد عكس الرصيد الافتتاحي</label>
+            <button class="btn btn-outline-danger mt-3">عكس الرصيد</button>
+        </form>
+    </details>
+}
+<a asp-action="Index">رجوع للمخزون</a>

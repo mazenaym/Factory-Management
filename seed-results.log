@@ -1,0 +1,1421 @@
+Using launch settings from E:\Projects\inventory\Properties\launchSettings.json...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (87ms) [Parameters=[], CommandType='Text', CommandTimeout='60']
+      CREATE DATABASE [PlasticFactory];
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (25ms) [Parameters=[], CommandType='Text', CommandTimeout='60']
+      IF SERVERPROPERTY('EngineEdition') <> 5
+      BEGIN
+          ALTER DATABASE [PlasticFactory] SET READ_COMMITTED_SNAPSHOT ON;
+      END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Migrations[20411]
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+      BEGIN
+          CREATE TABLE [__EFMigrationsHistory] (
+              [MigrationId] nvarchar(150) NOT NULL,
+              [ProductVersion] nvarchar(32) NOT NULL,
+              CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+          );
+      END;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [MigrationId], [ProductVersion]
+      FROM [__EFMigrationsHistory]
+      ORDER BY [MigrationId];
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261007065727_InitialFactory'.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE SEQUENCE [DocumentNumbers] START WITH 1 INCREMENT BY 1 NO CYCLE;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetRoles] (
+          [Id] nvarchar(450) NOT NULL,
+          [Name] nvarchar(256) NULL,
+          [NormalizedName] nvarchar(256) NULL,
+          [ConcurrencyStamp] nvarchar(max) NULL,
+          CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetUsers] (
+          [Id] nvarchar(450) NOT NULL,
+          [UserName] nvarchar(256) NULL,
+          [NormalizedUserName] nvarchar(256) NULL,
+          [Email] nvarchar(256) NULL,
+          [NormalizedEmail] nvarchar(256) NULL,
+          [EmailConfirmed] bit NOT NULL,
+          [PasswordHash] nvarchar(max) NULL,
+          [SecurityStamp] nvarchar(max) NULL,
+          [ConcurrencyStamp] nvarchar(max) NULL,
+          [PhoneNumber] nvarchar(max) NULL,
+          [PhoneNumberConfirmed] bit NOT NULL,
+          [TwoFactorEnabled] bit NOT NULL,
+          [LockoutEnd] datetimeoffset NULL,
+          [LockoutEnabled] bit NOT NULL,
+          [AccessFailedCount] int NOT NULL,
+          CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ExpenseCategory] (
+          [Id] int NOT NULL IDENTITY,
+          [Name] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_ExpenseCategory] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Items] (
+          [Id] int NOT NULL IDENTITY,
+          [Code] nvarchar(40) NOT NULL,
+          [Name] nvarchar(160) NOT NULL,
+          [Category] nvarchar(max) NOT NULL,
+          [Stage] int NOT NULL,
+          [IsActive] bit NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Items] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Parties] (
+          [Id] int NOT NULL IDENTITY,
+          [Kind] int NOT NULL,
+          [Name] nvarchar(160) NOT NULL,
+          [Phone] nvarchar(max) NOT NULL,
+          [Address] nvarchar(max) NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [IsActive] bit NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Parties] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Payroll] (
+          [Id] int NOT NULL IDENTITY,
+          [Number] nvarchar(max) NOT NULL,
+          [Start] date NOT NULL,
+          [End] date NOT NULL,
+          [WorkingDays] int NOT NULL,
+          [Status] int NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Payroll] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [ProductionStage] (
+          [Id] int NOT NULL IDENTITY,
+          [Name] nvarchar(100) NOT NULL,
+          [IsActive] bit NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_ProductionStage] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [SavingAssociation] (
+          [Id] int NOT NULL IDENTITY,
+          [Name] nvarchar(max) NOT NULL,
+          [MonthlyAmount] decimal(18,2) NOT NULL,
+          [Start] date NOT NULL,
+          [Months] int NOT NULL,
+          [PayoutTurn] int NOT NULL,
+          [PaymentDay] int NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_SavingAssociation] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Worker] (
+          [Id] int NOT NULL IDENTITY,
+          [Name] nvarchar(max) NOT NULL,
+          [Phone] nvarchar(max) NOT NULL,
+          [WeeklyWage] decimal(18,2) NOT NULL,
+          [OvertimeRate] decimal(18,2) NOT NULL,
+          [StartDate] date NOT NULL,
+          [IsActive] bit NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Worker] PRIMARY KEY ([Id])
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetRoleClaims] (
+          [Id] int NOT NULL IDENTITY,
+          [RoleId] nvarchar(450) NOT NULL,
+          [ClaimType] nvarchar(max) NULL,
+          [ClaimValue] nvarchar(max) NULL,
+          CONSTRAINT [PK_AspNetRoleClaims] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetUserClaims] (
+          [Id] int NOT NULL IDENTITY,
+          [UserId] nvarchar(450) NOT NULL,
+          [ClaimType] nvarchar(max) NULL,
+          [ClaimValue] nvarchar(max) NULL,
+          CONSTRAINT [PK_AspNetUserClaims] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetUserLogins] (
+          [LoginProvider] nvarchar(450) NOT NULL,
+          [ProviderKey] nvarchar(450) NOT NULL,
+          [ProviderDisplayName] nvarchar(max) NULL,
+          [UserId] nvarchar(450) NOT NULL,
+          CONSTRAINT [PK_AspNetUserLogins] PRIMARY KEY ([LoginProvider], [ProviderKey]),
+          CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetUserRoles] (
+          [UserId] nvarchar(450) NOT NULL,
+          [RoleId] nvarchar(450) NOT NULL,
+          CONSTRAINT [PK_AspNetUserRoles] PRIMARY KEY ([UserId], [RoleId]),
+          CONSTRAINT [FK_AspNetUserRoles_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE,
+          CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AspNetUserTokens] (
+          [UserId] nvarchar(450) NOT NULL,
+          [LoginProvider] nvarchar(450) NOT NULL,
+          [Name] nvarchar(450) NOT NULL,
+          [Value] nvarchar(max) NULL,
+          CONSTRAINT [PK_AspNetUserTokens] PRIMARY KEY ([UserId], [LoginProvider], [Name]),
+          CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Documents] (
+          [Id] int NOT NULL IDENTITY,
+          [Number] nvarchar(50) NOT NULL,
+          [RequestKey] uniqueidentifier NOT NULL,
+          [Kind] int NOT NULL,
+          [Status] int NOT NULL,
+          [Date] date NOT NULL,
+          [PartyId] int NULL,
+          [ProductionStageId] int NULL,
+          [Total] decimal(18,2) NOT NULL,
+          [InputKg] decimal(18,3) NOT NULL,
+          [OutputKg] decimal(18,3) NOT NULL,
+          [WasteKg] decimal(18,3) NOT NULL,
+          [CostPerKg] decimal(18,6) NOT NULL,
+          [DirectCost] decimal(18,6) NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [WasteReason] nvarchar(max) NOT NULL,
+          [CancellationReason] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Documents] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Documents_Parties_PartyId] FOREIGN KEY ([PartyId]) REFERENCES [Parties] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_Documents_ProductionStage_ProductionStageId] FOREIGN KEY ([ProductionStageId]) REFERENCES [ProductionStage] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AssociationInstallment] (
+          [Id] int NOT NULL IDENTITY,
+          [SavingAssociationId] int NOT NULL,
+          [Period] int NOT NULL,
+          [DueDate] date NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_AssociationInstallment] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_AssociationInstallment_SavingAssociation_SavingAssociationId] FOREIGN KEY ([SavingAssociationId]) REFERENCES [SavingAssociation] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Attendance] (
+          [Id] int NOT NULL IDENTITY,
+          [WorkerId] int NOT NULL,
+          [Date] date NOT NULL,
+          [Status] int NOT NULL,
+          [DayFraction] decimal(18,3) NOT NULL,
+          [OvertimeHours] decimal(18,3) NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Attendance] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Attendance_Worker_WorkerId] FOREIGN KEY ([WorkerId]) REFERENCES [Worker] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [PayrollLine] (
+          [Id] int NOT NULL IDENTITY,
+          [PayrollId] int NOT NULL,
+          [WorkerId] int NOT NULL,
+          [BaseWage] decimal(18,2) NOT NULL,
+          [AbsenceDeduction] decimal(18,2) NOT NULL,
+          [Overtime] decimal(18,2) NOT NULL,
+          [AdvanceDeduction] decimal(18,2) NOT NULL,
+          [Adjustment] decimal(18,2) NOT NULL,
+          [AdjustmentReason] nvarchar(max) NOT NULL,
+          [Net] decimal(18,2) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_PayrollLine] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_PayrollLine_Payroll_PayrollId] FOREIGN KEY ([PayrollId]) REFERENCES [Payroll] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_PayrollLine_Worker_WorkerId] FOREIGN KEY ([WorkerId]) REFERENCES [Worker] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [WorkerAdvance] (
+          [Id] int NOT NULL IDENTITY,
+          [WorkerId] int NOT NULL,
+          [Date] date NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [DeductedAmount] decimal(18,2) NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_WorkerAdvance] PRIMARY KEY ([Id]),
+          CONSTRAINT [CK_Advance] CHECK ([Amount]>0 AND [DeductedAmount]>=0 AND [DeductedAmount]<=[Amount]),
+          CONSTRAINT [FK_WorkerAdvance_Worker_WorkerId] FOREIGN KEY ([WorkerId]) REFERENCES [Worker] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [DocumentLine] (
+          [Id] int NOT NULL IDENTITY,
+          [DocumentId] int NOT NULL,
+          [ItemId] int NOT NULL,
+          [Quantity] decimal(18,3) NOT NULL,
+          [UnitPrice] decimal(18,6) NOT NULL,
+          [Total] decimal(18,2) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_DocumentLine] PRIMARY KEY ([Id]),
+          CONSTRAINT [CK_Line] CHECK ([Quantity]>0 AND [UnitPrice]>=0),
+          CONSTRAINT [FK_DocumentLine_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_DocumentLine_Items_ItemId] FOREIGN KEY ([ItemId]) REFERENCES [Items] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Expense] (
+          [Id] int NOT NULL IDENTITY,
+          [Date] date NOT NULL,
+          [ExpenseCategoryId] int NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [Description] nvarchar(max) NOT NULL,
+          [Method] int NOT NULL,
+          [Reference] nvarchar(max) NOT NULL,
+          [DocumentId] int NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Expense] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Expense_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_Expense_ExpenseCategory_ExpenseCategoryId] FOREIGN KEY ([ExpenseCategoryId]) REFERENCES [ExpenseCategory] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Payment] (
+          [Id] int NOT NULL IDENTITY,
+          [RequestKey] uniqueidentifier NOT NULL,
+          [PartyId] int NOT NULL,
+          [Date] date NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [Method] int NOT NULL,
+          [DocumentId] int NULL,
+          [Reference] nvarchar(max) NOT NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [Cancelled] bit NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Payment] PRIMARY KEY ([Id]),
+          CONSTRAINT [CK_Payment] CHECK ([Amount]>0),
+          CONSTRAINT [FK_Payment_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_Payment_Parties_PartyId] FOREIGN KEY ([PartyId]) REFERENCES [Parties] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AssociationPayment] (
+          [Id] int NOT NULL IDENTITY,
+          [AssociationInstallmentId] int NOT NULL,
+          [Date] date NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_AssociationPayment] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_AssociationPayment_AssociationInstallment_AssociationInstallmentId] FOREIGN KEY ([AssociationInstallmentId]) REFERENCES [AssociationInstallment] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [AdvanceDeduction] (
+          [Id] int NOT NULL IDENTITY,
+          [PayrollLineId] int NOT NULL,
+          [WorkerAdvanceId] int NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_AdvanceDeduction] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_AdvanceDeduction_PayrollLine_PayrollLineId] FOREIGN KEY ([PayrollLineId]) REFERENCES [PayrollLine] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_AdvanceDeduction_WorkerAdvance_WorkerAdvanceId] FOREIGN KEY ([WorkerAdvanceId]) REFERENCES [WorkerAdvance] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Batches] (
+          [Id] int NOT NULL IDENTITY,
+          [Number] nvarchar(50) NOT NULL,
+          [ItemId] int NOT NULL,
+          [DocumentLineId] int NOT NULL,
+          [OriginalKg] decimal(18,3) NOT NULL,
+          [AvailableKg] decimal(18,3) NOT NULL,
+          [OriginalCost] decimal(18,6) NOT NULL,
+          [RemainingCost] decimal(18,6) NOT NULL,
+          [Date] date NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Batches] PRIMARY KEY ([Id]),
+          CONSTRAINT [CK_Batch_Cost] CHECK ([RemainingCost]>=0),
+          CONSTRAINT [CK_Batch_Quantity] CHECK ([AvailableKg]>=0 AND [AvailableKg]<=[OriginalKg]),
+          CONSTRAINT [FK_Batches_DocumentLine_DocumentLineId] FOREIGN KEY ([DocumentLineId]) REFERENCES [DocumentLine] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_Batches_Items_ItemId] FOREIGN KEY ([ItemId]) REFERENCES [Items] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [Cheque] (
+          [Id] int NOT NULL IDENTITY,
+          [Number] nvarchar(450) NOT NULL,
+          [Bank] nvarchar(450) NOT NULL,
+          [PartyId] int NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [IssueDate] date NOT NULL,
+          [DueDate] date NOT NULL,
+          [Status] int NOT NULL,
+          [PaymentId] int NULL,
+          [Notes] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_Cheque] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_Cheque_Parties_PartyId] FOREIGN KEY ([PartyId]) REFERENCES [Parties] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_Cheque_Payment_PaymentId] FOREIGN KEY ([PaymentId]) REFERENCES [Payment] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [LedgerEntry] (
+          [Id] int NOT NULL IDENTITY,
+          [PartyId] int NOT NULL,
+          [Date] date NOT NULL,
+          [Amount] decimal(18,2) NOT NULL,
+          [DocumentId] int NULL,
+          [PaymentId] int NULL,
+          [Description] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_LedgerEntry] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_LedgerEntry_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_LedgerEntry_Parties_PartyId] FOREIGN KEY ([PartyId]) REFERENCES [Parties] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_LedgerEntry_Payment_PaymentId] FOREIGN KEY ([PaymentId]) REFERENCES [Payment] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [BatchLineage] (
+          [Id] int NOT NULL IDENTITY,
+          [ParentBatchId] int NOT NULL,
+          [ChildBatchId] int NOT NULL,
+          [OutputKgAttributed] decimal(18,6) NOT NULL,
+          [Method] nvarchar(max) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_BatchLineage] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_BatchLineage_Batches_ChildBatchId] FOREIGN KEY ([ChildBatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_BatchLineage_Batches_ParentBatchId] FOREIGN KEY ([ParentBatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [BatchOrigin] (
+          [Id] int NOT NULL IDENTITY,
+          [BatchId] int NOT NULL,
+          [SourceBatchId] int NOT NULL,
+          [Quantity] decimal(18,6) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_BatchOrigin] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_BatchOrigin_Batches_BatchId] FOREIGN KEY ([BatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_BatchOrigin_Batches_SourceBatchId] FOREIGN KEY ([SourceBatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [InventoryMovement] (
+          [Id] int NOT NULL IDENTITY,
+          [BatchId] int NOT NULL,
+          [DocumentId] int NOT NULL,
+          [Quantity] decimal(18,3) NOT NULL,
+          [Cost] decimal(18,6) NOT NULL,
+          [IsReversal] bit NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_InventoryMovement] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_InventoryMovement_Batches_BatchId] FOREIGN KEY ([BatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_InventoryMovement_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [OperationInput] (
+          [Id] int NOT NULL IDENTITY,
+          [DocumentId] int NOT NULL,
+          [BatchId] int NOT NULL,
+          [Quantity] decimal(18,3) NOT NULL,
+          [Cost] decimal(18,6) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_OperationInput] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_OperationInput_Batches_BatchId] FOREIGN KEY ([BatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_OperationInput_Documents_DocumentId] FOREIGN KEY ([DocumentId]) REFERENCES [Documents] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE [SaleAllocation] (
+          [Id] int NOT NULL IDENTITY,
+          [DocumentLineId] int NOT NULL,
+          [BatchId] int NOT NULL,
+          [Quantity] decimal(18,3) NOT NULL,
+          [Cost] decimal(18,6) NOT NULL,
+          [CreatedAt] datetime2 NOT NULL,
+          [CreatedBy] nvarchar(max) NOT NULL,
+          [UpdatedAt] datetime2 NOT NULL,
+          [UpdatedBy] nvarchar(max) NOT NULL,
+          [Version] rowversion NOT NULL,
+          CONSTRAINT [PK_SaleAllocation] PRIMARY KEY ([Id]),
+          CONSTRAINT [FK_SaleAllocation_Batches_BatchId] FOREIGN KEY ([BatchId]) REFERENCES [Batches] ([Id]) ON DELETE NO ACTION,
+          CONSTRAINT [FK_SaleAllocation_DocumentLine_DocumentLineId] FOREIGN KEY ([DocumentLineId]) REFERENCES [DocumentLine] ([Id]) ON DELETE NO ACTION
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AdvanceDeduction_PayrollLineId] ON [AdvanceDeduction] ([PayrollLineId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AdvanceDeduction_WorkerAdvanceId] ON [AdvanceDeduction] ([WorkerAdvanceId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_AssociationInstallment_SavingAssociationId_Period] ON [AssociationInstallment] ([SavingAssociationId], [Period]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_AssociationPayment_AssociationInstallmentId] ON [AssociationPayment] ([AssociationInstallmentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Attendance_WorkerId_Date] ON [Attendance] ([WorkerId], [Date]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Batches_DocumentLineId] ON [Batches] ([DocumentLineId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Batches_ItemId_Date] ON [Batches] ([ItemId], [Date]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Batches_Number] ON [Batches] ([Number]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_BatchLineage_ChildBatchId] ON [BatchLineage] ([ChildBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_BatchLineage_ParentBatchId_ChildBatchId] ON [BatchLineage] ([ParentBatchId], [ChildBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_BatchOrigin_BatchId_SourceBatchId] ON [BatchOrigin] ([BatchId], [SourceBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_BatchOrigin_SourceBatchId] ON [BatchOrigin] ([SourceBatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Cheque_Bank_Number] ON [Cheque] ([Bank], [Number]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Cheque_PartyId] ON [Cheque] ([PartyId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Cheque_PaymentId] ON [Cheque] ([PaymentId]) WHERE [PaymentId] IS NOT NULL;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_DocumentLine_DocumentId] ON [DocumentLine] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_DocumentLine_ItemId] ON [DocumentLine] ([ItemId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Documents_Number] ON [Documents] ([Number]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Documents_PartyId] ON [Documents] ([PartyId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Documents_ProductionStageId] ON [Documents] ([ProductionStageId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Documents_RequestKey] ON [Documents] ([RequestKey]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Expense_DocumentId] ON [Expense] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Expense_ExpenseCategoryId] ON [Expense] ([ExpenseCategoryId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_InventoryMovement_BatchId_DocumentId] ON [InventoryMovement] ([BatchId], [DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_InventoryMovement_DocumentId] ON [InventoryMovement] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Items_Code] ON [Items] ([Code]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_LedgerEntry_DocumentId] ON [LedgerEntry] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_LedgerEntry_PartyId_Date] ON [LedgerEntry] ([PartyId], [Date]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_LedgerEntry_PaymentId] ON [LedgerEntry] ([PaymentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_OperationInput_BatchId] ON [OperationInput] ([BatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_OperationInput_DocumentId] ON [OperationInput] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Payment_DocumentId] ON [Payment] ([DocumentId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_Payment_PartyId] ON [Payment] ([PartyId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Payment_RequestKey] ON [Payment] ([RequestKey]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_Payroll_Start_End] ON [Payroll] ([Start], [End]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX [IX_PayrollLine_PayrollId_WorkerId] ON [PayrollLine] ([PayrollId], [WorkerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_PayrollLine_WorkerId] ON [PayrollLine] ([WorkerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_SaleAllocation_BatchId] ON [SaleAllocation] ([BatchId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_SaleAllocation_DocumentLineId] ON [SaleAllocation] ([DocumentLineId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE INDEX [IX_WorkerAdvance_WorkerId] ON [WorkerAdvance] ([WorkerId]);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+      VALUES (N'20261007065727_InitialFactory', N'10.0.8');
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @result int;
+      EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+      SELECT @result
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AspNetRoles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+      VALUES (@p0, @p1, @p2, @p3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AspNetRoles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+      VALUES (@p0, @p1, @p2, @p3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AspNetRoles] ([Id], [ConcurrencyStamp], [Name], [NormalizedName])
+      VALUES (@p0, @p1, @p2, @p3);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      WHERE [a].[NormalizedUserName] = @normalizedUserName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      WHERE [a].[NormalizedUserName] = @normalizedUserName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = DateTimeOffset), @p7='?' (Size = 256), @p8='?' (Size = 256), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = Boolean), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [AspNetUsers] ([Id], [AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedRoleName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (Size = 450), @p1='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[UserId], [a].[RoleId]
+      FROM [AspNetUserRoles] AS [a]
+      WHERE [a].[UserId] = @p AND [a].[RoleId] = @p1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@normalizedRoleName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+      FROM [AspNetRoles] AS [a]
+      WHERE [a].[NormalizedName] = @normalizedRoleName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@normalizedUserName='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+      FROM [AspNetUsers] AS [a]
+      WHERE [a].[NormalizedUserName] = @normalizedUserName
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p16='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p17='?' (Size = 4000), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTimeOffset), @p8='?' (Size = 256), @p9='?' (Size = 256), @p10='?' (Size = 4000), @p11='?' (Size = 4000), @p12='?' (DbType = Boolean), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [AspNetUserRoles] ([RoleId], [UserId])
+      VALUES (@p0, @p1);
+      UPDATE [AspNetUsers] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [Email] = @p4, [EmailConfirmed] = @p5, [LockoutEnabled] = @p6, [LockoutEnd] = @p7, [NormalizedEmail] = @p8, [NormalizedUserName] = @p9, [PasswordHash] = @p10, [PhoneNumber] = @p11, [PhoneNumberConfirmed] = @p12, [SecurityStamp] = @p13, [TwoFactorEnabled] = @p14, [UserName] = @p15
+      OUTPUT 1
+      WHERE [Id] = @p16 AND [ConcurrencyStamp] = @p17;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (Size = 4000), @p2='?' (Size = 4000), @p3='?' (DbType = DateTime2), @p4='?' (Size = 4000), @p5='?' (DbType = DateTime2), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = DateTime2), @p9='?' (Size = 4000), @p10='?' (DbType = DateTime2), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = DateTime2), @p14='?' (Size = 4000), @p15='?' (DbType = DateTime2), @p16='?' (Size = 4000), @p17='?' (Size = 4000), @p18='?' (DbType = DateTime2), @p19='?' (Size = 4000), @p20='?' (DbType = DateTime2), @p21='?' (Size = 4000), @p22='?' (Size = 4000), @p23='?' (DbType = DateTime2), @p24='?' (Size = 4000), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (Size = 4000), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000), @p30='?' (Size = 4000), @p31='?' (Size = 40), @p32='?' (DbType = DateTime2), @p33='?' (Size = 4000), @p34='?' (DbType = Boolean), @p35='?' (Size = 160), @p36='?' (Size = 4000), @p37='?' (DbType = Int32), @p38='?' (DbType = DateTime2), @p39='?' (Size = 4000), @p40='?' (Size = 4000), @p41='?' (Size = 40), @p42='?' (DbType = DateTime2), @p43='?' (Size = 4000), @p44='?' (DbType = Boolean), @p45='?' (Size = 160), @p46='?' (Size = 4000), @p47='?' (DbType = Int32), @p48='?' (DbType = DateTime2), @p49='?' (Size = 4000), @p50='?' (Size = 4000), @p51='?' (Size = 40), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (DbType = Boolean), @p55='?' (Size = 160), @p56='?' (Size = 4000), @p57='?' (DbType = Int32), @p58='?' (DbType = DateTime2), @p59='?' (Size = 4000), @p60='?' (Size = 4000), @p61='?' (Size = 40), @p62='?' (DbType = DateTime2), @p63='?' (Size = 4000), @p64='?' (DbType = Boolean), @p65='?' (Size = 160), @p66='?' (Size = 4000), @p67='?' (DbType = Int32), @p68='?' (DbType = DateTime2), @p69='?' (Size = 4000), @p70='?' (Size = 4000), @p71='?' (Size = 40), @p72='?' (DbType = DateTime2), @p73='?' (Size = 4000), @p74='?' (DbType = Boolean), @p75='?' (Size = 160), @p76='?' (Size = 4000), @p77='?' (DbType = Int32), @p78='?' (DbType = DateTime2), @p79='?' (Size = 4000), @p80='?' (Size = 4000), @p81='?' (DbType = DateTime2), @p82='?' (Size = 4000), @p83='?' (DbType = Boolean), @p84='?' (DbType = Int32), @p85='?' (Size = 160), @p86='?' (Size = 4000), @p87='?' (Size = 4000), @p88='?' (DbType = DateTime2), @p89='?' (Size = 4000), @p90='?' (Size = 4000), @p91='?' (DbType = DateTime2), @p92='?' (Size = 4000), @p93='?' (DbType = Boolean), @p94='?' (DbType = Int32), @p95='?' (Size = 160), @p96='?' (Size = 4000), @p97='?' (Size = 4000), @p98='?' (DbType = DateTime2), @p99='?' (Size = 4000), @p100='?' (DbType = DateTime2), @p101='?' (Size = 4000), @p102='?' (DbType = Boolean), @p103='?' (Size = 100), @p104='?' (DbType = DateTime2), @p105='?' (Size = 4000), @p106='?' (DbType = DateTime2), @p107='?' (Size = 4000), @p108='?' (DbType = Boolean), @p109='?' (Size = 100), @p110='?' (DbType = DateTime2), @p111='?' (Size = 4000), @p112='?' (DbType = DateTime2), @p113='?' (Size = 4000), @p114='?' (DbType = Boolean), @p115='?' (Size = 4000), @p116='?' (Size = 4000), @p117='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p118='?' (Size = 4000), @p119='?' (DbType = Date), @p120='?' (DbType = DateTime2), @p121='?' (Size = 4000), @p122='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      MERGE [ExpenseCategory] USING (
+      VALUES (@p0, @p1, @p2, @p3, @p4, 0),
+      (@p5, @p6, @p7, @p8, @p9, 1),
+      (@p10, @p11, @p12, @p13, @p14, 2),
+      (@p15, @p16, @p17, @p18, @p19, 3),
+      (@p20, @p21, @p22, @p23, @p24, 4),
+      (@p25, @p26, @p27, @p28, @p29, 5)) AS i ([CreatedAt], [CreatedBy], [Name], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([CreatedAt], [CreatedBy], [Name], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[CreatedAt], i.[CreatedBy], i.[Name], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      MERGE [Items] USING (
+      VALUES (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, 0),
+      (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49, 1),
+      (@p50, @p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, 2),
+      (@p60, @p61, @p62, @p63, @p64, @p65, @p66, @p67, @p68, @p69, 3),
+      (@p70, @p71, @p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79, 4)) AS i ([Category], [Code], [CreatedAt], [CreatedBy], [IsActive], [Name], [Notes], [Stage], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([Category], [Code], [CreatedAt], [CreatedBy], [IsActive], [Name], [Notes], [Stage], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[Category], i.[Code], i.[CreatedAt], i.[CreatedBy], i.[IsActive], i.[Name], i.[Notes], i.[Stage], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      MERGE [Parties] USING (
+      VALUES (@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87, @p88, @p89, 0),
+      (@p90, @p91, @p92, @p93, @p94, @p95, @p96, @p97, @p98, @p99, 1)) AS i ([Address], [CreatedAt], [CreatedBy], [IsActive], [Kind], [Name], [Notes], [Phone], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([Address], [CreatedAt], [CreatedBy], [IsActive], [Kind], [Name], [Notes], [Phone], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[Address], i.[CreatedAt], i.[CreatedBy], i.[IsActive], i.[Kind], i.[Name], i.[Notes], i.[Phone], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      MERGE [ProductionStage] USING (
+      VALUES (@p100, @p101, @p102, @p103, @p104, @p105, 0),
+      (@p106, @p107, @p108, @p109, @p110, @p111, 1)) AS i ([CreatedAt], [CreatedBy], [IsActive], [Name], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([CreatedAt], [CreatedBy], [IsActive], [Name], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[CreatedAt], i.[CreatedBy], i.[IsActive], i.[Name], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      INSERT INTO [Worker] ([CreatedAt], [CreatedBy], [IsActive], [Name], [Notes], [OvertimeRate], [Phone], [StartDate], [UpdatedAt], [UpdatedBy], [WeeklyWage])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119, @p120, @p121, @p122);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'FactoryPosting', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, N'تعذر الحفظ الآن، حاول مرة أخرى', 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@f_RequestKey='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [d].[Id], [d].[CancellationReason], [d].[CostPerKg], [d].[CreatedAt], [d].[CreatedBy], [d].[Date], [d].[DirectCost], [d].[InputKg], [d].[Kind], [d].[Notes], [d].[Number], [d].[OutputKg], [d].[PartyId], [d].[ProductionStageId], [d].[RequestKey], [d].[Status], [d].[Total], [d].[UpdatedAt], [d].[UpdatedBy], [d].[Version], [d].[WasteKg], [d].[WasteReason]
+      FROM [Documents] AS [d]
+      WHERE [d].[RequestKey] = @f_RequestKey
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@f_PartyId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Parties] AS [p]
+              WHERE [p].[Id] = @f_PartyId AND [p].[Kind] = 0 AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p2='?' (DbType = DateTime2), @p3='?' (Size = 4000), @p4='?' (DbType = Date), @p5='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p6='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p7='?' (DbType = Int32), @p8='?' (Size = 4000), @p9='?' (Size = 50), @p10='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p11='?' (DbType = Int32), @p12='?' (DbType = Int32), @p13='?' (DbType = Guid), @p14='?' (DbType = Int32), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p17='?' (Size = 4000), @p18='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p19='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Documents] ([CancellationReason], [CostPerKg], [CreatedAt], [CreatedBy], [Date], [DirectCost], [InputKg], [Kind], [Notes], [Number], [OutputKg], [PartyId], [ProductionStageId], [RequestKey], [Status], [Total], [UpdatedAt], [UpdatedBy], [WasteKg], [WasteReason])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p20='?' (DbType = DateTime2), @p21='?' (Size = 4000), @p22='?' (DbType = Int32), @p23='?' (DbType = Int32), @p24='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p25='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p26='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p27='?' (DbType = DateTime2), @p28='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [DocumentLine] ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p29='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p30='?' (DbType = DateTime2), @p31='?' (Size = 4000), @p32='?' (DbType = Date), @p33='?' (DbType = Int32), @p34='?' (DbType = Int32), @p35='?' (Size = 50), @p36='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p37='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p38='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p39='?' (DbType = DateTime2), @p40='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Batches] ([AvailableKg], [CreatedAt], [CreatedBy], [Date], [DocumentLineId], [ItemId], [Number], [OriginalCost], [OriginalKg], [RemainingCost], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, @p40);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p41='?' (DbType = Int32), @p42='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p43='?' (DbType = DateTime2), @p44='?' (Size = 4000), @p45='?' (DbType = Int32), @p46='?' (DbType = Boolean), @p47='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p48='?' (DbType = DateTime2), @p49='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p41, @p42, @p43, @p44, @p45, @p46, @p47, @p48, @p49);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@form_PartyId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Parties] AS [p]
+              WHERE [p].[Id] = @form_PartyId AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@form_DocumentId='?' (DbType = Int32), @form_PartyId='?' (DbType = Int32), @form_Date='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Documents] AS [d]
+              WHERE [d].[Id] = @form_DocumentId AND [d].[PartyId] = @form_PartyId AND [d].[Status] = 0 AND [d].[Date] <= @form_Date) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime2), @p6='?' (Size = 4000), @p7='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p8='?' (DbType = DateTime2), @p9='?' (Size = 4000), @p10='?' (DbType = Date), @p11='?' (Size = 4000), @p12='?' (DbType = Int32), @p13='?' (DbType = Int32), @p14='?' (DbType = Int32), @p15='?' (DbType = DateTime2), @p16='?' (Size = 4000), @p17='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p18='?' (DbType = Boolean), @p19='?' (DbType = DateTime2), @p20='?' (Size = 4000), @p21='?' (DbType = Date), @p22='?' (DbType = Int32), @p23='?' (DbType = Int32), @p24='?' (Size = 4000), @p25='?' (DbType = Int32), @p26='?' (Size = 4000), @p27='?' (DbType = Guid), @p28='?' (DbType = DateTime2), @p29='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [BatchOrigin] ([BatchId], [CreatedAt], [CreatedBy], [Quantity], [SourceBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+      INSERT INTO [LedgerEntry] ([Amount], [CreatedAt], [CreatedBy], [Date], [Description], [DocumentId], [PartyId], [PaymentId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+      INSERT INTO [Payment] ([Amount], [Cancelled], [CreatedAt], [CreatedBy], [Date], [DocumentId], [Method], [Notes], [PartyId], [Reference], [RequestKey], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p30='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p31='?' (DbType = DateTime2), @p32='?' (Size = 4000), @p33='?' (DbType = Date), @p34='?' (Size = 4000), @p35='?' (DbType = Int32), @p36='?' (DbType = Int32), @p37='?' (DbType = Int32), @p38='?' (DbType = DateTime2), @p39='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [LedgerEntry] ([Amount], [CreatedAt], [CreatedBy], [Date], [Description], [DocumentId], [PartyId], [PaymentId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@purchase='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      INNER JOIN [DocumentLine] AS [d] ON [b].[DocumentLineId] = [d].[Id]
+      WHERE [d].[DocumentId] = @purchase
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'FactoryPosting', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, N'تعذر الحفظ الآن، حاول مرة أخرى', 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@f_RequestKey='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [d].[Id], [d].[CancellationReason], [d].[CostPerKg], [d].[CreatedAt], [d].[CreatedBy], [d].[Date], [d].[DirectCost], [d].[InputKg], [d].[Kind], [d].[Notes], [d].[Number], [d].[OutputKg], [d].[PartyId], [d].[ProductionStageId], [d].[RequestKey], [d].[Status], [d].[Total], [d].[UpdatedAt], [d].[UpdatedBy], [d].[Version], [d].[WasteKg], [d].[WasteReason]
+      FROM [Documents] AS [d]
+      WHERE [d].[RequestKey] = @f_RequestKey
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@entry_BatchId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[Id] = @entry_BatchId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@get_Item_Id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[BatchId], [b].[CreatedAt], [b].[CreatedBy], [b].[Quantity], [b].[SourceBatchId], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [BatchOrigin] AS [b]
+      WHERE [b].[BatchId] = @get_Item_Id
+      ORDER BY [b].[SourceBatchId]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p3='?' (DbType = Int32), @p0='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p1='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p2='?' (DbType = DateTime2), @p4='?' (Size = 8) (DbType = Binary), @p5='?' (Size = 4000), @p6='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (DbType = Date), @p10='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p11='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (Size = 4000), @p14='?' (Size = 50), @p15='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p16='?' (DbType = Int32), @p17='?' (DbType = Int32), @p18='?' (DbType = Guid), @p19='?' (DbType = Int32), @p20='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p21='?' (DbType = DateTime2), @p22='?' (Size = 4000), @p23='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p24='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Batches] SET [AvailableKg] = @p0, [RemainingCost] = @p1, [UpdatedAt] = @p2
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p3 AND [Version] = @p4;
+      INSERT INTO [Documents] ([CancellationReason], [CostPerKg], [CreatedAt], [CreatedBy], [Date], [DirectCost], [InputKg], [Kind], [Notes], [Number], [OutputKg], [PartyId], [ProductionStageId], [RequestKey], [Status], [Total], [UpdatedAt], [UpdatedBy], [WasteKg], [WasteReason])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (DbType = Int32), @p28='?' (DbType = Int32), @p29='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p30='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p31='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p32='?' (DbType = DateTime2), @p33='?' (Size = 4000), @p34='?' (DbType = Int32), @p35='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (DbType = Int32), @p39='?' (DbType = Boolean), @p40='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (DbType = Int32), @p44='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p45='?' (DbType = DateTime2), @p46='?' (Size = 4000), @p47='?' (DbType = Int32), @p48='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [DocumentLine] ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p34, @p35, @p36, @p37, @p38, @p39, @p40, @p41, @p42);
+      INSERT INTO [OperationInput] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p51='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (DbType = Date), @p55='?' (DbType = Int32), @p56='?' (DbType = Int32), @p57='?' (Size = 50), @p58='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p59='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p60='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p61='?' (DbType = DateTime2), @p62='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Batches] ([AvailableKg], [CreatedAt], [CreatedBy], [Date], [DocumentLineId], [ItemId], [Number], [OriginalCost], [OriginalKg], [RemainingCost], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p63='?' (DbType = Int32), @p64='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (DbType = Int32), @p68='?' (DbType = Boolean), @p69='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p70='?' (DbType = DateTime2), @p71='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p63, @p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2), @p7='?' (Size = 4000), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime2), @p14='?' (Size = 4000), @p15='?' (DbType = DateTime2), @p16='?' (Size = 4000), @p17='?' (DbType = Int32), @p18='?' (DbType = Int32), @p19='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p20='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p21='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p22='?' (DbType = DateTime2), @p23='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [BatchLineage] ([ChildBatchId], [CreatedAt], [CreatedBy], [Method], [OutputKgAttributed], [ParentBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      INSERT INTO [BatchOrigin] ([BatchId], [CreatedAt], [CreatedBy], [Quantity], [SourceBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14);
+      INSERT INTO [DocumentLine] ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p24='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (DbType = Date), @p28='?' (DbType = Int32), @p29='?' (DbType = Int32), @p30='?' (Size = 50), @p31='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p32='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p33='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p34='?' (DbType = DateTime2), @p35='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Batches] ([AvailableKg], [CreatedAt], [CreatedBy], [Date], [DocumentLineId], [ItemId], [Number], [OriginalCost], [OriginalKg], [RemainingCost], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p36='?' (DbType = Int32), @p37='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p38='?' (DbType = DateTime2), @p39='?' (Size = 4000), @p40='?' (DbType = Int32), @p41='?' (DbType = Boolean), @p42='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p43='?' (DbType = DateTime2), @p44='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2), @p7='?' (Size = 4000), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime2), @p14='?' (Size = 4000), @p17='?' (DbType = Int32), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p18='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [BatchLineage] ([ChildBatchId], [CreatedAt], [CreatedBy], [Method], [OutputKgAttributed], [ParentBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      INSERT INTO [BatchOrigin] ([BatchId], [CreatedAt], [CreatedBy], [Quantity], [SourceBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14);
+      UPDATE [Documents] SET [Total] = @p15, [UpdatedAt] = @p16
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p17 AND [Version] = @p18;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@sort='?' (DbType = Int32), @raw_Id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      INNER JOIN [DocumentLine] AS [d] ON [b].[DocumentLineId] = [d].[Id]
+      WHERE [d].[DocumentId] = @sort AND [b].[ItemId] = @raw_Id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'FactoryPosting', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, N'تعذر الحفظ الآن، حاول مرة أخرى', 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@f_RequestKey='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [d].[Id], [d].[CancellationReason], [d].[CostPerKg], [d].[CreatedAt], [d].[CreatedBy], [d].[Date], [d].[DirectCost], [d].[InputKg], [d].[Kind], [d].[Notes], [d].[Number], [d].[OutputKg], [d].[PartyId], [d].[ProductionStageId], [d].[RequestKey], [d].[Status], [d].[Total], [d].[UpdatedAt], [d].[UpdatedBy], [d].[Version], [d].[WasteKg], [d].[WasteReason]
+      FROM [Documents] AS [d]
+      WHERE [d].[RequestKey] = @f_RequestKey
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@f_ProductionStageId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [ProductionStage] AS [p]
+              WHERE [p].[Id] = @f_ProductionStageId AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@entry_BatchId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[Id] = @entry_BatchId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@get_Item_Id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[BatchId], [b].[CreatedAt], [b].[CreatedBy], [b].[Quantity], [b].[SourceBatchId], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [BatchOrigin] AS [b]
+      WHERE [b].[BatchId] = @get_Item_Id
+      ORDER BY [b].[SourceBatchId]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p3='?' (DbType = Int32), @p0='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p1='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p2='?' (DbType = DateTime2), @p4='?' (Size = 8) (DbType = Binary), @p5='?' (Size = 4000), @p6='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (DbType = Date), @p10='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p11='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (Size = 4000), @p14='?' (Size = 50), @p15='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p16='?' (DbType = Int32), @p17='?' (DbType = Int32), @p18='?' (DbType = Guid), @p19='?' (DbType = Int32), @p20='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p21='?' (DbType = DateTime2), @p22='?' (Size = 4000), @p23='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p24='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Batches] SET [AvailableKg] = @p0, [RemainingCost] = @p1, [UpdatedAt] = @p2
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p3 AND [Version] = @p4;
+      INSERT INTO [Documents] ([CancellationReason], [CostPerKg], [CreatedAt], [CreatedBy], [Date], [DirectCost], [InputKg], [Kind], [Notes], [Number], [OutputKg], [PartyId], [ProductionStageId], [RequestKey], [Status], [Total], [UpdatedAt], [UpdatedBy], [WasteKg], [WasteReason])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (DbType = Int32), @p28='?' (DbType = Int32), @p29='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p30='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p31='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p32='?' (DbType = DateTime2), @p33='?' (Size = 4000), @p34='?' (DbType = Int32), @p35='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (DbType = Int32), @p39='?' (DbType = Boolean), @p40='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (DbType = Int32), @p44='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p45='?' (DbType = DateTime2), @p46='?' (Size = 4000), @p47='?' (DbType = Int32), @p48='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [DocumentLine] ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p34, @p35, @p36, @p37, @p38, @p39, @p40, @p41, @p42);
+      INSERT INTO [OperationInput] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p51='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (DbType = Date), @p55='?' (DbType = Int32), @p56='?' (DbType = Int32), @p57='?' (Size = 50), @p58='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p59='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p60='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p61='?' (DbType = DateTime2), @p62='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Batches] ([AvailableKg], [CreatedAt], [CreatedBy], [Date], [DocumentLineId], [ItemId], [Number], [OriginalCost], [OriginalKg], [RemainingCost], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p63='?' (DbType = Int32), @p64='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (DbType = Int32), @p68='?' (DbType = Boolean), @p69='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p70='?' (DbType = DateTime2), @p71='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p63, @p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2), @p7='?' (Size = 4000), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime2), @p14='?' (Size = 4000), @p17='?' (DbType = Int32), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p18='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [BatchLineage] ([ChildBatchId], [CreatedAt], [CreatedBy], [Method], [OutputKgAttributed], [ParentBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      INSERT INTO [BatchOrigin] ([BatchId], [CreatedAt], [CreatedBy], [Quantity], [SourceBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14);
+      UPDATE [Documents] SET [Total] = @p15, [UpdatedAt] = @p16
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p17 AND [Version] = @p18;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@crush='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      INNER JOIN [DocumentLine] AS [d] ON [b].[DocumentLineId] = [d].[Id]
+      WHERE [d].[DocumentId] = @crush
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'FactoryPosting', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, N'تعذر الحفظ الآن، حاول مرة أخرى', 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@f_RequestKey='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [d].[Id], [d].[CancellationReason], [d].[CostPerKg], [d].[CreatedAt], [d].[CreatedBy], [d].[Date], [d].[DirectCost], [d].[InputKg], [d].[Kind], [d].[Notes], [d].[Number], [d].[OutputKg], [d].[PartyId], [d].[ProductionStageId], [d].[RequestKey], [d].[Status], [d].[Total], [d].[UpdatedAt], [d].[UpdatedBy], [d].[Version], [d].[WasteKg], [d].[WasteReason]
+      FROM [Documents] AS [d]
+      WHERE [d].[RequestKey] = @f_RequestKey
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@f_ProductionStageId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [ProductionStage] AS [p]
+              WHERE [p].[Id] = @f_ProductionStageId AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@entry_BatchId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[Id] = @entry_BatchId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@get_Item_Id='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[BatchId], [b].[CreatedAt], [b].[CreatedBy], [b].[Quantity], [b].[SourceBatchId], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [BatchOrigin] AS [b]
+      WHERE [b].[BatchId] = @get_Item_Id
+      ORDER BY [b].[SourceBatchId]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p3='?' (DbType = Int32), @p0='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p1='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p2='?' (DbType = DateTime2), @p4='?' (Size = 8) (DbType = Binary), @p5='?' (Size = 4000), @p6='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (DbType = Date), @p10='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p11='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (Size = 4000), @p14='?' (Size = 50), @p15='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p16='?' (DbType = Int32), @p17='?' (DbType = Int32), @p18='?' (DbType = Guid), @p19='?' (DbType = Int32), @p20='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p21='?' (DbType = DateTime2), @p22='?' (Size = 4000), @p23='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p24='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Batches] SET [AvailableKg] = @p0, [RemainingCost] = @p1, [UpdatedAt] = @p2
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p3 AND [Version] = @p4;
+      INSERT INTO [Documents] ([CancellationReason], [CostPerKg], [CreatedAt], [CreatedBy], [Date], [DirectCost], [InputKg], [Kind], [Notes], [Number], [OutputKg], [PartyId], [ProductionStageId], [RequestKey], [Status], [Total], [UpdatedAt], [UpdatedBy], [WasteKg], [WasteReason])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (DbType = Int32), @p28='?' (DbType = Int32), @p29='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p30='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p31='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p32='?' (DbType = DateTime2), @p33='?' (Size = 4000), @p34='?' (DbType = Int32), @p35='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p36='?' (DbType = DateTime2), @p37='?' (Size = 4000), @p38='?' (DbType = Int32), @p39='?' (DbType = Boolean), @p40='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p41='?' (DbType = DateTime2), @p42='?' (Size = 4000), @p43='?' (DbType = Int32), @p44='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p45='?' (DbType = DateTime2), @p46='?' (Size = 4000), @p47='?' (DbType = Int32), @p48='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p49='?' (DbType = DateTime2), @p50='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [DocumentLine] ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33);
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p34, @p35, @p36, @p37, @p38, @p39, @p40, @p41, @p42);
+      INSERT INTO [OperationInput] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p43, @p44, @p45, @p46, @p47, @p48, @p49, @p50);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p51='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p52='?' (DbType = DateTime2), @p53='?' (Size = 4000), @p54='?' (DbType = Date), @p55='?' (DbType = Int32), @p56='?' (DbType = Int32), @p57='?' (Size = 50), @p58='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p59='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p60='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p61='?' (DbType = DateTime2), @p62='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Batches] ([AvailableKg], [CreatedAt], [CreatedBy], [Date], [DocumentLineId], [ItemId], [Number], [OriginalCost], [OriginalKg], [RemainingCost], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p51, @p52, @p53, @p54, @p55, @p56, @p57, @p58, @p59, @p60, @p61, @p62);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p63='?' (DbType = Int32), @p64='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p65='?' (DbType = DateTime2), @p66='?' (Size = 4000), @p67='?' (DbType = Int32), @p68='?' (DbType = Boolean), @p69='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p70='?' (DbType = DateTime2), @p71='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [InventoryMovement] ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p63, @p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2), @p7='?' (Size = 4000), @p8='?' (DbType = Int32), @p9='?' (DbType = DateTime2), @p10='?' (Size = 4000), @p11='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p12='?' (DbType = Int32), @p13='?' (DbType = DateTime2), @p14='?' (Size = 4000), @p17='?' (DbType = Int32), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p18='?' (Size = 8) (DbType = Binary)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      INSERT INTO [BatchLineage] ([ChildBatchId], [CreatedAt], [CreatedBy], [Method], [OutputKgAttributed], [ParentBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      INSERT INTO [BatchOrigin] ([BatchId], [CreatedAt], [CreatedBy], [Quantity], [SourceBatchId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14);
+      UPDATE [Documents] SET [Total] = @p15, [UpdatedAt] = @p16
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p17 AND [Version] = @p18;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'FactoryPosting', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, N'تعذر الحفظ الآن، حاول مرة أخرى', 1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@f_RequestKey='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [d].[Id], [d].[CancellationReason], [d].[CostPerKg], [d].[CreatedAt], [d].[CreatedBy], [d].[Date], [d].[DirectCost], [d].[InputKg], [d].[Kind], [d].[Notes], [d].[Number], [d].[OutputKg], [d].[PartyId], [d].[ProductionStageId], [d].[RequestKey], [d].[Status], [d].[Total], [d].[UpdatedAt], [d].[UpdatedBy], [d].[Version], [d].[WasteKg], [d].[WasteReason]
+      FROM [Documents] AS [d]
+      WHERE [d].[RequestKey] = @f_RequestKey
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@f_PartyId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Parties] AS [p]
+              WHERE [p].[Id] = @f_PartyId AND [p].[Kind] = 1 AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Items] AS [i]
+              WHERE [i].[Id] = @l_ItemId AND [i].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT NEXT VALUE FOR dbo.DocumentNumbers AS Value
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@l_ItemId='?' (DbType = Int32), @f_Date='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[ItemId] = @l_ItemId AND [b].[AvailableKg] > 0.0 AND [b].[Date] <= @f_Date
+      ORDER BY [b].[Date], [b].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@a_BatchId='?' (DbType = Int32), @_8__locals2_l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[Id] = @a_BatchId AND [b].[ItemId] = @_8__locals2_l_ItemId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@l_ItemId='?' (DbType = Int32), @f_Date='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[ItemId] = @l_ItemId AND [b].[AvailableKg] > 0.0 AND [b].[Date] <= @f_Date
+      ORDER BY [b].[Date], [b].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@a_BatchId='?' (DbType = Int32), @_8__locals2_l_ItemId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT TOP(2) [b].[Id], [b].[AvailableKg], [b].[CreatedAt], [b].[CreatedBy], [b].[Date], [b].[DocumentLineId], [b].[ItemId], [b].[Number], [b].[OriginalCost], [b].[OriginalKg], [b].[RemainingCost], [b].[UpdatedAt], [b].[UpdatedBy], [b].[Version]
+      FROM [Batches] AS [b]
+      WHERE [b].[Id] = @a_BatchId AND [b].[ItemId] = @_8__locals2_l_ItemId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p3='?' (DbType = Int32), @p0='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p1='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p2='?' (DbType = DateTime2), @p4='?' (Size = 8) (DbType = Binary), @p8='?' (DbType = Int32), @p5='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p6='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p7='?' (DbType = DateTime2), @p9='?' (Size = 8) (DbType = Binary), @p10='?' (Size = 4000), @p11='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p12='?' (DbType = DateTime2), @p13='?' (Size = 4000), @p14='?' (DbType = Date), @p15='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p16='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p17='?' (DbType = Int32), @p18='?' (Size = 4000), @p19='?' (Size = 50), @p20='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p21='?' (DbType = Int32), @p22='?' (DbType = Int32), @p23='?' (DbType = Guid), @p24='?' (DbType = Int32), @p25='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p26='?' (DbType = DateTime2), @p27='?' (Size = 4000), @p28='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p29='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      UPDATE [Batches] SET [AvailableKg] = @p0, [RemainingCost] = @p1, [UpdatedAt] = @p2
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p3 AND [Version] = @p4;
+      UPDATE [Batches] SET [AvailableKg] = @p5, [RemainingCost] = @p6, [UpdatedAt] = @p7
+      OUTPUT INSERTED.[Version]
+      WHERE [Id] = @p8 AND [Version] = @p9;
+      INSERT INTO [Documents] ([CancellationReason], [CostPerKg], [CreatedAt], [CreatedBy], [Date], [DirectCost], [InputKg], [Kind], [Notes], [Number], [OutputKg], [PartyId], [ProductionStageId], [RequestKey], [Status], [Total], [UpdatedAt], [UpdatedBy], [WasteKg], [WasteReason])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@p30='?' (DbType = DateTime2), @p31='?' (Size = 4000), @p32='?' (DbType = Int32), @p33='?' (DbType = Int32), @p34='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p35='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p36='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p37='?' (DbType = DateTime2), @p38='?' (Size = 4000), @p39='?' (DbType = DateTime2), @p40='?' (Size = 4000), @p41='?' (DbType = Int32), @p42='?' (DbType = Int32), @p43='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p44='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p45='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p46='?' (DbType = DateTime2), @p47='?' (Size = 4000), @p48='?' (DbType = Int32), @p49='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p50='?' (DbType = DateTime2), @p51='?' (Size = 4000), @p52='?' (DbType = Int32), @p53='?' (DbType = Boolean), @p54='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p55='?' (DbType = DateTime2), @p56='?' (Size = 4000), @p57='?' (DbType = Int32), @p58='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p59='?' (DbType = DateTime2), @p60='?' (Size = 4000), @p61='?' (DbType = Int32), @p62='?' (DbType = Boolean), @p63='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p64='?' (DbType = DateTime2), @p65='?' (Size = 4000), @p66='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p67='?' (DbType = DateTime2), @p68='?' (Size = 4000), @p69='?' (DbType = Date), @p70='?' (Size = 4000), @p71='?' (DbType = Int32), @p72='?' (DbType = Int32), @p73='?' (DbType = Int32), @p74='?' (DbType = DateTime2), @p75='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET NOCOUNT ON;
+      MERGE [DocumentLine] USING (
+      VALUES (@p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, 0),
+      (@p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47, 1)) AS i ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([CreatedAt], [CreatedBy], [DocumentId], [ItemId], [Quantity], [Total], [UnitPrice], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[CreatedAt], i.[CreatedBy], i.[DocumentId], i.[ItemId], i.[Quantity], i.[Total], i.[UnitPrice], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      MERGE [InventoryMovement] USING (
+      VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55, @p56, 0),
+      (@p57, @p58, @p59, @p60, @p61, @p62, @p63, @p64, @p65, 1)) AS i ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentId], [IsReversal], [Quantity], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[BatchId], i.[Cost], i.[CreatedAt], i.[CreatedBy], i.[DocumentId], i.[IsReversal], i.[Quantity], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+      INSERT INTO [LedgerEntry] ([Amount], [CreatedAt], [CreatedBy], [Date], [Description], [DocumentId], [PartyId], [PaymentId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p66, @p67, @p68, @p69, @p70, @p71, @p72, @p73, @p74, @p75);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p76='?' (DbType = Int32), @p77='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p78='?' (DbType = DateTime2), @p79='?' (Size = 4000), @p80='?' (DbType = Int32), @p81='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p82='?' (DbType = DateTime2), @p83='?' (Size = 4000), @p84='?' (DbType = Int32), @p85='?' (Precision = 18) (Scale = 6) (DbType = Decimal), @p86='?' (DbType = DateTime2), @p87='?' (Size = 4000), @p88='?' (DbType = Int32), @p89='?' (Precision = 18) (Scale = 3) (DbType = Decimal), @p90='?' (DbType = DateTime2), @p91='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [SaleAllocation] USING (
+      VALUES (@p76, @p77, @p78, @p79, @p80, @p81, @p82, @p83, 0),
+      (@p84, @p85, @p86, @p87, @p88, @p89, @p90, @p91, 1)) AS i ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentLineId], [Quantity], [UpdatedAt], [UpdatedBy], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([BatchId], [Cost], [CreatedAt], [CreatedBy], [DocumentLineId], [Quantity], [UpdatedAt], [UpdatedBy])
+      VALUES (i.[BatchId], i.[Cost], i.[CreatedAt], i.[CreatedBy], i.[DocumentLineId], i.[Quantity], i.[UpdatedAt], i.[UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version], i._Position;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@form_PartyId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Parties] AS [p]
+              WHERE [p].[Id] = @form_PartyId AND [p].[IsActive] = CAST(1 AS bit)) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@form_DocumentId='?' (DbType = Int32), @form_PartyId='?' (DbType = Int32), @form_Date='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [Documents] AS [d]
+              WHERE [d].[Id] = @form_DocumentId AND [d].[PartyId] = @form_PartyId AND [d].[Status] = 0 AND [d].[Date] <= @form_Date) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p1='?' (DbType = Boolean), @p2='?' (DbType = DateTime2), @p3='?' (Size = 4000), @p4='?' (DbType = Date), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 4000), @p8='?' (DbType = Int32), @p9='?' (Size = 4000), @p10='?' (DbType = Guid), @p11='?' (DbType = DateTime2), @p12='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [Payment] ([Amount], [Cancelled], [CreatedAt], [CreatedBy], [Date], [DocumentId], [Method], [Notes], [PartyId], [Reference], [RequestKey], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p13='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p14='?' (DbType = DateTime2), @p15='?' (Size = 4000), @p16='?' (DbType = Date), @p17='?' (Size = 4000), @p18='?' (DbType = Int32), @p19='?' (DbType = Int32), @p20='?' (DbType = Int32), @p21='?' (DbType = DateTime2), @p22='?' (Size = 4000)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      INSERT INTO [LedgerEntry] ([Amount], [CreatedAt], [CreatedBy], [Date], [Description], [DocumentId], [PartyId], [PaymentId], [UpdatedAt], [UpdatedBy])
+      OUTPUT INSERTED.[Id], INSERTED.[Version]
+      VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22);
+Development seed complete: admin@factory.local / Factory-Dev!2026

@@ -1,0 +1,314 @@
+PASS: fixture sign-in
+PASS: POST /Associations/Create -> 302
+PASS: POST /WorkerAdvances/Create -> 302
+PASS: POST /Cheques/Create -> 302
+PASS: POST /Expenses/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Attendance/Create -> 302
+PASS: POST /Payroll/Create -> 302
+PASS: POST /Inventory/Opening -> 302
+PASS: POST /Customers/Edit -> 200
+PASS: Arabic validation redisplayed /Customers/Edit
+PASS: POST /Suppliers/Edit -> 200
+PASS: Arabic validation redisplayed /Suppliers/Edit
+PASS: POST /Items/Edit -> 200
+PASS: Arabic validation redisplayed /Items/Edit
+PASS: POST /Workers/Edit -> 200
+PASS: Arabic validation redisplayed /Workers/Edit
+PASS: POST /ProductionStages/Edit -> 200
+PASS: Arabic validation redisplayed /ProductionStages/Edit
+PASS: POST /ExpenseCategories/Edit -> 200
+PASS: Arabic validation redisplayed /ExpenseCategories/Edit
+PASS: POST /Associations/Create -> 200
+PASS: Arabic validation redisplayed /Associations/Create
+PASS: POST /Payroll/Create -> 200
+PASS: Arabic validation redisplayed /Payroll/Create
+PASS: POST /Cheques/Create -> 200
+PASS: Arabic validation redisplayed /Cheques/Create
+PASS: GET /
+PASS: RTL design layout /
+PASS: antiforgery /
+PASS: GET /Account/Login
+PASS: RTL design layout /Account/Login
+PASS: antiforgery /Account/Login
+PASS: GET /Home/Error
+PASS: RTL design layout /Home/Error
+PASS: antiforgery /Home/Error
+PASS: GET /Accounts?tab=suppliers
+PASS: RTL design layout /Accounts?tab=suppliers
+PASS: antiforgery /Accounts?tab=suppliers
+PASS: GET /Attendance/Day
+PASS: RTL design layout /Attendance/Day
+PASS: antiforgery /Attendance/Day
+PASS: antiforgery /Attendance/Day
+PASS: GET /Associations/Trash
+PASS: RTL design layout /Associations/Trash
+PASS: antiforgery /Associations/Trash
+PASS: GET /Inventory/Opening
+PASS: RTL design layout /Inventory/Opening
+PASS: antiforgery /Inventory/Opening
+PASS: antiforgery /Inventory/Opening
+PASS: GET /Payments/Pay
+PASS: RTL design layout /Payments/Pay
+PASS: antiforgery /Payments/Pay
+PASS: antiforgery /Payments/Pay
+PASS: GET /Reports/Profitability
+PASS: RTL design layout /Reports/Profitability
+PASS: antiforgery /Reports/Profitability
+PASS: GET /Reports/Profitability?section=Material&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Material&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Material&from=2026-10-01&to=2026-10-08
+PASS: GET /Reports/Profitability?section=Source&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Source&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Source&from=2026-10-01&to=2026-10-08
+PASS: GET /Reports/Profitability?section=Monthly&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Monthly&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Monthly&from=2026-10-01&to=2026-10-08
+PASS: GET /Reports/Profitability?section=Prices&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Prices&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Prices&from=2026-10-01&to=2026-10-08
+PASS: GET /Reports/Profitability?section=Valuation&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Valuation&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Valuation&from=2026-10-01&to=2026-10-08
+PASS: GET /Reports/Profitability?section=Expenses&from=2026-10-01&to=2026-10-08
+PASS: RTL design layout /Reports/Profitability?section=Expenses&from=2026-10-01&to=2026-10-08
+PASS: antiforgery /Reports/Profitability?section=Expenses&from=2026-10-01&to=2026-10-08
+PASS: GET /Accounts
+PASS: RTL design layout /Accounts
+PASS: antiforgery /Accounts
+PASS: GET /Associations/Create
+PASS: RTL design layout /Associations/Create
+PASS: antiforgery /Associations/Create
+PASS: antiforgery /Associations/Create
+PASS: GET /Associations
+PASS: RTL design layout /Associations
+PASS: antiforgery /Associations
+PASS: antiforgery /Associations
+PASS: GET /Reports?type=Association
+PASS: RTL design layout /Reports?type=Association
+PASS: antiforgery /Reports?type=Association
+PASS: GET /Attendance/Create
+PASS: RTL design layout /Attendance/Create
+PASS: antiforgery /Attendance/Create
+PASS: antiforgery /Attendance/Create
+PASS: GET /Attendance
+PASS: RTL design layout /Attendance
+PASS: antiforgery /Attendance
+PASS: GET /Reports?type=Attendance
+PASS: RTL design layout /Reports?type=Attendance
+PASS: antiforgery /Reports?type=Attendance
+PASS: GET /Cheques/Create
+PASS: RTL design layout /Cheques/Create
+PASS: antiforgery /Cheques/Create
+PASS: antiforgery /Cheques/Create
+PASS: GET /Cheques
+PASS: RTL design layout /Cheques
+PASS: antiforgery /Cheques
+PASS: antiforgery /Cheques
+PASS: GET /Reports?type=Cheque
+PASS: RTL design layout /Reports?type=Cheque
+PASS: antiforgery /Reports?type=Cheque
+PASS: GET /Customers/Edit
+PASS: RTL design layout /Customers/Edit
+PASS: antiforgery /Customers/Edit
+PASS: antiforgery /Customers/Edit
+PASS: GET /Customers
+PASS: RTL design layout /Customers
+PASS: antiforgery /Customers
+PASS: GET /ExpenseCategories/Edit
+PASS: RTL design layout /ExpenseCategories/Edit
+PASS: antiforgery /ExpenseCategories/Edit
+PASS: antiforgery /ExpenseCategories/Edit
+PASS: GET /ExpenseCategories
+PASS: RTL design layout /ExpenseCategories
+PASS: antiforgery /ExpenseCategories
+PASS: GET /Expenses/Create
+PASS: RTL design layout /Expenses/Create
+PASS: antiforgery /Expenses/Create
+PASS: antiforgery /Expenses/Create
+PASS: GET /Expenses
+PASS: RTL design layout /Expenses
+PASS: antiforgery /Expenses
+PASS: GET /Reports?type=Expense
+PASS: RTL design layout /Reports?type=Expense
+PASS: antiforgery /Reports?type=Expense
+PASS: GET /Inventory
+PASS: RTL design layout /Inventory
+PASS: antiforgery /Inventory
+PASS: GET /Items/Edit
+PASS: RTL design layout /Items/Edit
+PASS: antiforgery /Items/Edit
+PASS: antiforgery /Items/Edit
+PASS: GET /Items
+PASS: RTL design layout /Items
+PASS: antiforgery /Items
+PASS: GET /More
+PASS: RTL design layout /More
+PASS: antiforgery /More
+PASS: GET /Operations
+PASS: RTL design layout /Operations
+PASS: antiforgery /Operations
+PASS: GET /Operations?batchId=6
+PASS: RTL design layout /Operations?batchId=6
+PASS: antiforgery /Operations?batchId=6
+PASS: GET /Operations?batchId=2
+PASS: RTL design layout /Operations?batchId=2
+PASS: antiforgery /Operations?batchId=2
+PASS: GET /Operations?batchId=5
+PASS: RTL design layout /Operations?batchId=5
+PASS: antiforgery /Operations?batchId=5
+PASS: GET /Operations?batchId=3
+PASS: RTL design layout /Operations?batchId=3
+PASS: antiforgery /Operations?batchId=3
+PASS: GET /Payroll/Create
+PASS: RTL design layout /Payroll/Create
+PASS: antiforgery /Payroll/Create
+PASS: antiforgery /Payroll/Create
+PASS: GET /Payroll
+PASS: RTL design layout /Payroll
+PASS: antiforgery /Payroll
+PASS: GET /Production/Create
+PASS: RTL design layout /Production/Create
+PASS: antiforgery /Production/Create
+PASS: antiforgery /Production/Create
+PASS: GET /Production
+PASS: RTL design layout /Production
+PASS: antiforgery /Production
+PASS: GET /ProductionStages/Edit
+PASS: RTL design layout /ProductionStages/Edit
+PASS: antiforgery /ProductionStages/Edit
+PASS: antiforgery /ProductionStages/Edit
+PASS: GET /ProductionStages
+PASS: RTL design layout /ProductionStages
+PASS: antiforgery /ProductionStages
+PASS: GET /Purchases/Create
+PASS: RTL design layout /Purchases/Create
+PASS: antiforgery /Purchases/Create
+PASS: antiforgery /Purchases/Create
+PASS: antiforgery /Purchases/Create
+PASS: GET /Purchases
+PASS: RTL design layout /Purchases
+PASS: antiforgery /Purchases
+PASS: GET /Reports
+PASS: RTL design layout /Reports
+PASS: antiforgery /Reports
+PASS: GET /Reports?page=2
+PASS: RTL design layout /Reports?page=2
+PASS: antiforgery /Reports?page=2
+PASS: GET /Sales/Create
+PASS: RTL design layout /Sales/Create
+PASS: antiforgery /Sales/Create
+PASS: antiforgery /Sales/Create
+PASS: antiforgery /Sales/Create
+PASS: GET /Sales
+PASS: RTL design layout /Sales
+PASS: antiforgery /Sales
+PASS: GET /Sorting/Create
+PASS: RTL design layout /Sorting/Create
+PASS: antiforgery /Sorting/Create
+PASS: antiforgery /Sorting/Create
+PASS: GET /Sorting
+PASS: RTL design layout /Sorting
+PASS: antiforgery /Sorting
+PASS: GET /Suppliers/Edit
+PASS: RTL design layout /Suppliers/Edit
+PASS: antiforgery /Suppliers/Edit
+PASS: antiforgery /Suppliers/Edit
+PASS: GET /Suppliers
+PASS: RTL design layout /Suppliers
+PASS: antiforgery /Suppliers
+PASS: GET /WorkerAdvances/Create
+PASS: RTL design layout /WorkerAdvances/Create
+PASS: antiforgery /WorkerAdvances/Create
+PASS: antiforgery /WorkerAdvances/Create
+PASS: GET /WorkerAdvances
+PASS: RTL design layout /WorkerAdvances
+PASS: antiforgery /WorkerAdvances
+PASS: GET /Reports?type=Advance
+PASS: RTL design layout /Reports?type=Advance
+PASS: antiforgery /Reports?type=Advance
+PASS: GET /Workers/Edit
+PASS: RTL design layout /Workers/Edit
+PASS: antiforgery /Workers/Edit
+PASS: antiforgery /Workers/Edit
+PASS: GET /Workers
+PASS: RTL design layout /Workers
+PASS: antiforgery /Workers
+PASS: GET /Purchases/Details/1
+PASS: RTL design layout /Purchases/Details/1
+PASS: antiforgery /Purchases/Details/1
+PASS: antiforgery /Purchases/Details/1
+PASS: GET /Sorting/Details/2
+PASS: RTL design layout /Sorting/Details/2
+PASS: antiforgery /Sorting/Details/2
+PASS: antiforgery /Sorting/Details/2
+PASS: GET /Production/Details/3
+PASS: RTL design layout /Production/Details/3
+PASS: antiforgery /Production/Details/3
+PASS: antiforgery /Production/Details/3
+PASS: GET /Production/Details/4
+PASS: RTL design layout /Production/Details/4
+PASS: antiforgery /Production/Details/4
+PASS: antiforgery /Production/Details/4
+PASS: GET /Sales/Details/5
+PASS: RTL design layout /Sales/Details/5
+PASS: antiforgery /Sales/Details/5
+PASS: antiforgery /Sales/Details/5
+PASS: GET /Inventory/Details/2
+PASS: RTL design layout /Inventory/Details/2
+PASS: antiforgery /Inventory/Details/2
+PASS: GET /Workers/Details/1
+PASS: RTL design layout /Workers/Details/1
+PASS: antiforgery /Workers/Details/1
+PASS: GET /Customers/Details/2
+PASS: RTL design layout /Customers/Details/2
+PASS: antiforgery /Customers/Details/2
+PASS: antiforgery /Customers/Details/2
+PASS: GET /Suppliers/Details/1
+PASS: RTL design layout /Suppliers/Details/1
+PASS: antiforgery /Suppliers/Details/1
+PASS: antiforgery /Suppliers/Details/1
+PASS: GET /Associations/Edit/1
+PASS: RTL design layout /Associations/Edit/1
+PASS: antiforgery /Associations/Edit/1
+PASS: antiforgery /Associations/Edit/1
+PASS: GET /Associations/EditInstallment/1
+PASS: RTL design layout /Associations/EditInstallment/1
+PASS: antiforgery /Associations/EditInstallment/1
+PASS: antiforgery /Associations/EditInstallment/1
+PASS: GET /Associations/Delete/1
+PASS: RTL design layout /Associations/Delete/1
+PASS: antiforgery /Associations/Delete/1
+PASS: antiforgery /Associations/Delete/1
+PASS: GET /Associations/DeleteInstallment/1
+PASS: RTL design layout /Associations/DeleteInstallment/1
+PASS: antiforgery /Associations/DeleteInstallment/1
+PASS: antiforgery /Associations/DeleteInstallment/1
+PASS: GET /Attendance/Edit/1
+PASS: RTL design layout /Attendance/Edit/1
+PASS: antiforgery /Attendance/Edit/1
+PASS: antiforgery /Attendance/Edit/1
+PASS: GET /Expenses/Details/1
+PASS: RTL design layout /Expenses/Details/1
+PASS: antiforgery /Expenses/Details/1
+PASS: GET /FinancialCorrections/Reverse?kind=Expense&id=1
+PASS: RTL design layout /FinancialCorrections/Reverse?kind=Expense&id=1
+PASS: antiforgery /FinancialCorrections/Reverse?kind=Expense&id=1
+PASS: antiforgery /FinancialCorrections/Reverse?kind=Expense&id=1
+PASS: GET /Payroll/Details/1
+PASS: RTL design layout /Payroll/Details/1
+PASS: antiforgery /Payroll/Details/1
+PASS: antiforgery /Payroll/Details/1
+PASS: antiforgery /Payroll/Details/1
+PASS: GET /Expenses/Review/1
+PASS: RTL design layout /Expenses/Review/1
+PASS: antiforgery /Expenses/Review/1
+PASS: antiforgery /Expenses/Review/1
+PASS: local asset /css/figma.css
+PASS: local asset /css/cairo.css
+PASS: local asset /js/figma.js
+313 checks passed; 80 page/state renders.

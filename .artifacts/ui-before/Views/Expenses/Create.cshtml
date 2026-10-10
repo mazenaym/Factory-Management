@@ -1,0 +1,10 @@
+@model CreateExpenseViewModel
+@{ViewData["Title"]="تسجيل مصروف";}
+<div class="page-heading"><div><span class="eyebrow">مصروفات اليوم</span><h1>تسجيل مصروف</h1></div><a href="/">الرئيسية ←</a></div>
+<form method="post" class="panel compact-form"><input asp-for="RequestKey" type="hidden"/><div asp-validation-summary="All"></div>
+<label asp-for="CategoryId">فئة المصروف</label><select asp-for="CategoryId" class="form-select" required><option value="">اختر النوع</option>@foreach(ExpenseCategory choice in ViewBag.Categories){<option value="@choice.Id">@choice.Name</option>}</select>
+<div class="form-grid"><div><label asp-for="Amount">المبلغ ج.م</label><input asp-for="Amount" type="number" class="form-control" min=".01" step=".01" required/></div><div><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div></div>
+<label asp-for="Notes">ملاحظات (اختياري)</label><textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+<label asp-for="Name">وصف المصروف</label><input asp-for="Name" class="form-control" required maxlength="500"/><partial name="_TreatmentFields" model="Model"/><details class="advanced"><summary>تفاصيل الدفع</summary><label asp-for="Method">طريقة الدفع</label><select asp-for="Method" class="form-select">@foreach(var m in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@m">@Labels.Name(m)</option>}</select></details>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ المصروف</button><a href="/Accounts">رجوع</a></div></form>
+

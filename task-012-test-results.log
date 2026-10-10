@@ -1,0 +1,456 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  PlasticFactoryManagement -> E:\Projects\inventory\bin\Debug\net10.0\PlasticFactoryManagement.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.73
+Using launch settings from E:\Projects\inventory\Properties\launchSettings.json...
+PASS: purchase stock
+PASS: credit and partial supplier balance
+PASS: sorting output
+PASS: proportional multi-source lineage
+PASS: waste cost absorbed
+PASS: reject output exceeds input
+PASS: partial batch consumption
+PASS: multi-level lineage
+PASS: persisted FIFO sale allocation
+PASS: customer credit
+PASS: insufficient stock rollback
+PASS: atomic rollback
+PASS: manual allocation
+PASS: sale origins remain historical after later consumption
+PASS: expense notes persisted
+PASS: supplier payment
+PASS: cheque settles on cashing
+PASS: cheque settles once
+PASS: month-end association dates
+PASS: payroll absence overtime advance
+PASS: replayed finalization cannot mark payroll paid
+PASS: advance deduction once
+PASS: finalized attendance locked
+PASS: overlapping payroll rejected
+PASS: daily attendance rejects invalid later row
+PASS: daily attendance rolls back the whole roster
+PASS: daily attendance saves every worker together
+PASS: daily attendance preserves partial day and overtime
+PASS: daily attendance replay cannot duplicate records
+PASS: daily roster cannot add attendance to finalized payroll
+PASS: daily roster preserves previously recorded workers
+PASS: concurrent sales only one succeeds
+PASS: concurrent stock stays nonnegative
+PASS: purchase request idempotency
+PASS: FIFO spans oldest batches
+PASS: sale reversal restores inventory
+PASS: cannot cancel consumed purchase
+PASS: purchase with historical movements cannot be cancelled
+PASS: returned pending cheque does not settle debt
+PASS: association partial payment
+PASS: association overpayment rejected
+PASS: monthly prices weighted by kilograms
+PASS: origin attribution conserves output mass
+PASS: consolidated dashboard uses current inventory
+PASS: accounts hub preserves ledger balances
+PASS: batch workbench separates historical origins from remaining stock
+PASS: association month summary counts all scheduled associations
+PASS: association month summary separates partial payments and future prepayments
+PASS: association summary finds next unpaid due date
+PASS: association card preserves own turn and clamped due dates
+PASS: association full payment refreshes remaining monthly obligations
+PASS: association focus and pagination do not change monthly totals
+PASS: association delete rejects a preview predating a payment
+PASS: association metadata and added rounds save
+PASS: metadata editing preserves existing installment overrides
+PASS: schedule update changes only completely unpaid rounds
+PASS: installment cannot be reduced below its recorded payments
+PASS: individual installment editing preserves payment history
+PASS: stale installment edit rejected
+PASS: deleted installment is excluded from monthly totals and paid summary
+PASS: deleted installment and payments leave active summaries
+PASS: deleted installment retains recoverable payment records
+PASS: restoring installment restores monthly totals exactly
+PASS: installment restore recovers original payments
+PASS: whole association deletion excludes all related active records
+PASS: cannot pay a deleted association
+PASS: association restore preserves individually deleted rounds and payment history
+PASS: shortening cannot silently discard rounds with payments
+PASS: failed schedule change leaves all rounds intact
+warn: Microsoft.EntityFrameworkCore.Query[10103]
+      The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+PASS: financial replay returns original result 0
+PASS: financial replay returns original result 1
+PASS: financial replay returns original result 2
+PASS: concurrent expense requests have one effect
+PASS: concurrent advance requests have one effect
+PASS: concurrent association requests have one effect
+PASS: expense rejects changed payload
+PASS: advance rejects changed payload
+PASS: association rejects changed payload
+PASS: missing key rejected
+PASS: key cannot be reused across operations
+PASS: failed request rolls back
+PASS: failed request does not consume key
+PASS: corrected failed request and new key succeed
+PASS: purchase concurrent replay returns same ID
+PASS: purchase durable replay returns original ID
+PASS: purchase replay preserves effects and request
+PASS: purchase concurrent requests post once
+PASS: sale FIFO concurrent replay returns same ID
+PASS: sale FIFO durable replay returns original ID
+PASS: sale FIFO replay preserves effects and request
+PASS: sale FIFO concurrent requests post once
+PASS: production concurrent replay returns same ID
+PASS: production durable replay returns original ID
+PASS: production replay preserves effects and request
+PASS: production concurrent requests post once
+PASS: sorting concurrent replay returns same ID
+PASS: sorting durable replay returns original ID
+PASS: sorting replay preserves effects and request
+PASS: sorting concurrent requests post once
+PASS: collection concurrent replay returns same ID
+PASS: collection durable replay returns original ID
+PASS: collection replay preserves effects and request
+PASS: collection concurrent requests post once
+PASS: CreatePurchaseViewModel rejects changed supplier
+PASS: CreatePurchaseViewModel rejects changed date
+PASS: CreatePurchaseViewModel rejects changed notes
+PASS: CreatePurchaseViewModel rejects changed paid
+PASS: CreatePurchaseViewModel rejects changed method
+PASS: CreatePurchaseViewModel rejects changed item
+PASS: CreatePurchaseViewModel rejects changed quantity
+PASS: CreatePurchaseViewModel rejects changed price
+PASS: CreatePurchaseViewModel rejects changed lines
+PASS: CreatePurchaseViewModel conflicting payloads have no effects
+PASS: CreateSaleViewModel rejects changed customer
+PASS: CreateSaleViewModel rejects changed date
+PASS: CreateSaleViewModel rejects changed notes
+PASS: CreateSaleViewModel rejects changed paid
+PASS: CreateSaleViewModel rejects changed method
+PASS: CreateSaleViewModel rejects changed item
+PASS: CreateSaleViewModel rejects changed quantity
+PASS: CreateSaleViewModel rejects changed price
+PASS: CreateSaleViewModel rejects changed allocation mode
+PASS: CreateSaleViewModel conflicting payloads have no effects
+PASS: CreateProductionViewModel rejects changed date
+PASS: CreateProductionViewModel rejects changed notes
+PASS: CreateProductionViewModel rejects changed stage
+PASS: CreateProductionViewModel rejects changed input batch
+PASS: CreateProductionViewModel rejects changed input quantity
+PASS: CreateProductionViewModel rejects changed output item
+PASS: CreateProductionViewModel rejects changed output quantity
+PASS: CreateProductionViewModel rejects changed waste
+PASS: CreateProductionViewModel rejects changed waste reason
+PASS: CreateProductionViewModel rejects changed cost per kg
+PASS: CreateProductionViewModel rejects changed direct cost
+PASS: CreateProductionViewModel conflicting payloads have no effects
+PASS: CreateSortingViewModel rejects changed input
+PASS: CreateSortingViewModel rejects changed output
+PASS: CreateSortingViewModel rejects changed cost
+PASS: CreateSortingViewModel rejects changed notes
+PASS: CreateSortingViewModel conflicting payloads have no effects
+PASS: RecordPaymentViewModel rejects changed party
+PASS: RecordPaymentViewModel rejects changed document
+PASS: RecordPaymentViewModel rejects changed date
+PASS: RecordPaymentViewModel rejects changed amount
+PASS: RecordPaymentViewModel rejects changed method
+PASS: RecordPaymentViewModel rejects changed reference
+PASS: RecordPaymentViewModel rejects changed notes
+PASS: RecordPaymentViewModel conflicting payloads have no effects
+PASS: operation 0 rejects operation 1 key
+PASS: operation 0 rejects operation 2 key
+PASS: operation 0 rejects operation 3 key
+PASS: operation 0 rejects operation 4 key
+PASS: core operation rejects empty key 0
+PASS: operation 1 rejects operation 0 key
+PASS: operation 1 rejects operation 2 key
+PASS: operation 1 rejects operation 3 key
+PASS: operation 1 rejects operation 4 key
+PASS: core operation rejects empty key 1
+PASS: operation 2 rejects operation 0 key
+PASS: operation 2 rejects operation 1 key
+PASS: operation 2 rejects operation 3 key
+PASS: operation 2 rejects operation 4 key
+PASS: core operation rejects empty key 2
+PASS: operation 3 rejects operation 0 key
+PASS: operation 3 rejects operation 1 key
+PASS: operation 3 rejects operation 2 key
+PASS: operation 3 rejects operation 4 key
+PASS: core operation rejects empty key 3
+PASS: operation 4 rejects operation 0 key
+PASS: operation 4 rejects operation 1 key
+PASS: operation 4 rejects operation 2 key
+PASS: operation 4 rejects operation 3 key
+PASS: core operation rejects empty key 4
+PASS: operation conflicts and empty keys have no effects
+PASS: decimal formatting does not change replay payload
+PASS: manual allocation replay returns same ID
+PASS: CreateSaleViewModel rejects changed batch
+PASS: CreateSaleViewModel rejects changed allocation quantity
+PASS: CreateSaleViewModel conflicting payloads have no effects
+PASS: failed FIFO sale rejected
+PASS: failed FIFO sale rolls back and preserves request
+PASS: corrected failed request can reuse unconsumed key
+PASS: cancelled operations replay original IDs without reposting
+PASS: replay precedes current party validation
+PASS: replay precedes current stage validation
+PASS: legacy document key cannot silently replay without fingerprint
+PASS: internal or legacy payment key cannot be claimed by collection
+PASS: legacy document key is reserved across operations
+PASS: reversal preview finds Expense
+PASS: reversal preview finds WorkerAdvance
+PASS: reversal preview finds AssociationPayment
+PASS: reversal rejects reason
+PASS: reversal rejects long reason
+PASS: reversal rejects early date
+PASS: reversal rejects future date
+PASS: reversal rejects stale version
+PASS: reversal rejects missing key
+PASS: reversal rejects unknown record
+PASS: reversal rejects invalid kind
+PASS: invalid reversals leave no financial effects
+PASS: concurrent same-key expense reversal returns one result
+PASS: concurrent same-key association reversal returns one result
+PASS: different keys cannot reverse the same advance twice
+PASS: exactly one reversal per original record
+PASS: reversals record server user, execution time, business date and reason
+PASS: reversal amounts exactly negate original amounts
+PASS: reversal preserves every original record
+PASS: original amounts, dates and notes remain unchanged
+PASS: successful reversal replay returns original result
+PASS: new key cannot repeat Expense reversal
+PASS: new key cannot repeat WorkerAdvance reversal
+PASS: new key cannot repeat AssociationPayment reversal
+PASS: reversal key rejects changed reason
+PASS: reversal key cannot switch operation
+PASS: creation key cannot be reused for reversal
+PASS: duplicate and conflicting reversals have no effects
+PASS: dashboard expense net and advance balance reflect reversal
+PASS: expense reversal preserves earlier period totals
+PASS: accounts monthly expenses reflect dated reversal
+PASS: association paid and outstanding totals reflect reversal
+PASS: association reversal invalidates stale delete preview
+PASS: expense report retains original and dated negative audited movement
+PASS: expense report filters reversal by its own date
+PASS: advance report preserves amount with zero remaining balance
+PASS: worker account shows corrected balance and retained history
+PASS: daily activity exposes reversal history
+PASS: creation replay cannot reactivate reversed operations
+PASS: association can repay only reopened balance after reversal
+PASS: association replacement payment has correct net balance
+PASS: reversal preview finds WorkerAdvance
+PASS: deducted advance cannot be reversed
+PASS: reversal preview finds WorkerAdvance
+PASS: draft payroll protects its pending advance deduction
+PASS: blocked reversal leaves no correction or consumed key
+PASS: payroll finalization never deducts reversed advances
+PASS: payroll generation excludes reversed advance balances
+PASS: payroll cannot consume reversed advances from a stale draft
+PASS: stale payroll finalization rolls back without advance deductions
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'PlasticFactoryManagement.Data.ApplicationDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.FinancialCorrection' with unique index 'IX_FinancialCorrection_ExpenseId'. The duplicate key value is (4).
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:ab68699f-b11d-4410-ad0c-7a910295c3f5
+      Error Number:2601,State:1,Class:14
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.FinancialCorrection' with unique index 'IX_FinancialCorrection_ExpenseId'. The duplicate key value is (4).
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:ab68699f-b11d-4410-ad0c-7a910295c3f5
+      Error Number:2601,State:1,Class:14
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+PASS: database unique constraint prevents a second reversal
+PASS: restore deleted association before reversing its payment
+PASS: association restore preserves reversal history and corrected balance
+PASS: EditItemViewModel creation does not require original version
+PASS: EditItemViewModel edit pages carry original SQL rowversion
+PASS: EditItemViewModel concurrent edits allow one winner
+PASS: EditItemViewModel preserves all winning edits without mixed fields
+PASS: EditItemViewModel successful update advances rowversion
+PASS: EditItemViewModel controller displays clear conflict and preserves submitted form
+PASS: EditItemViewModel conflict never substitutes a fresh token
+PASS: EditItemViewModel repeated stale submission cannot succeed
+PASS: EditItemViewModel stale service call is rejected independently of controller
+PASS: EditItemViewModel rejected update preserves data, audit and version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditItemViewModel invalid tokens cannot alter data or audit
+PASS: EditItemViewModel reopened form can save reviewed changes
+PASS: EditItemViewModel reviewed update persists
+PASS: EditItemViewModel unchanged stale form still executes concurrency check
+PASS: EditItemViewModel unchanged fresh form safely advances version
+PASS: EditItemViewModel updates and conflicts do not add financial entries
+PASS: EditItemViewModel missing target is a controlled validation error
+PASS: EditSupplierViewModel creation does not require original version
+PASS: EditSupplierViewModel edit pages carry original SQL rowversion
+PASS: EditSupplierViewModel concurrent edits allow one winner
+PASS: EditSupplierViewModel preserves all winning edits without mixed fields
+PASS: EditSupplierViewModel successful update advances rowversion
+PASS: EditSupplierViewModel controller displays clear conflict and preserves submitted form
+PASS: EditSupplierViewModel conflict never substitutes a fresh token
+PASS: EditSupplierViewModel repeated stale submission cannot succeed
+PASS: EditSupplierViewModel stale service call is rejected independently of controller
+PASS: EditSupplierViewModel rejected update preserves data, audit and version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditSupplierViewModel invalid tokens cannot alter data or audit
+PASS: EditSupplierViewModel reopened form can save reviewed changes
+PASS: EditSupplierViewModel reviewed update persists
+PASS: EditSupplierViewModel unchanged stale form still executes concurrency check
+PASS: EditSupplierViewModel unchanged fresh form safely advances version
+PASS: EditSupplierViewModel updates and conflicts do not add financial entries
+PASS: EditSupplierViewModel missing target is a controlled validation error
+PASS: EditCustomerViewModel creation does not require original version
+PASS: EditCustomerViewModel edit pages carry original SQL rowversion
+PASS: EditCustomerViewModel concurrent edits allow one winner
+PASS: EditCustomerViewModel preserves all winning edits without mixed fields
+PASS: EditCustomerViewModel successful update advances rowversion
+PASS: EditCustomerViewModel controller displays clear conflict and preserves submitted form
+PASS: EditCustomerViewModel conflict never substitutes a fresh token
+PASS: EditCustomerViewModel repeated stale submission cannot succeed
+PASS: EditCustomerViewModel stale service call is rejected independently of controller
+PASS: EditCustomerViewModel rejected update preserves data, audit and version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditCustomerViewModel invalid tokens cannot alter data or audit
+PASS: EditCustomerViewModel reopened form can save reviewed changes
+PASS: EditCustomerViewModel reviewed update persists
+PASS: EditCustomerViewModel unchanged stale form still executes concurrency check
+PASS: EditCustomerViewModel unchanged fresh form safely advances version
+PASS: EditCustomerViewModel updates and conflicts do not add financial entries
+PASS: EditCustomerViewModel missing target is a controlled validation error
+PASS: EditWorkerViewModel creation does not require original version
+PASS: EditWorkerViewModel edit pages carry original SQL rowversion
+PASS: EditWorkerViewModel concurrent edits allow one winner
+PASS: EditWorkerViewModel preserves all winning edits without mixed fields
+PASS: EditWorkerViewModel successful update advances rowversion
+PASS: EditWorkerViewModel controller displays clear conflict and preserves submitted form
+PASS: EditWorkerViewModel conflict never substitutes a fresh token
+PASS: EditWorkerViewModel repeated stale submission cannot succeed
+PASS: EditWorkerViewModel stale service call is rejected independently of controller
+PASS: EditWorkerViewModel rejected update preserves data, audit and version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditWorkerViewModel invalid tokens cannot alter data or audit
+PASS: EditWorkerViewModel reopened form can save reviewed changes
+PASS: EditWorkerViewModel reviewed update persists
+PASS: EditWorkerViewModel unchanged stale form still executes concurrency check
+PASS: EditWorkerViewModel unchanged fresh form safely advances version
+PASS: EditWorkerViewModel updates and conflicts do not add financial entries
+PASS: EditWorkerViewModel missing target is a controlled validation error
+PASS: customer service cannot update supplier even with matching version
+PASS: supplier service cannot update customer even with matching version
+PASS: inline party creation remains compatible with edit concurrency protection
+PASS: draft stores original attendance totals and overtime rate snapshot
+PASS: attendance correction rejects reason
+PASS: attendance correction rejects reason length
+PASS: attendance correction rejects status
+PASS: attendance correction rejects partial zero
+PASS: attendance correction rejects partial one
+PASS: attendance correction rejects fraction precision
+PASS: attendance correction rejects negative overtime
+PASS: attendance correction rejects overtime limit
+PASS: attendance correction rejects overtime precision
+PASS: attendance correction rejects missing token
+PASS: attendance correction rejects invalid token
+PASS: attendance correction rejects empty key
+PASS: attendance correction rejects missing attendance
+PASS: invalid corrections leave attendance, draft and audit unchanged
+PASS: concurrent attendance correction replay returns same history ID
+PASS: correction preserves original day identity and creation audit
+PASS: partial day correction refreshes absence, overtime, capped advance and net using saved rates
+PASS: attendance correction preserves manual payroll adjustment and reason
+PASS: draft recalculation does not consume worker advances
+PASS: history retains exact previous/new values, reason and server execution user/time
+PASS: payroll recalculation audit retains before/after financial values
+PASS: correction replay does not repeat draft or history changes
+PASS: attendance correction key rejects changed payload
+PASS: stale correction retains submitted values and displays conflict
+PASS: stale correction rolls back attendance, draft, history and key atomically
+PASS: present correction normalizes full day and refreshes draft
+PASS: no-op attendance correction does not create history
+PASS: concurrent finalize sees a consistent corrected payroll snapshot
+PASS: finalized payroll locks attendance correction
+PASS: paid payroll locks attendance correction
+PASS: successful correction replay remains harmless after payroll approval
+PASS: corrected advance deduction is consumed once at approval
+PASS: approved attendance page exposes read-only correction history
+PASS: negative payroll net rejects attendance correction
+PASS: failed recalculation rolls back day, draft, audit and request key
+PASS: unapproved day can be corrected before any payroll exists
+PASS: attendance report links to correction history
+PASS: stock reconciliation LOT-2026-000002
+PASS: stock reconciliation LOT-2026-000004
+PASS: stock reconciliation LOT-2026-000006
+PASS: stock reconciliation LOT-2026-000007
+PASS: stock reconciliation LOT-2026-000009
+PASS: stock reconciliation LOT-2026-000011
+PASS: stock reconciliation LOT-2026-000017
+PASS: stock reconciliation LOT-2026-000021
+PASS: stock reconciliation LOT-2026-000024
+PASS: stock reconciliation LOT-2026-000027
+PASS: stock reconciliation LOT-2026-000029
+385 checks passed.

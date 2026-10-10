@@ -1,0 +1,33 @@
+PASS HTTP: anonymous challenged /Inventory/Opening
+PASS HTTP: anonymous challenged /Inventory/OpeningDetails/1
+PASS HTTP: login admin@factory.local
+PASS HTTP: opening form renders Arabic RTL
+PASS HTTP: missing historical cost rejected by MVC binding
+PASS HTTP: stage mismatch rejected and request key retained
+PASS HTTP: opening POST requires antiforgery token
+PASS HTTP: valid opening posts to dedicated details
+PASS HTTP: opening detail shows historical value unit cost date and origin
+PASS HTTP: HTTP retry returns same opening document
+PASS HTTP: HTTP retries create one receipt
+PASS HTTP: HTTP opening creates no purchase or supplier ledger
+PASS HTTP: inventory has usable entry link and opening batch
+PASS HTTP: batch history links opening document and labels origin
+PASS HTTP: operations shows opening origin
+PASS HTTP: MVC sale accepts opening batch
+PASS HTTP: sale renders opening origin without supplier
+PASS HTTP: HTTP sale consumes exact historical cost
+PASS HTTP: MVC reversal of used opening shows error without stock changes
+PASS HTTP: opening form renders Arabic RTL
+PASS HTTP: separate unused opening posts
+PASS HTTP: MVC unused opening reverses with reason and exact cost
+PASS HTTP: login opening-owner@factory.local
+PASS HTTP: opening form renders Arabic RTL
+PASS HTTP: Owner can post known zero-cost opening inventory
+PASS HTTP: login opening-employee@factory.local
+PASS HTTP: Employee inventory hides opening entry and costs
+PASS HTTP: Employee denied opening endpoint /Inventory/Opening
+PASS HTTP: Employee denied opening endpoint /Inventory/OpeningDetails/6
+PASS HTTP: Employee denied opening endpoint /Inventory/Opening
+PASS HTTP: Employee denied opening endpoint /Inventory/ReverseOpening
+31 HTTP checks passed.
+Disposable HTTP database cleanup: OK

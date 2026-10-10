@@ -1,0 +1,1314 @@
+Using launch settings from E:\Projects\inventory\Properties\launchSettings.json...
+PASS: purchase stock
+PASS: credit and partial supplier balance
+PASS: sorting output
+PASS: proportional multi-source lineage
+PASS: waste cost absorbed
+PASS: reject output exceeds input
+PASS: partial batch consumption
+PASS: multi-level lineage
+PASS: persisted FIFO sale allocation
+PASS: customer credit
+PASS: insufficient stock rollback
+PASS: atomic rollback
+PASS: manual allocation
+PASS: sale origins remain historical after later consumption
+PASS: expense notes persisted
+PASS: supplier payment
+PASS: cheque settles on cashing
+PASS: cheque settles once
+PASS: month-end association dates
+PASS: payroll absence overtime advance
+PASS: replayed finalization cannot mark payroll paid
+PASS: advance deduction once
+PASS: finalized attendance locked
+PASS: overlapping payroll rejected
+PASS: daily attendance rejects invalid later row
+PASS: daily attendance rolls back the whole roster
+PASS: daily attendance saves every worker together
+PASS: daily attendance preserves partial day and overtime
+PASS: daily attendance replay cannot duplicate records
+PASS: daily roster cannot add attendance to finalized payroll
+PASS: daily roster preserves previously recorded workers
+PASS: concurrent sales only one succeeds
+PASS: concurrent stock stays nonnegative
+PASS: purchase request idempotency
+PASS: FIFO spans oldest batches
+PASS: sale reversal restores inventory
+PASS: cannot cancel consumed purchase
+PASS: purchase with historical movements cannot be cancelled
+PASS: returned pending cheque does not settle debt
+PASS: association partial payment
+PASS: association overpayment rejected
+PASS: monthly prices weighted by kilograms
+PASS: origin attribution conserves output mass
+PASS: consolidated dashboard uses current inventory
+PASS: accounts hub preserves ledger balances
+PASS: batch workbench separates historical origins from remaining stock
+PASS: association month summary counts all scheduled associations
+PASS: association month summary separates partial payments and future prepayments
+PASS: association summary finds next unpaid due date
+PASS: association card preserves own turn and clamped due dates
+PASS: association full payment refreshes remaining monthly obligations
+PASS: association focus and pagination do not change monthly totals
+PASS: association delete rejects a preview predating a payment
+PASS: association metadata and added rounds save
+PASS: metadata editing preserves existing installment overrides
+PASS: schedule update changes only completely unpaid rounds
+PASS: installment cannot be reduced below its recorded payments
+PASS: individual installment editing preserves payment history
+PASS: stale installment edit rejected
+PASS: deleted installment is excluded from monthly totals and paid summary
+PASS: deleted installment and payments leave active summaries
+PASS: deleted installment retains recoverable payment records
+PASS: restoring installment restores monthly totals exactly
+PASS: installment restore recovers original payments
+PASS: whole association deletion excludes all related active records
+PASS: cannot pay a deleted association
+PASS: association restore preserves individually deleted rounds and payment history
+PASS: shortening cannot silently discard rounds with payments
+PASS: failed schedule change leaves all rounds intact
+warn: Microsoft.EntityFrameworkCore.Query[10103]
+      The query uses the 'First'/'FirstOrDefault' operator without 'OrderBy' and filter operators. This may lead to unpredictable results.
+PASS: financial replay returns original result 0
+PASS: financial replay returns original result 1
+PASS: financial replay returns original result 2
+PASS: concurrent expense requests have one effect
+PASS: concurrent advance requests have one effect
+PASS: concurrent association requests have one effect
+PASS: expense rejects changed payload
+PASS: advance rejects changed payload
+PASS: association rejects changed payload
+PASS: missing key rejected
+PASS: key cannot be reused across operations
+PASS: failed request rolls back
+PASS: failed request does not consume key
+PASS: corrected failed request and new key succeed
+PASS: purchase concurrent replay returns same ID
+PASS: purchase durable replay returns original ID
+PASS: purchase replay preserves effects and request
+PASS: purchase concurrent requests post once
+PASS: sale FIFO concurrent replay returns same ID
+PASS: sale FIFO durable replay returns original ID
+PASS: sale FIFO replay preserves effects and request
+PASS: sale FIFO concurrent requests post once
+PASS: production concurrent replay returns same ID
+PASS: production durable replay returns original ID
+PASS: production replay preserves effects and request
+PASS: production concurrent requests post once
+PASS: sorting concurrent replay returns same ID
+PASS: sorting durable replay returns original ID
+PASS: sorting replay preserves effects and request
+PASS: sorting concurrent requests post once
+PASS: collection concurrent replay returns same ID
+PASS: collection durable replay returns original ID
+PASS: collection replay preserves effects and request
+PASS: collection concurrent requests post once
+PASS: CreatePurchaseViewModel rejects changed supplier
+PASS: CreatePurchaseViewModel rejects changed date
+PASS: CreatePurchaseViewModel rejects changed notes
+PASS: CreatePurchaseViewModel rejects changed paid
+PASS: CreatePurchaseViewModel rejects changed method
+PASS: CreatePurchaseViewModel rejects changed item
+PASS: CreatePurchaseViewModel rejects changed quantity
+PASS: CreatePurchaseViewModel rejects changed price
+PASS: CreatePurchaseViewModel rejects changed lines
+PASS: CreatePurchaseViewModel conflicting payloads have no effects
+PASS: CreateSaleViewModel rejects changed customer
+PASS: CreateSaleViewModel rejects changed date
+PASS: CreateSaleViewModel rejects changed notes
+PASS: CreateSaleViewModel rejects changed paid
+PASS: CreateSaleViewModel rejects changed method
+PASS: CreateSaleViewModel rejects changed item
+PASS: CreateSaleViewModel rejects changed quantity
+PASS: CreateSaleViewModel rejects changed price
+PASS: CreateSaleViewModel rejects changed allocation mode
+PASS: CreateSaleViewModel conflicting payloads have no effects
+PASS: CreateProductionViewModel rejects changed date
+PASS: CreateProductionViewModel rejects changed notes
+PASS: CreateProductionViewModel rejects changed stage
+PASS: CreateProductionViewModel rejects changed input batch
+PASS: CreateProductionViewModel rejects changed input quantity
+PASS: CreateProductionViewModel rejects changed output item
+PASS: CreateProductionViewModel rejects changed output quantity
+PASS: CreateProductionViewModel rejects changed waste
+PASS: CreateProductionViewModel rejects changed waste reason
+PASS: CreateProductionViewModel rejects changed cost per kg
+PASS: CreateProductionViewModel rejects changed direct cost
+PASS: CreateProductionViewModel conflicting payloads have no effects
+PASS: CreateSortingViewModel rejects changed input
+PASS: CreateSortingViewModel rejects changed output
+PASS: CreateSortingViewModel rejects changed cost
+PASS: CreateSortingViewModel rejects changed notes
+PASS: CreateSortingViewModel conflicting payloads have no effects
+PASS: RecordPaymentViewModel rejects changed party
+PASS: RecordPaymentViewModel rejects changed document
+PASS: RecordPaymentViewModel rejects changed date
+PASS: RecordPaymentViewModel rejects changed amount
+PASS: RecordPaymentViewModel rejects changed method
+PASS: RecordPaymentViewModel rejects changed reference
+PASS: RecordPaymentViewModel rejects changed notes
+PASS: RecordPaymentViewModel conflicting payloads have no effects
+PASS: operation 0 rejects operation 1 key
+PASS: operation 0 rejects operation 2 key
+PASS: operation 0 rejects operation 3 key
+PASS: operation 0 rejects operation 4 key
+PASS: core operation rejects empty key 0
+PASS: operation 1 rejects operation 0 key
+PASS: operation 1 rejects operation 2 key
+PASS: operation 1 rejects operation 3 key
+PASS: operation 1 rejects operation 4 key
+PASS: core operation rejects empty key 1
+PASS: operation 2 rejects operation 0 key
+PASS: operation 2 rejects operation 1 key
+PASS: operation 2 rejects operation 3 key
+PASS: operation 2 rejects operation 4 key
+PASS: core operation rejects empty key 2
+PASS: operation 3 rejects operation 0 key
+PASS: operation 3 rejects operation 1 key
+PASS: operation 3 rejects operation 2 key
+PASS: operation 3 rejects operation 4 key
+PASS: core operation rejects empty key 3
+PASS: operation 4 rejects operation 0 key
+PASS: operation 4 rejects operation 1 key
+PASS: operation 4 rejects operation 2 key
+PASS: operation 4 rejects operation 3 key
+PASS: core operation rejects empty key 4
+PASS: operation conflicts and empty keys have no effects
+PASS: decimal formatting does not change replay payload
+PASS: manual allocation replay returns same ID
+PASS: CreateSaleViewModel rejects changed batch
+PASS: CreateSaleViewModel rejects changed allocation quantity
+PASS: CreateSaleViewModel conflicting payloads have no effects
+PASS: failed FIFO sale rejected
+PASS: failed FIFO sale rolls back and preserves request
+PASS: corrected failed request can reuse unconsumed key
+PASS: cancelled operations replay original IDs without reposting
+PASS: replay precedes current party validation
+PASS: replay precedes current stage validation
+PASS: legacy document key cannot silently replay without fingerprint
+PASS: internal or legacy payment key cannot be claimed by collection
+PASS: legacy document key is reserved across operations
+PASS: reversal preview finds Expense
+PASS: reversal preview finds WorkerAdvance
+PASS: reversal preview finds AssociationPayment
+PASS: reversal rejects reason
+PASS: reversal rejects long reason
+PASS: reversal rejects early date
+PASS: reversal rejects future date
+PASS: reversal rejects stale version
+PASS: reversal rejects missing key
+PASS: reversal rejects unknown record
+PASS: reversal rejects invalid kind
+PASS: invalid reversals leave no financial effects
+PASS: concurrent same-key expense reversal returns one result
+PASS: concurrent same-key association reversal returns one result
+PASS: different keys cannot reverse the same advance twice
+PASS: exactly one reversal per original record
+PASS: reversals record server user, execution time, business date and reason
+PASS: reversal amounts exactly negate original amounts
+PASS: reversal preserves every original record
+PASS: original amounts, dates and notes remain unchanged
+PASS: successful reversal replay returns original result
+PASS: new key cannot repeat Expense reversal
+PASS: new key cannot repeat WorkerAdvance reversal
+PASS: new key cannot repeat AssociationPayment reversal
+PASS: reversal key rejects changed reason
+PASS: reversal key cannot switch operation
+PASS: creation key cannot be reused for reversal
+PASS: duplicate and conflicting reversals have no effects
+PASS: dashboard expense net and advance balance reflect reversal
+PASS: expense reversal preserves earlier period totals
+PASS: accounts monthly expenses reflect dated reversal
+PASS: association paid and outstanding totals reflect reversal
+PASS: association reversal invalidates stale delete preview
+PASS: expense report retains original and dated negative audited movement
+PASS: expense report filters reversal by its own date
+PASS: advance report preserves amount with zero remaining balance
+PASS: worker account shows corrected balance and retained history
+PASS: daily activity exposes reversal history
+PASS: creation replay cannot reactivate reversed operations
+PASS: association can repay only reopened balance after reversal
+PASS: association replacement payment has correct net balance
+PASS: reversal preview finds WorkerAdvance
+PASS: deducted advance cannot be reversed
+PASS: reversal preview finds WorkerAdvance
+PASS: draft payroll protects its pending advance deduction
+PASS: blocked reversal leaves no correction or consumed key
+PASS: payroll finalization never deducts reversed advances
+PASS: payroll generation excludes reversed advance balances
+PASS: payroll cannot consume reversed advances from a stale draft
+PASS: stale payroll finalization rolls back without advance deductions
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'PlasticFactoryManagement.Data.ApplicationDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.FinancialCorrection' with unique index 'IX_FinancialCorrection_ExpenseId'. The duplicate key value is (4).
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:b8803d90-8859-4d1d-927c-a26d546a41a8
+      Error Number:2601,State:1,Class:14
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.FinancialCorrection' with unique index 'IX_FinancialCorrection_ExpenseId'. The duplicate key value is (4).
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:b8803d90-8859-4d1d-927c-a26d546a41a8
+      Error Number:2601,State:1,Class:14
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+PASS: database unique constraint prevents a second reversal
+PASS: restore deleted association before reversing its payment
+PASS: association restore preserves reversal history and corrected balance
+PASS: EditItemViewModel creation does not require original version
+PASS: EditItemViewModel edit pages carry original SQL rowversion
+PASS: EditItemViewModel concurrent edits allow one winner
+PASS: EditItemViewModel preserves all winning edits without mixed fields
+PASS: EditItemViewModel successful update advances rowversion
+PASS: EditItemViewModel controller displays clear conflict and preserves submitted form
+PASS: EditItemViewModel conflict never substitutes a fresh token
+PASS: EditItemViewModel repeated stale submission cannot succeed
+PASS: EditItemViewModel stale service call is rejected independently of controller
+PASS: EditItemViewModel rejected update preserves data, audit and version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel rejects missing or malformed version
+PASS: EditItemViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditItemViewModel invalid tokens cannot alter data or audit
+PASS: EditItemViewModel reopened form can save reviewed changes
+PASS: EditItemViewModel reviewed update persists
+PASS: EditItemViewModel unchanged stale form still executes concurrency check
+PASS: EditItemViewModel unchanged fresh form safely advances version
+PASS: EditItemViewModel updates and conflicts do not add financial entries
+PASS: EditItemViewModel missing target is a controlled validation error
+PASS: EditSupplierViewModel creation does not require original version
+PASS: EditSupplierViewModel edit pages carry original SQL rowversion
+PASS: EditSupplierViewModel concurrent edits allow one winner
+PASS: EditSupplierViewModel preserves all winning edits without mixed fields
+PASS: EditSupplierViewModel successful update advances rowversion
+PASS: EditSupplierViewModel controller displays clear conflict and preserves submitted form
+PASS: EditSupplierViewModel conflict never substitutes a fresh token
+PASS: EditSupplierViewModel repeated stale submission cannot succeed
+PASS: EditSupplierViewModel stale service call is rejected independently of controller
+PASS: EditSupplierViewModel rejected update preserves data, audit and version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel rejects missing or malformed version
+PASS: EditSupplierViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditSupplierViewModel invalid tokens cannot alter data or audit
+PASS: EditSupplierViewModel reopened form can save reviewed changes
+PASS: EditSupplierViewModel reviewed update persists
+PASS: EditSupplierViewModel unchanged stale form still executes concurrency check
+PASS: EditSupplierViewModel unchanged fresh form safely advances version
+PASS: EditSupplierViewModel updates and conflicts do not add financial entries
+PASS: EditSupplierViewModel missing target is a controlled validation error
+PASS: EditCustomerViewModel creation does not require original version
+PASS: EditCustomerViewModel edit pages carry original SQL rowversion
+PASS: EditCustomerViewModel concurrent edits allow one winner
+PASS: EditCustomerViewModel preserves all winning edits without mixed fields
+PASS: EditCustomerViewModel successful update advances rowversion
+PASS: EditCustomerViewModel controller displays clear conflict and preserves submitted form
+PASS: EditCustomerViewModel conflict never substitutes a fresh token
+PASS: EditCustomerViewModel repeated stale submission cannot succeed
+PASS: EditCustomerViewModel stale service call is rejected independently of controller
+PASS: EditCustomerViewModel rejected update preserves data, audit and version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel rejects missing or malformed version
+PASS: EditCustomerViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditCustomerViewModel invalid tokens cannot alter data or audit
+PASS: EditCustomerViewModel reopened form can save reviewed changes
+PASS: EditCustomerViewModel reviewed update persists
+PASS: EditCustomerViewModel unchanged stale form still executes concurrency check
+PASS: EditCustomerViewModel unchanged fresh form safely advances version
+PASS: EditCustomerViewModel updates and conflicts do not add financial entries
+PASS: EditCustomerViewModel missing target is a controlled validation error
+PASS: EditWorkerViewModel creation does not require original version
+PASS: EditWorkerViewModel edit pages carry original SQL rowversion
+PASS: EditWorkerViewModel concurrent edits allow one winner
+PASS: EditWorkerViewModel preserves all winning edits without mixed fields
+PASS: EditWorkerViewModel successful update advances rowversion
+PASS: EditWorkerViewModel controller displays clear conflict and preserves submitted form
+PASS: EditWorkerViewModel conflict never substitutes a fresh token
+PASS: EditWorkerViewModel repeated stale submission cannot succeed
+PASS: EditWorkerViewModel stale service call is rejected independently of controller
+PASS: EditWorkerViewModel rejected update preserves data, audit and version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel rejects missing or malformed version
+PASS: EditWorkerViewModel well-formed incorrect version fails SQL concurrency check
+PASS: EditWorkerViewModel invalid tokens cannot alter data or audit
+PASS: EditWorkerViewModel reopened form can save reviewed changes
+PASS: EditWorkerViewModel reviewed update persists
+PASS: EditWorkerViewModel unchanged stale form still executes concurrency check
+PASS: EditWorkerViewModel unchanged fresh form safely advances version
+PASS: EditWorkerViewModel updates and conflicts do not add financial entries
+PASS: EditWorkerViewModel missing target is a controlled validation error
+PASS: customer service cannot update supplier even with matching version
+PASS: supplier service cannot update customer even with matching version
+PASS: inline party creation remains compatible with edit concurrency protection
+PASS: draft stores original attendance totals and overtime rate snapshot
+PASS: attendance correction rejects reason
+PASS: attendance correction rejects reason length
+PASS: attendance correction rejects status
+PASS: attendance correction rejects partial zero
+PASS: attendance correction rejects partial one
+PASS: attendance correction rejects fraction precision
+PASS: attendance correction rejects negative overtime
+PASS: attendance correction rejects overtime limit
+PASS: attendance correction rejects overtime precision
+PASS: attendance correction rejects missing token
+PASS: attendance correction rejects invalid token
+PASS: attendance correction rejects empty key
+PASS: attendance correction rejects missing attendance
+PASS: invalid corrections leave attendance, draft and audit unchanged
+PASS: concurrent attendance correction replay returns same history ID
+PASS: correction preserves original day identity and creation audit
+PASS: partial day correction refreshes absence, overtime, capped advance and net using saved rates
+PASS: attendance correction preserves manual payroll adjustment and reason
+PASS: draft recalculation does not consume worker advances
+PASS: history retains exact previous/new values, reason and server execution user/time
+PASS: payroll recalculation audit retains before/after financial values
+PASS: correction replay does not repeat draft or history changes
+PASS: attendance correction key rejects changed payload
+PASS: stale correction retains submitted values and displays conflict
+PASS: stale correction rolls back attendance, draft, history and key atomically
+PASS: present correction normalizes full day and refreshes draft
+PASS: no-op attendance correction does not create history
+PASS: concurrent finalize sees a consistent corrected payroll snapshot
+PASS: finalized payroll locks attendance correction
+PASS: paid payroll locks attendance correction
+PASS: successful correction replay remains harmless after payroll approval
+PASS: corrected advance deduction is consumed once at approval
+PASS: approved attendance page exposes read-only correction history
+PASS: negative payroll net rejects attendance correction
+PASS: failed recalculation rolls back day, draft, audit and request key
+PASS: unapproved day can be corrected before any payroll exists
+PASS: attendance report links to correction history
+PASS: opening is a distinct finalized material document without supplier
+PASS: opening batch and document identifiable
+PASS: opening example preserves exact KG and historical cost
+PASS: opening unit cost derived from supplied historical total
+PASS: opening increases inventory quantity and value exactly
+PASS: opening creates exactly one stock receipt
+PASS: opening preserves historical date and paper reference
+PASS: opening self-root persists traceability without invented purchase
+PASS: opening creates no purchase payable payment expense or historical supplier
+PASS: opening source links to dedicated MVC details
+PASS: opening replay returns original receipt without extra stock
+PASS: equivalent numeric precision retains opening replay identity
+PASS: opening changed-payload replay rejected
+PASS: multiple openings retain separate costs and same-name stage items
+PASS: opening invalid KG rejected: 0
+PASS: opening invalid KG rejected: -1
+PASS: opening invalid KG rejected: 0.0001
+PASS: opening invalid KG rejected: 1000000000
+PASS: opening invalid historical cost rejected: -1
+PASS: opening invalid historical cost rejected: 0.001
+PASS: opening invalid historical cost rejected: 1000000000
+PASS: opening mismatched item stage rejected
+PASS: opening undefined stage rejected
+PASS: opening inactive item rejected
+PASS: opening missing item rejected
+PASS: opening missing effective date rejected
+PASS: opening missing replay key rejected
+PASS: opening excessive reference rejected
+PASS: invalid openings leave no partial stock
+PASS: opening passes sorting crushing granulation with historical cost and root lineage
+PASS: partial production leaves correct opening cost
+PASS: FIFO sells opening finished goods at their historical cost across months
+PASS: sale traceability marks opening origin without supplier null failure
+PASS: manual sale consumes opening-derived historical production cost
+PASS: sale through multiple stages retains opening root
+PASS: cannot reverse opening consumed by production
+PASS: cannot reverse opening consumed by sale
+PASS: historical downstream reversal does not permit erasing opening
+PASS: opening cannot be consumed before effective date
+PASS: opening reversal requires reason
+PASS: opening reversal preserves historical document and reason
+PASS: unused opening controlled reversal adds exact opposite movement
+PASS: opening reversal cannot double subtract
+PASS: corrected opening is a separate posting
+PASS: explicit known zero historical cost is accepted
+PASS: opening partial sales consume exact historical cost including final rounding residual
+PASS: concurrent opening retries post exactly one receipt
+PASS: October purchases unchanged by opening inventory
+PASS: opening historical costs do not appear as monthly purchase prices
+PASS: workbench loads opening source without supplier
+PASS: opening MVC finance policy: Opening
+PASS: opening MVC finance policy: Opening
+PASS: opening MVC finance policy: OpeningDetails
+PASS: opening MVC finance policy: ReverseOpening
+PASS: opening invalid MVC model preserves input and does not post
+PASS: opening routes reject missing documents and purchase reversal
+PASS: opening cost ledger reconciles OBL-2026-000036
+PASS: opening cost ledger reconciles OBL-2026-000038
+PASS: opening cost ledger reconciles OBL-2026-000040
+PASS: opening cost ledger reconciles OBL-2026-000042
+PASS: opening cost ledger reconciles LOT-2026-000044
+PASS: opening cost ledger reconciles LOT-2026-000046
+PASS: opening cost ledger reconciles LOT-2026-000048
+PASS: opening cost ledger reconciles OBL-2026-000053
+PASS: opening cost ledger reconciles OBL-2026-000055
+PASS: opening cost ledger reconciles OBL-2026-000057
+PASS: opening cost ledger reconciles OBL-2026-000059
+PASS: opening cost ledger reconciles OBL-2026-000064
+PASS: two differently priced input batches retain identity and merge to 14000
+PASS: mixed ancestry follows input KG not expensive-batch cost weighting
+PASS: existing persisted proportional method retained for estimated ancestry
+PASS: crushing adds only its new 1000 to carried 14000
+PASS: granulation adds new 1000 once for total 16000
+PASS: stage replay does not reconsume inputs or capitalize direct costs twice
+PASS: production costs do not fabricate expense payments or supplier ledger entries
+PASS: production exact input plus new cost equals original output costs 37
+PASS: production cent-level output lines reconcile to document 37
+PASS: production cost evidence matches signed stock movements 37
+PASS: production origin and immediate lineage conserve output KG 26
+PASS: production exact input plus new cost equals original output costs 38
+PASS: production cent-level output lines reconcile to document 38
+PASS: production cost evidence matches signed stock movements 38
+PASS: production origin and immediate lineage conserve output KG 27
+PASS: production exact input plus new cost equals original output costs 39
+PASS: production cent-level output lines reconcile to document 39
+PASS: production cost evidence matches signed stock movements 39
+PASS: production origin and immediate lineage conserve output KG 28
+PASS: 400 of 1000 KG consumes 3600 and preserves 600 KG at cost 5400
+PASS: configured alternative flow can skip crusher and granulator sequence
+PASS: production exact input plus new cost equals original output costs 41
+PASS: production cent-level output lines reconcile to document 41
+PASS: production cost evidence matches signed stock movements 41
+PASS: production origin and immediate lineage conserve output KG 30
+PASS: sorting direct cost propagates through crushing and granulation without readdition
+PASS: production exact input plus new cost equals original output costs 43
+PASS: production cent-level output lines reconcile to document 43
+PASS: production cost evidence matches signed stock movements 43
+PASS: production origin and immediate lineage conserve output KG 32
+PASS: production exact input plus new cost equals original output costs 44
+PASS: production cent-level output lines reconcile to document 44
+PASS: production cost evidence matches signed stock movements 44
+PASS: production origin and immediate lineage conserve output KG 33
+PASS: production exact input plus new cost equals original output costs 45
+PASS: production cent-level output lines reconcile to document 45
+PASS: production cost evidence matches signed stock movements 45
+PASS: production origin and immediate lineage conserve output KG 34
+PASS: unchanged weight valuation gives sellable waste 400 and good output 3000; discarded 60 KG creates no stock value
+PASS: unequal mixed input weights persist estimated output ancestry
+PASS: production exact input plus new cost equals original output costs 48
+PASS: production cent-level output lines reconcile to document 48
+PASS: production cost evidence matches signed stock movements 48
+PASS: production origin and immediate lineage conserve output KG 37
+PASS: production origin and immediate lineage conserve output KG 38
+PASS: six-decimal cost residual goes to final submitted output
+PASS: cent display residual prevents independent-rounding line total drift
+PASS: production exact input plus new cost equals original output costs 50
+PASS: production cent-level output lines reconcile to document 50
+PASS: production cost evidence matches signed stock movements 50
+PASS: production origin and immediate lineage conserve output KG 40
+PASS: production origin and immediate lineage conserve output KG 41
+PASS: production origin and immediate lineage conserve output KG 42
+PASS: partial processing deterministic consumed cost including final residual 0
+PASS: production exact input plus new cost equals original output costs 52
+PASS: production cent-level output lines reconcile to document 52
+PASS: production cost evidence matches signed stock movements 52
+PASS: production origin and immediate lineage conserve output KG 44
+PASS: production origin and immediate lineage conserve output KG 45
+PASS: partial processing deterministic consumed cost including final residual 1
+PASS: production exact input plus new cost equals original output costs 53
+PASS: production cent-level output lines reconcile to document 53
+PASS: production cost evidence matches signed stock movements 53
+PASS: production origin and immediate lineage conserve output KG 46
+PASS: production origin and immediate lineage conserve output KG 47
+PASS: partial processing deterministic consumed cost including final residual 2
+PASS: production exact input plus new cost equals original output costs 54
+PASS: production cent-level output lines reconcile to document 54
+PASS: production cost evidence matches signed stock movements 54
+PASS: production origin and immediate lineage conserve output KG 48
+PASS: production origin and immediate lineage conserve output KG 49
+PASS: partial processing deterministic consumed cost including final residual 3
+PASS: production exact input plus new cost equals original output costs 55
+PASS: production cent-level output lines reconcile to document 55
+PASS: production cost evidence matches signed stock movements 55
+PASS: production origin and immediate lineage conserve output KG 50
+PASS: production origin and immediate lineage conserve output KG 51
+PASS: partial processing deterministic consumed cost including final residual 4
+PASS: production exact input plus new cost equals original output costs 56
+PASS: production cent-level output lines reconcile to document 56
+PASS: production cost evidence matches signed stock movements 56
+PASS: production origin and immediate lineage conserve output KG 52
+PASS: production origin and immediate lineage conserve output KG 53
+PASS: partial processing deterministic consumed cost including final residual 5
+PASS: production exact input plus new cost equals original output costs 57
+PASS: production cent-level output lines reconcile to document 57
+PASS: production cost evidence matches signed stock movements 57
+PASS: production origin and immediate lineage conserve output KG 54
+PASS: production origin and immediate lineage conserve output KG 55
+PASS: partial processing deterministic consumed cost including final residual 6
+PASS: production exact input plus new cost equals original output costs 58
+PASS: production cent-level output lines reconcile to document 58
+PASS: production cost evidence matches signed stock movements 58
+PASS: production origin and immediate lineage conserve output KG 56
+PASS: production origin and immediate lineage conserve output KG 57
+PASS: repeated fractional processing cannot lose original inventory value
+PASS: later insufficient input rejects after first input consumed in memory
+PASS: failed operation rolls back all input balances movements lineage costs and financial effects
+PASS: failed operation leaves request key reusable for corrected payload
+PASS: production exact input plus new cost equals original output costs 60
+PASS: production cent-level output lines reconcile to document 60
+PASS: production cost evidence matches signed stock movements 60
+PASS: production origin and immediate lineage conserve output KG 59
+PASS: missing ancestry rejects posting instead of fabricating roots
+PASS: missing-root failure restores quantity cost and posting state
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'PlasticFactoryManagement.Data.ApplicationDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The INSERT statement conflicted with the CHECK constraint "CK_Task046_TestFault". The conflict occurred in database "PlasticFactory_Test_641d5742089f4482a2a3bf1b0ce6d895", table "dbo.Batches", column 'ItemId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:9c3554bb-e234-4586-8615-855691581702
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The INSERT statement conflicted with the CHECK constraint "CK_Task046_TestFault". The conflict occurred in database "PlasticFactory_Test_641d5742089f4482a2a3bf1b0ce6d895", table "dbo.Batches", column 'ItemId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:9c3554bb-e234-4586-8615-855691581702
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+PASS: database failure after first output save rolls back document receipts input costs origins lineage financial effects and key
+PASS: database failure leaves original request key reusable
+PASS: production exact input plus new cost equals original output costs 64
+PASS: production cent-level output lines reconcile to document 64
+PASS: production cost evidence matches signed stock movements 64
+PASS: production origin and immediate lineage conserve output KG 64
+PASS: production origin and immediate lineage conserve output KG 65
+PASS: all-discarded operation remains rejected without exceptional-loss policy
+PASS: invalid direct-cost rate rejected safely -0.01
+PASS: invalid direct-cost rate rejected safely 0.00001
+PASS: invalid direct-cost rate rejected safely 79228162514264337593543950335
+PASS: new direct-cost total outside money range rejected before inventory changes
+PASS: invalid cost and unsupported loss have no posting effects
+PASS: competing sorting and production cannot consume same 80 KG twice
+PASS: concurrent winner retains exact remaining cost and adds direct cost once
+PASS: production exact input plus new cost equals original output costs 67
+PASS: production cent-level output lines reconcile to document 67
+PASS: production cost evidence matches signed stock movements 67
+PASS: production origin and immediate lineage conserve output KG 68
+PASS: transformation reversal restores exact fractional input cost and removes output value
+PASS: reversal retains original historical cost breakdown
+PASS: operation reversal cannot apply twice
+PASS: operation with consumed output cannot reverse history
+PASS: new market prices and later operating rates do not revalue historical operations
+PASS: legacy cent mismatch is exposed without altering exact stock costs
+PASS: new postings do not rewrite pre-fix historical rounding records
+PASS: COGS FIFO example persists batch quantities costs and unit-cost snapshots
+PASS: COGS example revenue 2250 minus cost 1600 equals gross profit 650
+PASS: COGS partial FIFO preserves unsold 50 KG value 600
+PASS: COGS exactly equals negative sale stock cost movements
+PASS: COGS duplicate sale cannot duplicate consumption or snapshots
+PASS: COGS replay with changed selling price rejected
+PASS: COGS partial sales across three months retain historical costs
+PASS: COGS sold allocations plus unsold value conserve both original batch costs
+PASS: later purchase price 99 does not revalue sale COGS or unit snapshots
+PASS: authorized sales report uses persisted COGS and revenue-based margin
+PASS: cross-month sale report sums sold costs rather than monthly purchases
+PASS: purchase-only month creates no sale COGS or artificial margin
+PASS: FIFO uses business date then stable ID regardless of insertion order and excludes future stock
+PASS: FIFO price differences follow actual selected batches
+PASS: manual batch selection uses its own cost and leaves FIFO candidate untouched
+PASS: manual allocation total mismatch rejected
+PASS: duplicate manual batch in line rejected
+PASS: wrong-material manual batch rejected
+PASS: future manual batch rejected
+PASS: invalid allocations cannot change inventory COGS financial entries or request keys
+PASS: multiple same-material sale lines preserve their own allocations and costs
+PASS: final partial sale takes exact residual with no COGS drift
+PASS: unit-cost snapshot reflects historical allocation including final residual
+PASS: zero revenue and known zero cost preserve undefined margin
+PASS: negative gross profit is shown accurately
+PASS: item report filters actual lines rather than entire mixed invoice and separates same names
+PASS: sale report applies query date item and customer consistently
+PASS: sale report paging is stable and summaries cover all filtered rows
+PASS: overpaid sale rejects after document stock and ledger save
+PASS: failed paid sale rolls back COGS unit snapshots inventory ledger and request registry
+PASS: rolled-back sale key can post corrected payload
+PASS: concurrent FIFO sales cannot oversell stock
+PASS: concurrent sale preserves exact remaining stock value and winning COGS
+PASS: concurrent same-key sale posts one COGS snapshot
+PASS: sale cancellation restores its portion without altering later production on remaining stock
+PASS: sale cancellation retains original allocation cost and unit-cost evidence
+PASS: cancelled sale cannot reverse cost twice
+PASS: cancelled sale excluded from current active COGS report
+PASS: sale on production output blocks production reversal
+PASS: dependency rejection leaves downstream sale COGS and stock intact
+PASS: unit-cost snapshot supports high unit values without truncation or overflow
+PASS: COGS migration backfills depleted zero-cost and cancelled allocations from historical evidence
+PASS: COGS migration preserves allocation IDs quantities costs audit fields and stock balances
+PASS: COGS migration preserves cancelled historical sale status
+PASS: COGS migration downgrade removes only unit-cost snapshot
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF EXISTS (SELECT 1 FROM [SaleAllocation] WHERE [Quantity] <= 0 OR [Cost] < 0)
+          THROW 51047, N'Cannot backfill sale unit cost: invalid historical allocation quantity or cost. Review the source records.', 1;
+      IF EXISTS (
+          SELECT 1 FROM [DocumentLine] AS l INNER JOIN [Documents] AS d ON d.[Id] = l.[DocumentId]
+          WHERE d.[Kind] = 1 AND l.[Quantity] <> COALESCE(
+              (SELECT SUM(a.[Quantity]) FROM [SaleAllocation] AS a WHERE a.[DocumentLineId] = l.[Id]), 0))
+          THROW 51047, N'Cannot backfill sale unit cost: historical sale allocations do not reconcile to line quantity. Review the source records.', 1;
+PASS: COGS upgrade rejects invalid historic quantity atomically
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF EXISTS (SELECT 1 FROM [SaleAllocation] WHERE [Quantity] <= 0 OR [Cost] < 0)
+          THROW 51047, N'Cannot backfill sale unit cost: invalid historical allocation quantity or cost. Review the source records.', 1;
+      IF EXISTS (
+          SELECT 1 FROM [DocumentLine] AS l INNER JOIN [Documents] AS d ON d.[Id] = l.[DocumentId]
+          WHERE d.[Kind] = 1 AND l.[Quantity] <> COALESCE(
+              (SELECT SUM(a.[Quantity]) FROM [SaleAllocation] AS a WHERE a.[DocumentLineId] = l.[Id]), 0))
+          THROW 51047, N'Cannot backfill sale unit cost: historical sale allocations do not reconcile to line quantity. Review the source records.', 1;
+PASS: COGS upgrade rejects missing historical allocation quantity rather than inventing costs
+PASS: COGS upgrade retry succeeds after source evidence is repaired
+PASS: November profitability consumes October carried costs and direct cost exactly once
+PASS: material weighted selling price COGS and revenue margin reconcile
+PASS: same-name raw and finished material are separate stage-aware IDs
+PASS: source report separates original consumed and attributable remaining downstream quantity
+PASS: source report separates realized estimated profit from remaining inventory value
+PASS: opening source keeps historical value and does not invent supplier
+PASS: source-batch attribution reconciles exactly to actual saved sale revenue and COGS
+PASS: mixed source attribution is explicitly accounting estimate
+PASS: supplier filter selects mixed-sale source contribution consistently in rows and totals
+PASS: stage filter does not substitute raw purchase price for finished sales
+PASS: customer filter applies to realized material rows and totals
+PASS: supplier inventory includes raw and attributable downstream finished and waste stock
+PASS: inventory valuation uses confirmed raw finished and sellable-waste categories
+PASS: inventory date filter selects receipt cohort rather than fabricated historical closing
+PASS: current inventory receipt-cohort date semantics disclosed
+PASS: crushed stage is approved work-in-progress grouping
+PASS: default inventory covers every receipt and category totals reconcile to full current stock value
+PASS: unclassified overhead and linked expense do not silently deduct cost twice or claim final operating result
+PASS: unallocated unapproved overhead is disclosed separately
+PASS: material slice does not invent receivable allocation or finalized operating result
+PASS: expenses retain original and dated signed reversal exactly once
+PASS: expense reversal stays in its correction month instead of deleting original period
+PASS: cash collection is not revenue and receivables reflect actual dated ledger settlement
+PASS: customer filter does not pretend to own unsold inventory
+PASS: factory report separates receivables payables collections and current inventory from revenue and gross profit
+PASS: unsold October purchases are not deducted as period COGS
+PASS: monthly prices use quantity-weighted purchase and sale averages with historical finished COGS per KG
+PASS: price changes compare immediate previous calendar month and missing quantities do not divide by zero
+PASS: previous-month comparator loads outside selected reporting dates
+PASS: partial-month date filters affect weighted purchase rows and full-result totals consistently
+PASS: empty quantity month has no invented pricing baseline
+PASS: raw purchase report does not borrow similarly named finished selling price
+PASS: all profitability reports are read-only and never revalue posted stock or finance
+PASS: sale cancellation follows explicitly documented current-status reporting rule
+PASS: report rejects reversed date range
+PASS: inventory rejects unsupported customer filter rather than silently ignoring it
+PASS: unclassified expense report rejects invented material allocation
+PASS: source filter requires purchase or opening root
+PASS: source consumption nets exact sale reversal rather than counting receipt reversal as usage
+PASS: source reversal still respects existing later-movement guard after reversed sale
+PASS: cancelled source receipt is excluded by current finalized-status rule
+PASS: material report pagination retains 51 independent same-name item IDs
+PASS: filtered summary totals cover every page and reconcile to detail rows
+PASS: source report stops on missing ancestry evidence instead of fabricating attributed profit
+PASS: actual material COGS remains available independently of blocked source ancestry
+PASS: profit report fixture stock reconciliation LOT-2040-000002
+PASS: profit report fixture cost reconciliation LOT-2040-000002
+PASS: profit report fixture stock reconciliation OBL-2040-000004
+PASS: profit report fixture cost reconciliation OBL-2040-000004
+PASS: profit report fixture stock reconciliation LOT-2040-000006
+PASS: profit report fixture cost reconciliation LOT-2040-000006
+PASS: profit report fixture stock reconciliation LOT-2040-000007
+PASS: profit report fixture cost reconciliation LOT-2040-000007
+PASS: profit report fixture stock reconciliation OBL-2040-000010
+PASS: profit report fixture cost reconciliation OBL-2040-000010
+PASS: profit report fixture stock reconciliation LOT-2040-000012
+PASS: profit report fixture cost reconciliation LOT-2040-000012
+PASS: profit report fixture stock reconciliation LOT-2040-000014
+PASS: profit report fixture cost reconciliation LOT-2040-000014
+PASS: profit report fixture stock reconciliation OBL-2040-000019
+PASS: profit report fixture cost reconciliation OBL-2040-000019
+PASS: profit report fixture stock reconciliation OBL-2040-000022
+PASS: profit report fixture cost reconciliation OBL-2040-000022
+PASS: profit report fixture stock reconciliation OBL-2040-000024
+PASS: profit report fixture cost reconciliation OBL-2040-000024
+PASS: profit report fixture stock reconciliation OBL-2040-000027
+PASS: profit report fixture cost reconciliation OBL-2040-000027
+PASS: profit report fixture stock reconciliation OBL-2040-000030
+PASS: profit report fixture cost reconciliation OBL-2040-000030
+PASS: profit report fixture stock reconciliation OBL-2040-000033
+PASS: profit report fixture cost reconciliation OBL-2040-000033
+PASS: profit report fixture stock reconciliation OBL-2040-000036
+PASS: profit report fixture cost reconciliation OBL-2040-000036
+PASS: profit report fixture stock reconciliation OBL-2040-000039
+PASS: profit report fixture cost reconciliation OBL-2040-000039
+PASS: profit report fixture stock reconciliation OBL-2040-000042
+PASS: profit report fixture cost reconciliation OBL-2040-000042
+PASS: profit report fixture stock reconciliation OBL-2040-000045
+PASS: profit report fixture cost reconciliation OBL-2040-000045
+PASS: profit report fixture stock reconciliation OBL-2040-000048
+PASS: profit report fixture cost reconciliation OBL-2040-000048
+PASS: profit report fixture stock reconciliation OBL-2040-000051
+PASS: profit report fixture cost reconciliation OBL-2040-000051
+PASS: profit report fixture stock reconciliation OBL-2040-000054
+PASS: profit report fixture cost reconciliation OBL-2040-000054
+PASS: profit report fixture stock reconciliation OBL-2040-000057
+PASS: profit report fixture cost reconciliation OBL-2040-000057
+PASS: profit report fixture stock reconciliation OBL-2040-000060
+PASS: profit report fixture cost reconciliation OBL-2040-000060
+PASS: profit report fixture stock reconciliation OBL-2040-000063
+PASS: profit report fixture cost reconciliation OBL-2040-000063
+PASS: profit report fixture stock reconciliation OBL-2040-000066
+PASS: profit report fixture cost reconciliation OBL-2040-000066
+PASS: profit report fixture stock reconciliation OBL-2040-000069
+PASS: profit report fixture cost reconciliation OBL-2040-000069
+PASS: profit report fixture stock reconciliation OBL-2040-000072
+PASS: profit report fixture cost reconciliation OBL-2040-000072
+PASS: profit report fixture stock reconciliation OBL-2040-000075
+PASS: profit report fixture cost reconciliation OBL-2040-000075
+PASS: profit report fixture stock reconciliation OBL-2040-000078
+PASS: profit report fixture cost reconciliation OBL-2040-000078
+PASS: profit report fixture stock reconciliation OBL-2040-000081
+PASS: profit report fixture cost reconciliation OBL-2040-000081
+PASS: profit report fixture stock reconciliation OBL-2040-000084
+PASS: profit report fixture cost reconciliation OBL-2040-000084
+PASS: profit report fixture stock reconciliation OBL-2040-000087
+PASS: profit report fixture cost reconciliation OBL-2040-000087
+PASS: profit report fixture stock reconciliation OBL-2040-000090
+PASS: profit report fixture cost reconciliation OBL-2040-000090
+PASS: profit report fixture stock reconciliation OBL-2040-000093
+PASS: profit report fixture cost reconciliation OBL-2040-000093
+PASS: profit report fixture stock reconciliation OBL-2040-000096
+PASS: profit report fixture cost reconciliation OBL-2040-000096
+PASS: profit report fixture stock reconciliation OBL-2040-000099
+PASS: profit report fixture cost reconciliation OBL-2040-000099
+PASS: profit report fixture stock reconciliation OBL-2040-000102
+PASS: profit report fixture cost reconciliation OBL-2040-000102
+PASS: profit report fixture stock reconciliation OBL-2040-000105
+PASS: profit report fixture cost reconciliation OBL-2040-000105
+PASS: profit report fixture stock reconciliation OBL-2040-000108
+PASS: profit report fixture cost reconciliation OBL-2040-000108
+PASS: profit report fixture stock reconciliation OBL-2040-000111
+PASS: profit report fixture cost reconciliation OBL-2040-000111
+PASS: profit report fixture stock reconciliation OBL-2040-000114
+PASS: profit report fixture cost reconciliation OBL-2040-000114
+PASS: profit report fixture stock reconciliation OBL-2040-000117
+PASS: profit report fixture cost reconciliation OBL-2040-000117
+PASS: profit report fixture stock reconciliation OBL-2040-000120
+PASS: profit report fixture cost reconciliation OBL-2040-000120
+PASS: profit report fixture stock reconciliation OBL-2040-000123
+PASS: profit report fixture cost reconciliation OBL-2040-000123
+PASS: profit report fixture stock reconciliation OBL-2040-000126
+PASS: profit report fixture cost reconciliation OBL-2040-000126
+PASS: profit report fixture stock reconciliation OBL-2040-000129
+PASS: profit report fixture cost reconciliation OBL-2040-000129
+PASS: profit report fixture stock reconciliation OBL-2040-000132
+PASS: profit report fixture cost reconciliation OBL-2040-000132
+PASS: profit report fixture stock reconciliation OBL-2040-000135
+PASS: profit report fixture cost reconciliation OBL-2040-000135
+PASS: profit report fixture stock reconciliation OBL-2040-000138
+PASS: profit report fixture cost reconciliation OBL-2040-000138
+PASS: profit report fixture stock reconciliation OBL-2040-000141
+PASS: profit report fixture cost reconciliation OBL-2040-000141
+PASS: profit report fixture stock reconciliation OBL-2040-000144
+PASS: profit report fixture cost reconciliation OBL-2040-000144
+PASS: profit report fixture stock reconciliation OBL-2040-000147
+PASS: profit report fixture cost reconciliation OBL-2040-000147
+PASS: profit report fixture stock reconciliation OBL-2040-000150
+PASS: profit report fixture cost reconciliation OBL-2040-000150
+PASS: profit report fixture stock reconciliation OBL-2040-000153
+PASS: profit report fixture cost reconciliation OBL-2040-000153
+PASS: profit report fixture stock reconciliation OBL-2040-000156
+PASS: profit report fixture cost reconciliation OBL-2040-000156
+PASS: profit report fixture stock reconciliation OBL-2040-000159
+PASS: profit report fixture cost reconciliation OBL-2040-000159
+PASS: profit report fixture stock reconciliation OBL-2040-000162
+PASS: profit report fixture cost reconciliation OBL-2040-000162
+PASS: profit report fixture stock reconciliation OBL-2040-000165
+PASS: profit report fixture cost reconciliation OBL-2040-000165
+PASS: profit report fixture stock reconciliation OBL-2040-000168
+PASS: profit report fixture cost reconciliation OBL-2040-000168
+PASS: profit report fixture stock reconciliation OBL-2040-000171
+PASS: profit report fixture cost reconciliation OBL-2040-000171
+PASS: profit report fixture stock reconciliation OBL-2040-000174
+PASS: profit report fixture cost reconciliation OBL-2040-000174
+PASS: direct paid expense links eligible operation and batch with unique normalized cost evidence
+PASS: direct expense documents existing cost once without recreating inventory or production costs
+PASS: expense request replay cannot duplicate paid expense or capitalized cost
+PASS: expense replay rejects changed cost classification payload
+PASS: duplicate economic cost reference rejected even with another request key
+PASS: same direct-cost receipt cannot be deducted again as period expense
+PASS: new unknown accounting treatment rejected
+PASS: invalid treatment rejected
+PASS: direct expense requires operation
+PASS: opening or purchase is not eligible manufacturing operation
+PASS: unrelated batch rejected by actual operation input/output relationship
+PASS: new cost cannot silently capitalize onto immutable posted operation
+PASS: direct expense cannot exceed remaining documented direct cost capacity
+PASS: previous period-cost receipt cannot be duplicated as new direct cost evidence
+PASS: period and unallocated shared expenses never increase inventory or create party debt
+PASS: shared production overhead remains explicitly unallocated without policy
+PASS: period expense cannot masquerade as inventory cost link
+PASS: shared overhead cannot be assigned a batch without allocation policy
+PASS: historical COGS includes direct costs once and only classified period costs are deductible with overhead blocker visible
+PASS: unallocated overhead visibly prevents finalized operating profitability
+PASS: classified factory result deducts period expense exactly once and excludes reversed overhead from active totals
+PASS: period expense reversal nets signed expense to zero without inventory effects
+PASS: direct expense financial reversal preserves historical operation inventory and sale COGS
+PASS: reversed direct reference remains reserved for audit instead of being duplicated
+PASS: historical unknown treatment is readable but blocks finalized profitability with warning
+PASS: classification review preserves all original fields audit timestamps and rowversion
+PASS: classification review replay creates exactly one audited decision
+PASS: explicit historical period classification participates once after reviewed evidence
+PASS: reviewed classification cannot be silently edited again
+PASS: legacy direct review accepts operation input batch and cannot deduct capitalized cost again
+PASS: review cannot reclassify reversed historical expense
+PASS: later reversal does not incorrectly finalize an earlier period with unclassified signed expense
+PASS: cross-month reversal zeroes full-period cost but does not invent finalized results for unresolved individual months
+PASS: concurrent expenses cannot exceed operation direct-cost evidence capacity
+PASS: concurrent same-key classified expenses have one financial effect
+PASS: failed cost classification is rejected atomically
+PASS: failed posting leaves no expense cost link or request registry entry
+PASS: classified expense fixture inventory cost reconciliation
+PASS: classified expense fixture inventory cost reconciliation
+PASS: classified expense fixture inventory cost reconciliation
+PASS: expense migration preserves all legacy evidence including rowversion and leaves accounting treatment unknown
+PASS: old successful expense request replays its historical result without duplicating or reclassifying expense
+PASS: expense schema downgrade before classification preserves original historical records
+PASS: historical classification requires explicit audited review and never rewrites old expense
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      IF EXISTS (SELECT 1 FROM [ExpenseClassificationReview])
+         OR EXISTS (SELECT 1 FROM [ExpenseDirectCostLink])
+         OR EXISTS (SELECT 1 FROM [Expense] WHERE [AccountingTreatment] IS NOT NULL)
+          THROW 51045, N'Cannot downgrade classified expense history without losing accounting audit evidence. Preserve evidence and prepare a reviewed rollback plan.', 1;
+PASS: migration refuses destructive downgrade after classification audit evidence exists
+PASS: TASK-049 September historical 1000 KG at 8 survives posting
+PASS: TASK-049 opening is one receipt with no purchase payable payment or expense
+PASS: TASK-049 October available inputs reconcile to 3000 KG and 23000 EGP
+PASS: TASK-049 opening cost excluded from October purchases and supplier payable
+PASS: TASK-049 unsold October purchases do not become monthly COGS
+PASS: TASK-049 mixed November input costs retain each opening and purchase identity
+PASS: TASK-049 opening fully consumed without stranded cost
+PASS: TASK-049 purchase A fully consumed without stranded cost
+PASS: TASK-049 purchase B fully consumed without stranded cost
+PASS: TASK-049 finished output carries 26000 at 10 EGP/KG
+PASS: TASK-049 discarded 400 KG creates no valued inventory receipt
+PASS: TASK-049 three-source proportional estimate retains deterministic KG residual
+PASS: TASK-049 root quantities match immediate mixed ancestry
+PASS: TASK-049 operation inventory cost reconciliation 4
+PASS: TASK-049 operation mass reconciliation 4
+PASS: TASK-049 root and immediate lineage conserve output 4
+PASS: TASK-049 documenting paid direct expense does not capitalize 3000 twice
+PASS: TASK-049 cross-month opening operation and direct expense replays preserve all persisted state
+PASS: TASK-049 November persisted FIFO allocation gives revenue 14000 COGS 10000 profit 4000
+PASS: TASK-049 November partial sale leaves 1600 KG valued 16000
+PASS: TASK-049 November report deducts carried direct expense through COGS once
+PASS: TASK-049 December persisted manual allocation gives revenue 13000 COGS 10000 profit 3000
+PASS: TASK-049 December partial sale leaves 600 KG valued 6000
+PASS: TASK-049 December price change does not change historical COGS
+PASS: TASK-049 final seven-amount reconciliation matches approved scenario exactly
+PASS: TASK-049 monthly and full-period reports reconcile to saved sales
+PASS: TASK-049 payables receivables and zero collections reconcile independently of profit
+PASS: TASK-049 estimated source contributions reconcile to actual sales and identify estimation
+PASS: TASK-049 partially sold source batches separate remaining downstream inventory from realized profit
+PASS: TASK-049 raw weighted purchase price excludes opening and finished selling prices
+PASS: TASK-049 same-stage monthly selling price changes retain historical COGS per KG
+PASS: TASK-049 sales replay across months cannot double-consume stock cost or receivables
+PASS: TASK-049 cannot reverse production consumed by later sales
+PASS: TASK-049 failed dependent reversal preserves historical operation and sale state
+PASS: TASK-049 period expense replay deducts 200 once from November operating result
+PASS: TASK-049 unapproved shared overhead disclosed and operating result withheld without changing gross profit
+PASS: TASK-049 period and shared expenses leave finished inventory value intact
+PASS: TASK-049 later purchase at 99 does not revalue opening production or either historical sale
+PASS: TASK-049 partial November processing preserves 600 old KG at 4800
+PASS: TASK-049 partial November mixing preserves 900 new KG at 9000
+PASS: TASK-049 unequal old/new input mix preserves 4-to-1 ancestry and sorting direct cost once
+PASS: TASK-049 partial granulation preserves WIP quantity and carried cost
+PASS: TASK-049 sorting crushing and partial granulation propagate costs and root ancestry across months
+PASS: TASK-049 operation inventory cost reconciliation 10
+PASS: TASK-049 operation mass reconciliation 10
+PASS: TASK-049 root and immediate lineage conserve output 8
+PASS: TASK-049 operation inventory cost reconciliation 11
+PASS: TASK-049 operation mass reconciliation 11
+PASS: TASK-049 root and immediate lineage conserve output 9
+PASS: TASK-049 operation inventory cost reconciliation 12
+PASS: TASK-049 operation mass reconciliation 12
+PASS: TASK-049 root and immediate lineage conserve output 10
+PASS: TASK-049 same opening batch processed again in December retains actual remaining unit cost
+PASS: TASK-049 December partial operation consumes only its 100 KG historical cost
+PASS: TASK-049 operation inventory cost reconciliation 13
+PASS: TASK-049 operation mass reconciliation 13
+PASS: TASK-049 root and immediate lineage conserve output 11
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'PlasticFactoryManagement.Data.ApplicationDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The INSERT statement conflicted with the CHECK constraint "CK_Task049_TestFault". The conflict occurred in database "PlasticFactory_CrossMonth_Test_73f34f2adf8a421aad13baad070e22c3", table "dbo.Batches", column 'ItemId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:3417e2b0-42b7-483d-a9e6-bdfe9e74783b
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> Microsoft.Data.SqlClient.SqlException (0x80131904): The INSERT statement conflicted with the CHECK constraint "CK_Task049_TestFault". The conflict occurred in database "PlasticFactory_CrossMonth_Test_73f34f2adf8a421aad13baad070e22c3", table "dbo.Batches", column 'ItemId'.
+         at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+         at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+         at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+         at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+         at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+         at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+      --- End of stack trace from previous location ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+      ClientConnectionId:3417e2b0-42b7-483d-a9e6-bdfe9e74783b
+      Error Number:547,State:0,Class:16
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+PASS: TASK-049 SQL failure after first output rolls back inventory costs lineage finance and request key
+PASS: TASK-049 failed operation key is reusable and recovered posting remains idempotent
+PASS: TASK-049 operation inventory cost reconciliation 16
+PASS: TASK-049 operation mass reconciliation 16
+PASS: TASK-049 root and immediate lineage conserve output 15
+PASS: TASK-049 root and immediate lineage conserve output 16
+PASS: TASK-049 cross-month consumed cost residual deterministically reaches final operation
+PASS: TASK-049 fractional source exhausted without residual inventory cost
+PASS: TASK-049 fractional COGS across three months conserves exact original cost
+PASS: TASK-049 concurrent sale and production cannot consume shared inventory twice
+PASS: TASK-049 concurrent winner preserves exact unsold/unprocessed remaining cost
+PASS: TASK-049 concurrent loser leaves no inventory consumption
+PASS: TASK-049 no negative or stranded inventory in final database
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 1
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 2
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 3
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 4
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 5
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 6
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 7
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 8
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 9
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 10
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 11
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 12
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 15
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 16
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 17
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 18
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 19
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 20
+PASS: TASK-049 persisted stock ledger quantity/value reconciliation 21
+PASS: TASK-049 whole fixture original receipt cost plus direct costs equals COGS plus remaining value
+PASS: TASK-049 every posted stage including fractional and concurrent winner reconciles carried cost
+PASS: TASK-049 all batch roots and lineage reconcile and point to actual operation inputs
+PASS: TASK-049 every sale allocation quantity and COGS reconciles to persisted sale lines and stock movements
+PASS: TASK-049 each unpaid purchase/sale has exactly one matching dated party obligation
+PASS: TASK-049 opening production and paid expenses do not fabricate party entries or collections
+PASS: TASK-049 all supplemental processing expenses races and reports preserve main historical costs
+TASK-049: 96 database checks passed; sellable-waste policy scenario BLOCKED (approval required).
+PASS: stock reconciliation LOT-2026-000002
+PASS: stock cost reconciliation LOT-2026-000002
+PASS: stock reconciliation LOT-2026-000004
+PASS: stock cost reconciliation LOT-2026-000004
+PASS: stock reconciliation LOT-2026-000006
+PASS: stock cost reconciliation LOT-2026-000006
+PASS: stock reconciliation LOT-2026-000007
+PASS: stock cost reconciliation LOT-2026-000007
+PASS: stock reconciliation LOT-2026-000009
+PASS: stock cost reconciliation LOT-2026-000009
+PASS: stock reconciliation LOT-2026-000011
+PASS: stock cost reconciliation LOT-2026-000011
+PASS: stock reconciliation LOT-2026-000017
+PASS: stock cost reconciliation LOT-2026-000017
+PASS: stock reconciliation LOT-2026-000021
+PASS: stock cost reconciliation LOT-2026-000021
+PASS: stock reconciliation LOT-2026-000024
+PASS: stock cost reconciliation LOT-2026-000024
+PASS: stock reconciliation LOT-2026-000027
+PASS: stock cost reconciliation LOT-2026-000027
+PASS: stock reconciliation LOT-2026-000029
+PASS: stock cost reconciliation LOT-2026-000029
+PASS: stock reconciliation OBL-2026-000036
+PASS: stock cost reconciliation OBL-2026-000036
+PASS: stock reconciliation OBL-2026-000038
+PASS: stock cost reconciliation OBL-2026-000038
+PASS: stock reconciliation OBL-2026-000040
+PASS: stock cost reconciliation OBL-2026-000040
+PASS: stock reconciliation OBL-2026-000042
+PASS: stock cost reconciliation OBL-2026-000042
+PASS: stock reconciliation LOT-2026-000044
+PASS: stock cost reconciliation LOT-2026-000044
+PASS: stock reconciliation LOT-2026-000046
+PASS: stock cost reconciliation LOT-2026-000046
+PASS: stock reconciliation LOT-2026-000048
+PASS: stock cost reconciliation LOT-2026-000048
+PASS: stock reconciliation OBL-2026-000053
+PASS: stock cost reconciliation OBL-2026-000053
+PASS: stock reconciliation OBL-2026-000055
+PASS: stock cost reconciliation OBL-2026-000055
+PASS: stock reconciliation OBL-2026-000057
+PASS: stock cost reconciliation OBL-2026-000057
+PASS: stock reconciliation OBL-2026-000059
+PASS: stock cost reconciliation OBL-2026-000059
+PASS: stock reconciliation OBL-2026-000064
+PASS: stock cost reconciliation OBL-2026-000064
+PASS: stock reconciliation LOT-2026-000066
+PASS: stock cost reconciliation LOT-2026-000066
+PASS: stock reconciliation OBL-2026-000068
+PASS: stock cost reconciliation OBL-2026-000068
+PASS: stock reconciliation LOT-2026-000070
+PASS: stock cost reconciliation LOT-2026-000070
+PASS: stock reconciliation LOT-2026-000072
+PASS: stock cost reconciliation LOT-2026-000072
+PASS: stock reconciliation LOT-2026-000074
+PASS: stock cost reconciliation LOT-2026-000074
+PASS: stock reconciliation OBL-2026-000076
+PASS: stock cost reconciliation OBL-2026-000076
+PASS: stock reconciliation LOT-2026-000078
+PASS: stock cost reconciliation LOT-2026-000078
+PASS: stock reconciliation OBL-2026-000080
+PASS: stock cost reconciliation OBL-2026-000080
+PASS: stock reconciliation LOT-2026-000082
+PASS: stock cost reconciliation LOT-2026-000082
+PASS: stock reconciliation LOT-2026-000084
+PASS: stock cost reconciliation LOT-2026-000084
+PASS: stock reconciliation LOT-2026-000086
+PASS: stock cost reconciliation LOT-2026-000086
+PASS: stock reconciliation OBL-2026-000088
+PASS: stock cost reconciliation OBL-2026-000088
+PASS: stock reconciliation OBL-2026-000090
+PASS: stock cost reconciliation OBL-2026-000090
+PASS: stock reconciliation LOT-2026-000092
+PASS: stock cost reconciliation LOT-2026-000092
+PASS: stock reconciliation LOT-2026-000093
+PASS: stock cost reconciliation LOT-2026-000093
+PASS: stock reconciliation OBL-2026-000095
+PASS: stock cost reconciliation OBL-2026-000095
+PASS: stock reconciliation LOT-2026-000097
+PASS: stock cost reconciliation LOT-2026-000097
+PASS: stock reconciliation LOT-2026-000098
+PASS: stock cost reconciliation LOT-2026-000098
+PASS: stock reconciliation LOT-2026-000099
+PASS: stock cost reconciliation LOT-2026-000099
+PASS: stock reconciliation OBL-2026-000101
+PASS: stock cost reconciliation OBL-2026-000101
+PASS: stock reconciliation LOT-2026-000103
+PASS: stock cost reconciliation LOT-2026-000103
+PASS: stock reconciliation LOT-2026-000104
+PASS: stock cost reconciliation LOT-2026-000104
+PASS: stock reconciliation LOT-2026-000106
+PASS: stock cost reconciliation LOT-2026-000106
+PASS: stock reconciliation LOT-2026-000107
+PASS: stock cost reconciliation LOT-2026-000107
+PASS: stock reconciliation LOT-2026-000109
+PASS: stock cost reconciliation LOT-2026-000109
+PASS: stock reconciliation LOT-2026-000110
+PASS: stock cost reconciliation LOT-2026-000110
+PASS: stock reconciliation LOT-2026-000112
+PASS: stock cost reconciliation LOT-2026-000112
+PASS: stock reconciliation LOT-2026-000113
+PASS: stock cost reconciliation LOT-2026-000113
+PASS: stock reconciliation LOT-2026-000115
+PASS: stock cost reconciliation LOT-2026-000115
+PASS: stock reconciliation LOT-2026-000116
+PASS: stock cost reconciliation LOT-2026-000116
+PASS: stock reconciliation LOT-2026-000118
+PASS: stock cost reconciliation LOT-2026-000118
+PASS: stock reconciliation LOT-2026-000119
+PASS: stock cost reconciliation LOT-2026-000119
+PASS: stock reconciliation LOT-2026-000121
+PASS: stock cost reconciliation LOT-2026-000121
+PASS: stock reconciliation LOT-2026-000122
+PASS: stock cost reconciliation LOT-2026-000122
+PASS: stock reconciliation OBL-2026-000124
+PASS: stock cost reconciliation OBL-2026-000124
+PASS: stock reconciliation LOT-2026-000127
+PASS: stock cost reconciliation LOT-2026-000127
+PASS: stock reconciliation OBL-2026-000129
+PASS: stock cost reconciliation OBL-2026-000129
+PASS: stock reconciliation OBL-2026-000132
+PASS: stock cost reconciliation OBL-2026-000132
+PASS: stock reconciliation LOT-2026-000137
+PASS: stock cost reconciliation LOT-2026-000137
+PASS: stock reconciliation LOT-2026-000138
+PASS: stock cost reconciliation LOT-2026-000138
+PASS: stock reconciliation OBL-2026-000140
+PASS: stock cost reconciliation OBL-2026-000140
+PASS: stock reconciliation OBL-2026-000142
+PASS: stock cost reconciliation OBL-2026-000142
+PASS: stock reconciliation LOT-2026-000144
+PASS: stock cost reconciliation LOT-2026-000144
+PASS: stock reconciliation OBL-2026-000147
+PASS: stock cost reconciliation OBL-2026-000147
+PASS: stock reconciliation LOT-2026-000149
+PASS: stock cost reconciliation LOT-2026-000149
+PASS: stock reconciliation LOT-2026-000151
+PASS: stock cost reconciliation LOT-2026-000151
+PASS: stock reconciliation OBL-2026-000153
+PASS: stock cost reconciliation OBL-2026-000153
+PASS: stock reconciliation LOT-2026-000155
+PASS: stock cost reconciliation LOT-2026-000155
+PASS: stock reconciliation LOT-2027-000157
+PASS: stock cost reconciliation LOT-2027-000157
+PASS: stock reconciliation OBL-2026-000159
+PASS: stock cost reconciliation OBL-2026-000159
+PASS: stock reconciliation OBL-2026-000161
+PASS: stock cost reconciliation OBL-2026-000161
+PASS: stock reconciliation LOT-2027-000166
+PASS: stock cost reconciliation LOT-2027-000166
+PASS: stock reconciliation OBL-2026-000168
+PASS: stock cost reconciliation OBL-2026-000168
+PASS: stock reconciliation OBL-2026-000170
+PASS: stock cost reconciliation OBL-2026-000170
+PASS: stock reconciliation OBL-2026-000172
+PASS: stock cost reconciliation OBL-2026-000172
+PASS: stock reconciliation OBL-2026-000174
+PASS: stock cost reconciliation OBL-2026-000174
+PASS: stock reconciliation OBL-2026-000177
+PASS: stock cost reconciliation OBL-2026-000177
+PASS: stock reconciliation OBL-2026-000179
+PASS: stock cost reconciliation OBL-2026-000179
+PASS: stock reconciliation OBL-2026-000187
+PASS: stock cost reconciliation OBL-2026-000187
+PASS: stock reconciliation OBL-2026-000192
+PASS: stock cost reconciliation OBL-2026-000192
+PASS: stock reconciliation OBL-2026-000195
+PASS: stock cost reconciliation OBL-2026-000195
+PASS: stock reconciliation OBL-2026-000198
+PASS: stock cost reconciliation OBL-2026-000198
+PASS: stock reconciliation OBL-2026-000200
+PASS: stock cost reconciliation OBL-2026-000200
+PASS: stock reconciliation OBL-2026-000256
+PASS: stock cost reconciliation OBL-2026-000256
+PASS: stock reconciliation OBL-2026-000261
+PASS: stock cost reconciliation OBL-2026-000261
+PASS: stock reconciliation LOT-2026-000264
+PASS: stock cost reconciliation LOT-2026-000264
+PASS: stock reconciliation OBL-2026-000267
+PASS: stock cost reconciliation OBL-2026-000267
+PASS: stock reconciliation OBL-2026-000269
+PASS: stock cost reconciliation OBL-2026-000269
+PASS: stock reconciliation LOT-2026-000271
+PASS: stock cost reconciliation LOT-2026-000271
+1111 checks passed.

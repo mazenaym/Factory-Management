@@ -1,0 +1,3 @@
+@model List<Payroll>
+@{ViewData["Title"]="الأجور";}
+<h1>الأجور</h1><a asp-action="Create" class="btn btn-primary mb-3">تسجيل جديد</a><div class="panel">@foreach(var p in Model){<p><a asp-action="Details" asp-route-id="@p.Id">@p.Number</a> · @p.Start — @p.End · @Labels.Name(p.Status) · @p.Lines.Sum(x=>x.Net).ToString("N2") ج.م</p>}</div><partial name="_Pagination"/>

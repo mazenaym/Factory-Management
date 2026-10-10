@@ -1,0 +1,5 @@
+@model ReportPageViewModel
+<div class="table-responsive"><table class="table mb-0"><thead><tr>@foreach(var c in Model.Columns){<th>@c</th>}@if(Model.ActionLinks.Count>0){<th>الإجراءات</th>}</tr></thead><tbody>
+@for(var index=0;index<Model.Rows.Count;index++){<tr>@foreach(var value in Model.Rows[index]){<td>@value</td>}@if(Model.ActionLinks.Count>0){<td>@if(Model.ActionLinks.TryGetValue(index,out var url)){<a href="@url">@Model.ActionLabel</a>}</td>}</tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="@Model.Columns.Length" class="muted">لا توجد بيانات مطابقة.</td></tr>}
+</tbody></table></div>

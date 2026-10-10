@@ -1,0 +1,21 @@
+@model EditWorkerViewModel
+@{ViewData["Title"]="إضافة / تعديل العمال";}
+<div class="page-heading"><div><h1>إضافة / تعديل العمال</h1></div></div>
+<form method="post" class="panel">
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"/><input asp-for="OriginalRowVersion" type="hidden"/>
+<label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/>
+<label asp-for="Phone">الهاتف</label>
+<input asp-for="Phone" type="text" class="form-control" />
+<label asp-for="WeeklyWage">الأجر الأسبوعي</label>
+<input asp-for="WeeklyWage" type="number" class="form-control" step=".01" min="0"/>
+<label asp-for="OvertimeRate">أجر ساعة إضافية</label>
+<input asp-for="OvertimeRate" type="number" class="form-control" step=".01" min="0"/>
+<label asp-for="StartDate">بداية العمل</label>
+<input asp-for="StartDate" type="date" class="form-control" />
+<label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
+@if(Model.Id != 0){<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-light mt-4">فتح أحدث نسخة</a>}
+</form>
+

@@ -1,0 +1,19 @@
+@model ReverseFinancialViewModel
+@{ ViewData["Title"] = "عكس عملية مالية"; var back = Model.Kind == FinancialCorrectionKind.Expense ? "/Expenses" : Model.Kind == FinancialCorrectionKind.WorkerAdvance ? "/WorkerAdvances" : "/Associations"; }
+<div class="page-heading"><h1>عكس عملية مالية</h1><a href="@back">رجوع للسجل</a></div>
+<section class="panel compact-form">
+<h2>@Model.Description</h2><p>العملية رقم @Model.Id · بتاريخ @Model.OriginalDate · المبلغ الأصلي @Model.Amount.ToDisplayNumber() ج.م</p>
+@if(Model.Kind==FinancialCorrectionKind.Expense){<p class="notice">عكس المصروف يحفظ الأصل وتصنيفه ومراجعاته، ويعكس المبلغ بتاريخ التصحيح. تكلفة تشغيل أو COGS مسجلة لا تُعاد قيمتها هنا؛ تعديل التكلفة يحتاج مسار تصحيح تكلفة معتمداً.</p>}
+@if(Model.Correction != null){
+    <p class="notice">تم عكس الأثر المالي بالكامل بمبلغ @Model.Correction.Amount.ToDisplayNumber() ج.م بتاريخ @Model.Correction.Date.</p>
+    <p>السبب: @Model.Correction.Reason</p><p>نفّذها: @Model.Correction.CreatedBy · وقت التنفيذ: @Model.Correction.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</p>
+}else if(Model.BlockReason != null){<p class="notice">@Model.BlockReason</p>}else{
+    <p class="notice">سيُسجل عكس المبلغ بالكامل. يظل السجل الأصلي محفوظاً، ويمكن تسجيل عملية جديدة بالبيانات الصحيحة بعد العكس.</p>
+    <form method="post"><div asp-validation-summary="All"></div>
+    <input asp-for="RequestKey" type="hidden"/><input asp-for="Kind" type="hidden"/><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+    <label asp-for="Date">تاريخ العكس</label><input asp-for="Date" type="date" min="@Model.OriginalDate.ToString("yyyy-MM-dd")" max="@BusinessClock.Today.ToString("yyyy-MM-dd")" class="form-control" required/>
+    <label asp-for="Reason">سبب العكس</label><textarea asp-for="Reason" class="form-control" rows="3" maxlength="1000" required></textarea>
+    <button class="btn btn-danger mt-3">عكس الأثر المالي بالكامل</button>
+    </form>
+}
+</section>

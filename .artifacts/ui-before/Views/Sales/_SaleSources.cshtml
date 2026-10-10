@@ -1,0 +1,4 @@
+@{var sources=(Dictionary<int,List<SaleSourceViewModel>>)ViewBag.Sources;}
+<h2>مصادر الكميات المباعة</h2><p class="muted">توزيع نسبي تقديري من الأصول المحفوظة للدفعات المباعة، مستقل عن المخزون الحالي؛ ليس إثباتاً مادياً للأصل.</p><div class="table-responsive"><table class="table"><thead><tr><th>التخصيص</th><th>دفعة المصدر</th><th>مستند المصدر</th><th>المورد</th><th>كجم مباع من المصدر</th></tr></thead><tbody>@foreach(var allocation in sources){foreach(var source in allocation.Value){<tr><td>@allocation.Key</td><td><a href="/Inventory/Details/@source.SourceBatchId">@source.BatchNumber</a></td><td>@Labels.Name(source.OriginKind) · @source.PurchaseNumber</td><td>@(source.OriginKind == DocumentKind.OpeningBalance ? "—" : source.SupplierName)</td><td>@source.SoldKg.ToString("N3")</td></tr>}}</tbody></table></div>
+
+

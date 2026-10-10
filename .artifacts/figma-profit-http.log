@@ -1,0 +1,54 @@
+PASS HTTP: admin@factory.local authenticates
+PASS HTTP: /Inventory/Opening renders RTL form
+PASS HTTP: opening cost source posted
+PASS HTTP: /Sales/Create renders RTL form
+PASS HTTP: report fixture posts real manually allocated sale
+PASS HTTP: profitability integrated under existing Reports
+PASS HTTP: Material renders real Arabic RTL report
+PASS HTTP: Material discloses current-state cancellation date rules
+PASS HTTP: Material real persisted revenue COGS and gross profit reconcile
+PASS HTTP: Source renders real Arabic RTL report
+PASS HTTP: Source discloses current-state cancellation date rules
+PASS HTTP: Source real persisted revenue COGS and gross profit reconcile
+PASS HTTP: partial source shows estimated attribution and retained inventory value
+PASS HTTP: Monthly renders real Arabic RTL report
+PASS HTTP: Monthly discloses current-state cancellation date rules
+PASS HTTP: Monthly real persisted revenue COGS and gross profit reconcile
+PASS HTTP: monthly result blocked explicitly by unclassified expenses
+PASS HTTP: Prices renders real Arabic RTL report
+PASS HTTP: Prices discloses current-state cancellation date rules
+PASS HTTP: Prices real persisted revenue COGS and gross profit reconcile
+PASS HTTP: Valuation renders real Arabic RTL report
+PASS HTTP: Valuation discloses current-state cancellation date rules
+PASS HTTP: inventory current value and receipt-cohort date meaning rendered
+PASS HTTP: Expenses renders real Arabic RTL report
+PASS HTTP: Expenses discloses current-state cancellation date rules
+PASS HTTP: profit-owner@factory.local authenticates
+PASS HTTP: profit-employee@factory.local authenticates
+PASS HTTP: Owner authorized for Material
+PASS HTTP: Employee denied Material
+PASS HTTP: anonymous challenged Material
+PASS HTTP: Owner authorized for Source
+PASS HTTP: Employee denied Source
+PASS HTTP: anonymous challenged Source
+PASS HTTP: Owner authorized for Monthly
+PASS HTTP: Employee denied Monthly
+PASS HTTP: anonymous challenged Monthly
+PASS HTTP: Owner authorized for Prices
+PASS HTTP: Employee denied Prices
+PASS HTTP: anonymous challenged Prices
+PASS HTTP: Owner authorized for Valuation
+PASS HTTP: Employee denied Valuation
+PASS HTTP: anonymous challenged Valuation
+PASS HTTP: Owner authorized for Expenses
+PASS HTTP: Employee denied Expenses
+PASS HTTP: anonymous challenged Expenses
+PASS HTTP: invalid or unsupported filters display useful validation
+PASS HTTP: invalid or unsupported filters display useful validation
+PASS HTTP: invalid or unsupported filters display useful validation
+PASS HTTP: invalid or unsupported filters display useful validation
+PASS HTTP: reading profitability never revalues stock
+PASS HTTP: report cancellation fixture reverses sale safely
+PASS HTTP: cancelled sale excluded according to displayed date rule
+52 HTTP checks passed.
+Disposable profitability HTTP database cleanup: OK

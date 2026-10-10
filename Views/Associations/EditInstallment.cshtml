@@ -1,0 +1,9 @@
+@model EditAssociationInstallmentViewModel
+@{ViewData["Title"]="تعديل القسط";}
+<div class="page-heading"><div><span class="eyebrow">@Model.AssociationName</span><h1>تعديل قسط الدور @Model.Period</h1></div><a href="/Associations?focusId=@Model.AssociationId">رجوع للجمعية ←</a></div>
+<form method="post" class="panel compact-form"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+<p class="notice">المدفوع بالفعل: <strong>@Model.Paid.ToDisplayNumber() ج.م</strong>. التعديل لا يغيّر الدفعات المسجلة، ومبلغ القسط لا يقل عن المدفوع.</p>
+<label asp-for="Amount">إجمالي مبلغ القسط ج.م</label><input asp-for="Amount" type="number" step=".01" min="@Math.Max(.01m,Model.Paid).ToString(System.Globalization.CultureInfo.InvariantCulture)" class="form-control" required/>
+<label asp-for="DueDate">موعد القسط</label><input asp-for="DueDate" type="date" class="form-control" required/>
+<p class="muted mt-3">ده تعديل للقسط ده فقط؛ باقي الأدوار ورقم دورك يفضلوا زي ما هم.</p>
+<div class="form-footer"><button class="btn btn-primary">حفظ تعديل القسط</button><a href="/Associations/EditInstallment/@Model.Id">تحديث البيانات</a></div></form>

@@ -1,0 +1,9 @@
+@model DeleteAssociationViewModel
+@{ViewData["Title"]=Model.IsInstallment?"حذف قسط":"حذف الجمعية";}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="ConfirmDelete" method="post" class="panel compact-form"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"/><input asp-for="IsInstallment" type="hidden"/><input asp-for="Version" type="hidden"/>
+<h2>@Model.Name</h2><div class="metrics"><div class="metric">إجمالي القيمة<strong>@Model.Amount.ToString("N2")</strong></div><div class="metric">المدفوع المسجل<strong>@Model.Paid.ToString("N2")</strong></div></div>
+<p class="notice">@(Model.IsInstallment?"القسط ودفعاته هيختفوا من الملخص والتنبيهات، وباقي الأدوار مش هتتغير.":"الجمعية وأقساطها ودفعاتها هيختفوا من الملخص والتقارير والتنبيهات.")</p>
+<p>الحذف قابل للاسترجاع من «المحذوفات» مع الاحتفاظ بالدفعات. الحذف لا يعني رد المبالغ المدفوعة.</p>
+<label class="attendance-choice"><input asp-for="Confirmed" required/> راجعت البيانات وعايز أنقلها للمحذوفات</label>
+<div class="form-footer"><button class="btn btn-danger">تأكيد الحذف</button><a href="/Associations?focusId=@Model.AssociationId">إلغاء ورجوع</a><a href="/Associations/@(Model.IsInstallment?"DeleteInstallment":"Delete")/@Model.Id">تحديث البيانات</a></div></form>

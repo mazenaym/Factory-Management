@@ -4,11 +4,12 @@ using PlasticFactoryManagement.Models;
 using PlasticFactoryManagement.ViewModels;
 
 namespace PlasticFactoryManagement.Services;
-public class SalesService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger)
+public class SalesService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger, JournalPostingService journal, PeriodGuard periods)
 {
     public Task<int> Create(CreateSaleViewModel f) => posting.Idempotent(f.RequestKey, "Sale", new
     { f.Date, f.CustomerId, f.Notes, f.Paid, f.PaymentMethod, f.Lines }, async () =>
     {
+        await periods.Require(f.Date); // TASK-052
         Rules.Require(await db.Parties.AnyAsync(x => x.Id == f.CustomerId && x.Kind == PartyKind.Customer && x.IsActive), "اختر عميلاً نشطاً");
         Rules.Require(f.Lines.Count > 0 && f.Lines.Count <= 100, "أدخل بنود الفاتورة");
         foreach (var line in f.Lines)
@@ -39,25 +40,16 @@ public class SalesService(ApplicationDbContext db, PostingService posting, Inven
             var allocations = l.Allocations.ToList();
             if (allocations.Count == 0)
             {
-                var candidates = await db.Batches.Where(x => x.ItemId == l.ItemId && x.AvailableKg > 0 && x.Date <= f.Date).OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
-                var remaining = l.Quantity;
-                foreach (var b in candidates)
-                {
-                    var q = Math.Min(remaining, b.AvailableKg);
-                    if (q <= 0)
-                        continue;
-                    allocations.Add(new BatchAllocationViewModel { BatchId = b.Id, Quantity = q });
-                    remaining -= q;
-                    if (remaining == 0)
-                        break;
-                }
-
-                if (remaining > 0)
-                {
-                    var itemName = await db.Items.Where(x => x.Id == l.ItemId).Select(x => x.Name).SingleAsync();
-                    throw new BusinessException($"المخزون غير كافٍ للصنف «{itemName}»: المطلوب {l.Quantity:0.###} كجم، والمتاح حتى تاريخ الفاتورة {l.Quantity - remaining:0.###} كجم. قلل كمية البيع أو سجل الوارد أولاً.");
-                }
+                foreach (var consumed in await stock.ConsumeItem(l.ItemId, l.Quantity, d))
+                    line.Allocations.Add(new SalesBatchAllocation
+                    {
+                        Batch = consumed.Batch, Quantity = consumed.Quantity, Cost = consumed.Cost,
+                        UnitCost = decimal.Round(consumed.Cost / consumed.Quantity, 6, MidpointRounding.ToZero)
+                    });
+                continue;
             }
+
+            // Retained for internal legacy callers. Web allocations are never bound.
 
             Rules.Require(allocations.Sum(x => x.Quantity) == l.Quantity && allocations.Select(x => x.BatchId).Distinct().Count() == allocations.Count, "توزيع الدفعات يجب أن يساوي كمية البيع دون تكرار");
             foreach (var a in allocations)
@@ -75,6 +67,7 @@ public class SalesService(ApplicationDbContext db, PostingService posting, Inven
 
         db.Add(new LedgerEntry { PartyId = f.CustomerId!.Value, Document = d, Date = f.Date, Amount = d.Total, Description = d.Number });
         await db.SaveChangesAsync();
+        await journal.PostDocument(d);
         Rules.Amount(f.Paid);
         Rules.Require(f.Paid <= d.Total, "التحصيل أكبر من قيمة الفاتورة");
         if (f.Paid > 0)

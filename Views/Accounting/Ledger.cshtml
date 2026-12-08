@@ -1,0 +1,15 @@
+@model GeneralLedgerViewModel
+@{ViewData["Title"]=Model.Account==null?"دفتر الأستاذ":"دفتر الأستاذ — "+Model.Account.NameAr;string Bal(decimal b)=>b==0?"0.00":Math.Abs(b).ToString("#,0.00####")+(b>0?" مدين":" دائن");}
+<section class="ledger-page ledger-register" data-screen="Accounting/Ledger">
+<div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>@ViewData["Title"]</h1>@if(Model.Account!=null){<p class="muted">@Model.Account.Code · @Labels.Accounting(Model.Account.Type) · من @Model.From.ToString("yyyy/MM/dd") إلى @Model.To.ToString("yyyy/MM/dd")</p>}</div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<partial name="_AccountingNav"/>
+<form method="get" class="toolbar d-print-none"><select name="accountId" aria-label="الحساب" class="form-select" required><option value="">اختر الحساب</option>@foreach(var a in Model.Accounts){<option value="@a.Id" selected="@(Model.Account?.Id==a.Id)">@a.Code — @a.NameAr</option>}</select>
+<input type="date" name="from" aria-label="من" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/><input type="date" name="to" aria-label="إلى" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/><button class="btn btn-primary">عرض</button></form>
+@if(Model.Account!=null){
+<div class="metrics"><div class="metric">رصيد أول المدة<strong>@Bal(Model.OpeningBalance)</strong></div><div class="metric">مدين<strong>@Model.TotalDebit.ToString("#,0.00")</strong></div><div class="metric">دائن<strong>@Model.TotalCredit.ToString("#,0.00")</strong></div><div class="metric">رصيد آخر المدة<strong>@Bal(Model.ClosingBalance)</strong></div></div>
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>التاريخ</th><th>القيد</th><th>البيان</th><th>الطرف</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>المصدر</th></tr></thead><tbody>
+<tr><td>@Model.From.ToString("yyyy/MM/dd")</td><td colspan="5">رصيد أول المدة</td><td>@Bal(Model.OpeningBalance)</td><td></td></tr>
+@foreach(var r in Model.Rows){<tr><td>@r.Date.ToString("yyyy/MM/dd")</td><td><a href="/Accounting/Entry/@r.EntryId">@r.Number</a></td><td>@r.Description</td><td>@r.Party</td><td>@(r.Debit==0?"":r.Debit.ToString("#,0.00####"))</td><td>@(r.Credit==0?"":r.Credit.ToString("#,0.00####"))</td><td>@Bal(r.Balance)</td><td>@if(r.SourceUrl!=null){<a href="@r.SourceUrl">@r.SourceLabel</a>}else{@r.SourceLabel}</td></tr>}
+<tr><td>@Model.To.ToString("yyyy/MM/dd")</td><td colspan="5"><strong>رصيد آخر المدة</strong></td><td><strong>@Bal(Model.ClosingBalance)</strong></td><td></td></tr>
+</tbody></table></div>@if(Model.Rows.Count==0){<p class="empty-state">لا توجد حركات في هذه الفترة.</p>}</div>}
+</section>

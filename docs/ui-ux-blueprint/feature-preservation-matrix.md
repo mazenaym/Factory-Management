@@ -1,4 +1,12 @@
 # Full feature preservation matrix
+
+## Full application implementation update — 2026-10-10
+
+The attached master request approved application-wide implementation and superseded Task 01’s stop before Dashboard and the historical approval gates below. All 64 audited endpoints and 20 report modes now have presentation implementation; the 13 cross-cutting rows have explicit dispositions (X13 remains inactive). Source preservation and compiled browser fixtures passed; authenticated/database transaction outcomes remain unverified. See [delivery report](../ui-ux-implementation/full-redesign.md), [97-row coverage](../ui-ux-implementation/full-redesign-coverage.md) and [41 POST register](../ui-ux-implementation/full-redesign-post-register.md). Historical specifications and functional requirements below remain authoritative; no business invariant is marked runtime-pass.
+
+## Implemented coverage update — Task 01, 2026-10-10
+
+S35 (`Views/More/Index.cshtml`): presentation implementation completed; all five existing directory links preserved and verified in the compiled Razor fixture at1366/360/768/1024. Shared X01 layout/sidebar/header/drawer subset also implemented with role-specific fixture and keyboard evidence. This is fixture-pass, not authenticated-application runtime-pass, and does not complete the entire X01 row or any other S/P row. All functional contracts in the matrix below remain authoritative. See [Task01 report](../ui-ux-implementation/task-01-foundation.md) for evidence and unverified behavior. No database-writing tests were run; B-X11 and transaction redesign work remain unimplemented.
 Planning only. Counts verified against audit and current controller declarations:64 pages+20 report modes+13 cross-cutting rows=97, and41 explicit POST declarations. No POST route is renamed. Every row has proposed UI,backlog and runtime evidence obligations below; a planned row is not a verified implementation.
 
 ## Binding and safety contract

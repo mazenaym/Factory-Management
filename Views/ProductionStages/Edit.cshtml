@@ -1,11 +1,17 @@
 @model EditProductionStageViewModel
-@{ViewData["Title"]="إضافة / تعديل مراحل التصنيع";}
-<div class="page-heading"><div><h1>إضافة / تعديل مراحل التصنيع</h1></div></div>
-<form method="post" class="panel">
+@{ViewData["Title"]=Model.Id==0?"إضافة مرحلة تشغيل":"تعديل مرحلة التشغيل";}
+<section class="ledger-page ledger-entry" data-screen="ProductionStages/Edit">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"مراحل التشغيل","تعريف المرحلة لا ينقل مخزوناً؛ تنفيذ التشغيل يتم من دفعة متاحة."})'/>
+
+<form method="post" class="panel ledger-entry-form">
 <div asp-validation-summary="All"></div>
 <input asp-for="Id" type="hidden"/>
-<label asp-for="Name">الاسم</label>
-<input asp-for="Name" type="text" class="form-control" required/>
-<label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<h2 class="ledger-group-title">تعريف المرحلة</h2>
+<div class="ledger-field"><label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div>
 <label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
 </form>
+
+</section>

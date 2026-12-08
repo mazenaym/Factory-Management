@@ -1,3 +1,20 @@
 @{ViewData["Title"]="المزيد";}
-<div class="page-heading"><div><span class="eyebrow">عند الحاجة</span><h1>المزيد والإعدادات</h1><p class="muted">المواد والمراجع والتقارير، بعيداً عن زحمة شغل اليوم.</p></div></div>
-<div class="feature-grid"><a class="panel feature-card" href="/Items"><span>◈</span><h2>المواد</h2><p>الأصناف والمراحل والأرشفة</p></a><a class="panel feature-card" href="/ProductionStages"><span>↻</span><h2>مراحل التصنيع</h2><p>الكسارة والخرازة وأي مرحلة أخرى</p></a><a class="panel feature-card" href="/ExpenseCategories"><span>≡</span><h2>فئات المصروفات</h2><p>إعداد أنواع المصاريف</p></a><a class="panel feature-card" href="/Reports"><span>▤</span><h2>التقارير</h2><p>تفاصيل النشاط والأسعار والأرصدة</p></a><a class="panel feature-card" href="/Inventory"><span>▦</span><h2>المخزون ومصدر الدفعات</h2><p>الكميات والحركة والتتبع الكامل</p></a></div>
+<section class="ledger-page ledger-register" data-screen="More/Index">
+<section class="ledger-pilot" aria-labelledby="more-title">
+    <div class="page-heading ledger-page-heading">
+        <div><span class="eyebrow">المراجع والإعدادات</span><h1 id="more-title">المزيد والإعدادات</h1><p class="muted">المواد والمراجع والتقارير، بعيداً عن زحمة شغل اليوم.</p></div>
+        <span class="ledger-register-label"><partial name="_Icon" model='@("settings")'/> دليل المصنع</span>
+    </div>
+    <div class="ledger-directory-heading"><h2>المواد والسجلات المرجعية</h2><span>اختر السجل المطلوب</span></div>
+    <div class="feature-grid ledger-directory">
+        <a class="panel feature-card" href="/Items"><span class="ledger-card-icon"><partial name="_Icon" model='@("box")'/></span><h2>المواد</h2><p>الأصناف والمراحل والأرشفة</p><span class="ledger-card-action">فتح دليل المواد <partial name="_Icon" model='@("arrow")'/></span></a>
+        <a class="panel feature-card" href="/ProductionStages"><span class="ledger-card-icon"><partial name="_Icon" model='@("factory")'/></span><h2>مراحل التصنيع</h2><p>الكسارة والخرازة وأي مرحلة أخرى</p><span class="ledger-card-action">فتح مراحل التصنيع <partial name="_Icon" model='@("arrow")'/></span></a>
+        <a class="panel feature-card" href="/ExpenseCategories"><span class="ledger-card-icon"><partial name="_Icon" model='@("filter")'/></span><h2>فئات المصروفات</h2><p>إعداد أنواع المصاريف</p><span class="ledger-card-action">فتح فئات المصروفات <partial name="_Icon" model='@("arrow")'/></span></a>
+        <a class="panel feature-card" href="/Treasury"><span class="ledger-card-icon"><partial name="_Icon" model='@("wallet")'/></span><h2>الخزنة والبنوك</h2><p>الأرصدة والتحويلات والتسوية البنكية</p><span class="ledger-card-action">فتح الخزنة والبنوك <partial name="_Icon" model='@("arrow")'/></span></a>
+        @if(User.IsInRole("Admin")||User.IsInRole("Owner")){<a class="panel feature-card" href="/Accounting"><span class="ledger-card-icon"><partial name="_Icon" model='@("chart")'/></span><h2>المحاسبة العامة</h2><p>دليل الحسابات والقيود ودفتر الأستاذ والمطابقة</p><span class="ledger-card-action">فتح المحاسبة العامة <partial name="_Icon" model='@("arrow")'/></span></a>}
+        <a class="panel feature-card" href="/Reports"><span class="ledger-card-icon"><partial name="_Icon" model='@("chart")'/></span><h2>التقارير</h2><p>تفاصيل النشاط والأسعار والأرصدة</p><span class="ledger-card-action">فتح التقارير <partial name="_Icon" model='@("arrow")'/></span></a>
+        <a class="panel feature-card" href="/Inventory"><span class="ledger-card-icon"><partial name="_Icon" model='@("scale")'/></span><h2>مخزون المواد وحركتها</h2><p>الكميات والحركة والتتبع الكامل</p><span class="ledger-card-action">فتح المخزون <partial name="_Icon" model='@("arrow")'/></span></a>
+    </div>
+</section>
+
+</section>

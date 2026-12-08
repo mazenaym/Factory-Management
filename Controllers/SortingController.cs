@@ -14,15 +14,21 @@ public class SortingController(ApplicationDbContext db, SortingService service, 
         return View(await documents.List(DocumentKind.Sorting, from, to, q, page));
     }
 
-    public async Task<IActionResult> Create(int? batchId, int? stageId)
+    public async Task<IActionResult> Create(int? itemId, int? batchId, int? stageId)
     {
         await Choices();
         var input = new CreateSortingViewModel();
-        if (batchId.HasValue)
+        // Old bookmarked source links resolve to the material's entire available balance.
+        if (!itemId.HasValue && batchId.HasValue)
         {
-            var batch = await db.Batches.SingleOrDefaultAsync(x => x.Id == batchId && x.AvailableKg > 0);
-            if (batch == null) return NotFound();
-            input.Inputs = [new() { BatchId = batch.Id, Quantity = batch.AvailableKg }];
+            itemId = await db.Batches.Where(x => x.Id == batchId).Select(x => (int?)x.ItemId).SingleOrDefaultAsync();
+            if (!itemId.HasValue) return NotFound();
+        }
+        if (itemId.HasValue)
+        {
+            var stock = await MaterialStockQuery.Balances(db, input.Date).SingleOrDefaultAsync(x => x.ItemId == itemId && x.IsActive);
+            if (stock == null) return NotFound();
+            input.Inputs = [new() { ItemId = stock.ItemId, Quantity = stock.Quantity }];
         }
         return View(input);
     }
@@ -61,6 +67,6 @@ public class SortingController(ApplicationDbContext db, SortingService service, 
     private async Task Choices()
     {
         ViewBag.Items = await db.Items.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
-        ViewBag.Batches = await db.Batches.Include(x => x.Item).Where(x => x.AvailableKg > 0).OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
+        ViewBag.Stock = await MaterialStockQuery.Balances(db).Where(x => x.IsActive).OrderBy(x => x.Name).ThenBy(x => x.ItemId).ToListAsync();
     }
 }

@@ -1,9 +1,21 @@
 @model MaterialDocument
 @{ViewData["Title"]=Model.Number;}
-<div class="page-heading"><div><h1>المشتريات · @Model.Number</h1></div></div><div class="panel"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p><p>@Model.Notes</p><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p>@if(Model.Status==DocumentStatus.Cancelled){<p>سبب الإلغاء: @Model.CancellationReason</p>}</div>
+<section class="ledger-page ledger-record" data-screen="Purchases/Details">
+<div class="page-heading"><div><h1>المشتريات · @Model.Number</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"سجل الوارد","الفاتورة والكميات والسداد تُحفظ معاً. الدفعة تحفظ التكلفة التاريخية وأصل الوارد."})'/>
+<div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
 @{var payments=(List<PartyPayment>)ViewBag.Payments;}
 <div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p><p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
 <partial name="_DocumentLines" model="Model"/>
+@{var expenses=(List<Expense>)ViewBag.Expenses;}
+<div class="panel"><div class="section-heading"><h2>مصاريف الوارد الإضافية</h2><a href="/Expenses" class="btn btn-outline-primary">دفتر المصروفات والحسابات</a></div>
+<p class="muted">مصاريف مستقلة عن قيمة الفاتورة وسعر الكيلو ومستحق المورد. إلغاء الوارد لا يعكس المصاريف المدفوعة؛ يمكن عكس المصروف من تفاصيله.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>النوع</th><th>الوصف</th><th>المبلغ ج.م</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>@foreach(var expense in expenses){<tr><td>@expense.ExpenseCategory.Name</td><td>@expense.Description</td><td>@expense.Amount.ToDisplayNumber()</td><td>@(expense.Correction==null?"مسجل":"معكوس")</td><td><a href="/Expenses/Details/@expense.Id">تفاصيل / تصحيح المصروف</a></td></tr>}</tbody></table></div>
+<p>صافي المصاريف الإضافية: <strong>@expenses.Where(x=>x.Correction==null).Sum(x=>x.Amount).ToDisplayNumber() ج.م</strong></p>
+@if(Model.Status==DocumentStatus.Finalized){<a class="btn btn-outline-primary" href="/Expenses/Create?purchaseDocumentId=@Model.Id">+ مصروف إضافي لهذا الوارد</a>}
+</div>
 <h2>سجل السداد</h2><div class="panel">@foreach(var p in payments){<p>@p.Date · @p.Amount.ToDisplayNumber() · @Labels.Name(p.Method) · @(p.Cancelled?"ملغى":"مسجل")</p>}@if(Model.Status==DocumentStatus.Finalized){<a class="btn btn-primary" href="/Payments/Pay?partyId=@Model.PartyId&documentId=@Model.Id">تسجيل سداد / تحصيل</a>}</div>
 <partial name="_BatchOutputs" model="Model"/>
 <partial name="_DocumentCancellation" model="Model"/>
+
+</section>

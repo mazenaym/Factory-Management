@@ -3,10 +3,11 @@
     Layout = "_LoginLayout";
     ViewData["Title"] = "تسجيل الدخول";
 }
+<section class="ledger-page ledger-auth" data-screen="Account/Login">
 <div class="login-shell">
     <section class="login-intro" aria-labelledby="intro-title">
         <a class="login-brand" asp-controller="Home" asp-action="Index">
-            <span class="login-brand-mark" aria-hidden="true">♻</span>
+            <img class="login-brand-logo" src="~/images/logo.webp" alt="Adam" />
             <span>دفتر المصنع<small>كل شغل اليوم، في مكان واحد</small></span>
         </a>
         <div class="login-intro-content">
@@ -29,8 +30,8 @@
             <form asp-controller="Account" asp-action="Login" method="post" class="login-form">
                 <div asp-validation-summary="ModelOnly" class="login-errors" role="alert"></div>
                 <div class="login-field">
-                    <label asp-for="Email">البريد الإلكتروني</label>
-                    <input asp-for="Email" class="form-control" autocomplete="username" dir="ltr" placeholder="name@example.com" aria-describedby="email-error" spellcheck="false" autocapitalize="none" />
+                    <div class="ledger-field"><label asp-for="Email">البريد الإلكتروني</label>
+                    <input asp-for="Email" class="form-control" autocomplete="username" dir="ltr" placeholder="name@example.com" aria-describedby="email-error" spellcheck="false" autocapitalize="none" /></div>
                     <span asp-validation-for="Email" id="email-error" class="login-field-error"></span>
                 </div>
                 <div class="login-field">
@@ -48,6 +49,8 @@
         <footer class="login-form-footer">دفتر المصنع <span aria-hidden="true">·</span> نظام إدارة العمل اليومي</footer>
     </section>
 </div>
+
+</section>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script src="~/js/login.js" asp-append-version="true"></script>

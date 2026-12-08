@@ -1,0 +1,14 @@
+@model AccountFormViewModel
+@{ViewData["Title"]=Model.Id==0?"حساب جديد":"تعديل حساب";var headers=(List<PlasticFactoryManagement.Models.Accounting.Account>)ViewBag.Headers;}
+<section class="ledger-page ledger-entry" data-screen="Accounting/Account">
+<div class="page-heading"><div><span class="eyebrow">دليل الحسابات</span><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_AccountingNav"/>
+<form method="post" class="panel ledger-entry-form"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+@if(Model.IsSystem){<p class="muted">حساب نظام: يمكن تعديل الاسم فقط.</p>}else if(Model.HasLines){<p class="muted">الحساب عليه قيود: لا يتغير الكود أو النوع أو الطبيعة.</p>}
+<div class="form-grid"><div class="ledger-field"><label asp-for="Code">الكود</label><input asp-for="Code" class="form-control" inputmode="numeric" maxlength="20" required/></div>
+<div class="ledger-field"><label asp-for="NameAr">اسم الحساب</label><input asp-for="NameAr" class="form-control" maxlength="200" required/></div></div>
+<div class="form-grid"><div class="ledger-field"><label asp-for="Type">النوع</label><select asp-for="Type" class="form-select">@foreach(AccountType t in Enum.GetValues<AccountType>()){<option value="@t">@Labels.Accounting(t)</option>}</select></div>
+<div class="ledger-field"><label asp-for="ParentId">الحساب الأب</label><select asp-for="ParentId" class="form-select"><option value="">— حساب رئيسي —</option>@foreach(var h in headers.Where(x=>x.Id!=Model.Id)){<option value="@h.Id">@h.Code — @h.NameAr</option>}</select></div></div>
+<div class="form-check"><input asp-for="IsPosting" class="form-check-input"/><label asp-for="IsPosting" class="form-check-label">حساب ترحيل (يقبل قيوداً). بدون التحديد يكون حساباً تجميعياً.</label></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ</button><a href="/Accounting">رجوع</a></div></form>
+</section>

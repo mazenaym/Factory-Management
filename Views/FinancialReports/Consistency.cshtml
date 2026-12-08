@@ -1,0 +1,28 @@
+@model ProfitConsistencyViewModel
+@{
+    ViewData["Title"] = "مطابقة الربح";
+    string N(decimal v) => v.ToString("#,0.00;(#,0.00);0.00");
+    string from = Model.From.ToString("yyyy-MM-dd"), to = Model.To.ToString("yyyy-MM-dd");
+}
+<section class="ledger-page ledger-report" data-screen="FinancialReports/Consistency" data-export="profit-consistency">
+<div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>مطابقة مجمل الربح: دفتر الأستاذ ↔ تقرير المبيعات وتكلفتها</h1><p class="muted">@Model.RangeLabel</p></div></div>
+<partial name="_StatementNav"/>
+<partial name="_StatementFilter" model="Model"/>
+<div class="metrics">
+<div class="metric">مجمل الربح في دفتر الأستاذ<strong>@N(Model.GlGross)</strong><small>مبيعات @N(Model.GlRevenue) − تكلفة @N(Model.GlCogs)</small></div>
+<div class="metric">مجمل الربح في تقرير الربحية<strong>@N(Model.OperationalGross)</strong><small>مبيعات @N(Model.OperationalRevenue) − تكلفة @N(Model.OperationalCogs)</small></div>
+<div class="metric">فرق غير مفسر<strong class="@(Model.Residual==0?"text-success":"text-danger")">@N(Model.Residual)</strong></div>
+</div>
+<div class="panel"><div class="table-responsive"><table class="table table-sm" data-export-table="profit-consistency"><thead><tr><th>البند</th><th>المبلغ</th></tr></thead><tbody>
+<tr class="fw-bold"><td>مجمل الربح في دفتر الأستاذ (حساب المبيعات − حساب تكلفة البضاعة المباعة)</td><td>@N(Model.GlGross)</td></tr>
+@foreach(var i in Model.Items){<tr><td>@i.Label</td><td>@N(i.Amount)</td></tr>}
+<tr class="fw-bold"><td>= مجمل الربح حسب تقرير المبيعات وتكلفتها</td><td>@N(Model.GlGross + Model.Items.Sum(x=>x.Amount))</td></tr>
+<tr><td>القيمة في <a href="/Reports/Profitability?section=Monthly&amp;from=@from&amp;to=@to">تقرير الربحية</a></td><td>@N(Model.OperationalGross)</td></tr>
+<tr class="@(Model.Residual==0?"table-success":"table-danger")"><td>فرق غير مفسر</td><td>@N(Model.Residual)</td></tr>
+</tbody></table></div></div>
+@if(Model.Residual!=0){<div class="alert alert-danger" role="alert">يوجد فرق غير مفسر؛ راجع <a href="/Accounting/Integrity">مطابقة الأرصدة</a> وقيود حسابي المبيعات والتكلفة في <a href="/FinancialReports/GeneralLedger?from=@from&amp;to=@to">دفتر الأستاذ العام</a>.</div>}
+<div class="panel"><h2>من مجمل الربح إلى صافي الربح (دفتر الأستاذ)</h2>
+<p>مجمل الربح في <a href="/FinancialReports/IncomeStatement?from=@from&amp;to=@to&amp;compare=none">قائمة الدخل</a>: <strong>@N(Model.IncomeStatementGross)</strong> — يشمل خصم مردودات/خصومات المبيعات وكل حسابات مجموعة تكلفة المبيعات (مثل التصنيع العام غير الموزع وخسائر الجرد)، لذلك قد يختلف عن السطر الأول أعلاه.</p>
+<p>صافي الربح في قائمة الدخل: <strong>@N(Model.IncomeStatementNet)</strong>.</p>
+<p class="muted">تقرير الربحية الحالي لم يتغير: يعرض «نتيجة التشغيل» كـ«غير متاح» عند وجود مصروفات غير مصنفة أو تصنيع عام غير موزع. بعد تفعيل المحاسبة العامة تكمّل قائمة الدخل هذه النتيجة بصافي ربح محاسبي من القيود (كل المصروفات مرحّلة إلى حساباتها)، ولا تحل محل التقرير التشغيلي.</p></div>
+</section>

@@ -1,0 +1,16 @@
+@model PlasticFactoryManagement.ViewModels.Inventory.MaterialInventoryViewModel
+@{ViewData["Title"]=Model.Stock.Name;bool finance=User.IsInRole("Admin")||User.IsInRole("Owner");}
+<section class="ledger-page ledger-trace" data-screen="Inventory/Material">
+<div class="page-heading"><h1>@Model.Stock.Name · @Labels.Name(Model.Stock.Stage)</h1><a href="/Inventory">رجوع للمخزون</a></div>
+<div class="panel"><p>إجمالي المتاح: <strong>@Model.Stock.Quantity.ToDisplayNumber() كجم</strong></p>
+@if(finance){<p>قيمة المخزون: @Model.Stock.Cost.ToDisplayNumber() ج.م</p>
+@if(Model.Stock.IsActive && Model.Stock.Quantity>0){<a class="btn btn-primary" href="/Operations?itemId=@Model.Stock.ItemId">تشغيل كمية من المادة</a><a class="btn btn-outline-primary" href="/Sales/Create?itemId=@Model.Stock.ItemId">إضافة صادر</a>}}</div>
+<h2>حركة المادة</h2><p class="muted">كل سطر يجمع حركة المادة في المستند؛ الإلغاء يظهر كحركة عكس مستقلة. التاريخ هو تاريخ المستند الأصلي.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>المستند</th><th>التاريخ</th><th>النوع</th><th>كجم + / −</th>@if(finance){<th>التكلفة + / −</th>}<th>الحركة</th></tr></thead><tbody>
+@foreach(var movement in Model.Movements){<tr><td>@if(finance){<a href="@DocumentLinks.Details(movement.Document)">@movement.Document.Number</a>}else{@movement.Document.Number}</td><td>@movement.Document.Date</td><td>@Labels.Name(movement.Document.Kind)</td><td>@movement.Quantity.ToDisplayNumber()</td>@if(finance){<td>@movement.Cost.ToDisplayNumber()</td>}<td>@(movement.IsReversal?"عكس":"أصلية")</td></tr>}
+</tbody></table></div>
+<div class="toolbar">@if(Model.Page>1){<a asp-action="Material" asp-route-id="@Model.Stock.ItemId" asp-route-page="@(Model.Page-1)">السابق</a>}@if(Model.Movements.Count==50){<a asp-action="Material" asp-route-id="@Model.Stock.ItemId" asp-route-page="@(Model.Page+1)">التالي</a>}</div>
+@if(finance){<details class="panel"><summary>سجل الوارد والرصيد الافتتاحي · آخر ٥٠ مصدرًا</summary><p class="muted">هذه تفاصيل الاستلام التاريخية. التشغيل والصادر يسحبان من رصيد المادة تلقائيًا.</p>
+@foreach(var source in Model.Sources){<p><a href="@DocumentLinks.Details(source.DocumentLine.Document)">@source.DocumentLine.Document.Number</a> · @source.Date · @source.OriginalKg.ToDisplayNumber() كجم <a href="/Inventory/Details/@source.Id">تتبع المصدر</a></p>}
+</details>}
+</section>

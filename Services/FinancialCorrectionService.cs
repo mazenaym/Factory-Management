@@ -3,7 +3,7 @@ using PlasticFactoryManagement.Data;
 
 namespace PlasticFactoryManagement.Services;
 
-public class FinancialCorrectionService(ApplicationDbContext db, PostingService posting)
+public class FinancialCorrectionService(ApplicationDbContext db, PostingService posting, TreasuryService treasury, JournalPostingService journal, PeriodGuard periods)
 {
     private sealed record Target(AuditedEntity Entity, DateOnly Date, decimal Amount, string Description, FinancialCorrection? Correction);
 
@@ -58,6 +58,12 @@ public class FinancialCorrectionService(ApplicationDbContext db, PostingService 
             Rules.Require(target!.Correction == null, "تم عكس هذه العملية بالفعل");
             Rules.Require(input.Version == Convert.ToBase64String(target.Entity.Version), "تغيرت العملية بعد فتح الصفحة. افتحها مجدداً وراجع البيانات.");
             Rules.Require(input.Date >= target.Date && input.Date <= BusinessClock.Today, "تاريخ العكس يجب أن يكون من تاريخ العملية وحتى اليوم");
+            if (target.Entity is Expense or WorkerAdvance)
+            {
+                // TASK-052: the original must be in an open period and the correction date too.
+                await periods.RequireOriginal(target.Date, target.Entity is Expense ? "المصروف" : "السلفة");
+                await periods.Require(input.Date);
+            }
             if (target.Entity is WorkerAdvance advance)
             {
                 var blocked = await AdvanceBlock(advance);
@@ -66,8 +72,16 @@ public class FinancialCorrectionService(ApplicationDbContext db, PostingService 
             var correction = new FinancialCorrection { Date = input.Date, Amount = -target.Amount, Reason = input.Reason.Trim() };
             switch (target.Entity)
             {
-                case Expense expense: correction.ExpenseId = expense.Id; break;
-                case WorkerAdvance workerAdvance: correction.WorkerAdvanceId = workerAdvance.Id; break;
+                case Expense expense:
+                    correction.ExpenseId = expense.Id;
+                    await treasury.ReverseSource(db.Set<CashTransaction>().Where(x => x.ExpenseId == expense.Id), input.Date, input.Reason);
+                    await journal.ReverseExpense(expense, input.Date, input.Reason);
+                    break;
+                case WorkerAdvance workerAdvance:
+                    correction.WorkerAdvanceId = workerAdvance.Id;
+                    await treasury.ReverseSource(db.Set<CashTransaction>().Where(x => x.WorkerAdvanceId == workerAdvance.Id), input.Date, input.Reason);
+                    await journal.ReverseAdvance(workerAdvance, input.Date, input.Reason);
+                    break;
                 case AssociationPayment payment:
                     correction.AssociationPaymentId = payment.Id;
                     // Invalidate installment/association edit and delete previews too.

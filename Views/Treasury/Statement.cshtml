@@ -1,0 +1,12 @@
+@model AccountStatementViewModel
+@{ViewData["Title"]="كشف حساب "+Model.Account.Name;}
+<section class="ledger-page ledger-register" data-screen="Treasury/Statement">
+<div class="page-heading"><div><span class="eyebrow">@Labels.Treasury(Model.Account.Type)@(string.IsNullOrEmpty(Model.Account.BankName)?"":" · "+Model.Account.BankName)</span><h1>كشف حساب @Model.Account.Name</h1><p class="muted">من @Model.From.ToString("yyyy/MM/dd") إلى @Model.To.ToString("yyyy/MM/dd")</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button><a class="btn btn-light" href="/Treasury">رجوع</a></div></div>
+<form method="get" class="toolbar d-print-none"><input type="date" name="from" aria-label="من" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/><input type="date" name="to" aria-label="إلى" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/><button class="btn btn-primary">عرض</button></form>
+<div class="metrics"><div class="metric">رصيد أول المدة<strong>@Model.OpeningBalance.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">وارد<strong>@Model.TotalIn.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">منصرف<strong>@Model.TotalOut.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">رصيد آخر المدة<strong>@Model.ClosingBalance.ToDisplayNumber() <small>ج.م</small></strong></div></div>
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>وارد</th><th>منصرف</th><th>الرصيد</th><th>المستند</th></tr></thead><tbody>
+<tr><td>@Model.From.ToString("yyyy/MM/dd")</td><td colspan="4">رصيد أول المدة</td><td>@Model.OpeningBalance.ToDisplayNumber()</td><td></td></tr>
+@foreach(var r in Model.Rows){<tr><td>@r.Date.ToString("yyyy/MM/dd")</td><td>@Labels.Treasury(r.Kind)</td><td>@r.Description @if(r.Reversed){<small class="status-badge">معكوسة</small>}@if(r.Cleared){<small class="status-badge">مسواة بنكياً</small>}</td><td>@(r.In==0?"":r.In.ToDisplayNumber())</td><td>@(r.Out==0?"":r.Out.ToDisplayNumber())</td><td>@r.Balance.ToDisplayNumber()</td><td>@if(r.SourceUrl!=null){<a href="@r.SourceUrl">@r.SourceLabel</a>}</td></tr>}
+<tr><td>@Model.To.ToString("yyyy/MM/dd")</td><td colspan="4"><strong>رصيد آخر المدة</strong></td><td><strong>@Model.ClosingBalance.ToDisplayNumber()</strong></td><td></td></tr>
+</tbody></table></div>@if(Model.Rows.Count==0){<p class="empty-state">لا توجد حركات في هذه الفترة.</p>}</div>
+</section>

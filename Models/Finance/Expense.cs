@@ -10,8 +10,14 @@ public class Expense : AuditedEntity
     public string Description { get; set; } = "";
     public PaymentMethod Method { get; set; }
     public string Reference { get; set; } = "";
+    // Account the expense was paid from at entry; null only for legacy rows that were reversed before treasury.
+    public int? PaidFromAccountId { get; set; }
+    public CashAccount? PaidFromAccount { get; set; }
     public int? DocumentId { get; set; }
     public MaterialDocument? Document { get; set; }
+    // Receipt context only; this never capitalizes the expense into material cost.
+    public int? PurchaseDocumentId { get; set; }
+    public MaterialDocument? PurchaseDocument { get; set; }
     // Null is historical unknown treatment, never an inferred period expense.
     public ExpenseAccountingTreatment? AccountingTreatment { get; set; }
     public ExpenseAllocationStatus? AllocationStatus { get; set; }

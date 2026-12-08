@@ -6,17 +6,19 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class ExpensesController(ApplicationDbContext db, ExpenseService service, ReportService reports, ExpenseClassificationService classification) : FactoryController
+public class ExpensesController(ApplicationDbContext db, ExpenseService service, ReportService reports, ExpenseClassificationService classification, TreasuryService treasury) : FactoryController
 {
-    public async Task<IActionResult> Index(DateOnly? from, DateOnly? to, int page = 1)
+    public async Task<IActionResult> Index(DateOnly? from, DateOnly? to, int page = 1, int? categoryId = null)
     {
-        return View(await reports.Get("Expense", from, to, page));
+        ViewBag.Categories = await db.Set<ExpenseCategory>().OrderBy(x => x.Name).ToListAsync();
+        return View(await reports.Get("Expense", from, to, page, categoryId: categoryId));
     }
 
-    public async Task<IActionResult> Create()
+    public async Task<IActionResult> Create(int? purchaseDocumentId = null)
     {
         await Choices();
-        return View(new CreateExpenseViewModel());
+        return View(new CreateExpenseViewModel { PurchaseDocumentId = purchaseDocumentId,
+            AccountingTreatment = purchaseDocumentId.HasValue ? ExpenseAccountingTreatment.PeriodOperating : null });
     }
 
     [HttpPost]
@@ -52,7 +54,7 @@ public class ExpensesController(ApplicationDbContext db, ExpenseService service,
         return View(input);
     }
     private Task<Expense?> Load(int id) => db.Set<Expense>().AsNoTracking().Include(x => x.ExpenseCategory).Include(x => x.ClassificationReview)
-        .Include(x => x.DirectCostLink).ThenInclude(x => x!.Document).Include(x => x.Document).Include(x => x.InventoryBatch).SingleOrDefaultAsync(x => x.Id == id);
+        .Include(x => x.DirectCostLink).ThenInclude(x => x!.Document).Include(x => x.Document).Include(x => x.InventoryBatch).Include(x => x.PurchaseDocument).SingleOrDefaultAsync(x => x.Id == id);
 
     private Task Choices()
     {
@@ -62,12 +64,9 @@ public class ExpensesController(ApplicationDbContext db, ExpenseService service,
     private async Task LoadChoices()
     {
         ViewBag.Categories = await db.Set<ExpenseCategory>().ToListAsync();
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         ViewBag.Documents = await db.Documents.AsNoTracking().Where(x => x.Status == DocumentStatus.Finalized && (x.Kind == DocumentKind.Sorting || x.Kind == DocumentKind.Production))
             .OrderByDescending(x => x.Id).ToListAsync();
-        var batches = await db.Batches.AsNoTracking().Include(x => x.Item).Include(x => x.DocumentLine).OrderByDescending(x => x.Id).ToListAsync();
-        var inputs = await db.Set<TransformationInput>().AsNoTracking().ToListAsync();
-        ViewBag.CostBatches = batches;
-        ViewBag.BatchOperationMap = batches.ToDictionary(x => x.Id, x => inputs.Where(i => i.BatchId == x.Id).Select(i => i.DocumentId).Append(x.DocumentLine.DocumentId).Distinct().ToArray());
     }
 
     private async Task Feedback(Func<Task> action)

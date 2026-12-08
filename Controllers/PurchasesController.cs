@@ -37,6 +37,8 @@ public class PurchasesController(ApplicationDbContext db, PurchaseService servic
             return NotFound();
         ViewBag.Batches = await documents.Batches(id);
         ViewBag.Payments = await documents.Payments(id);
+        ViewBag.Expenses = await db.Set<Expense>().AsNoTracking().Include(x => x.ExpenseCategory)
+            .Where(x => x.PurchaseDocumentId == id).OrderBy(x => x.Id).ToListAsync();
         return View(document);
     }
 
@@ -52,6 +54,7 @@ public class PurchasesController(ApplicationDbContext db, PurchaseService servic
 
     private async Task Choices()
     {
+        ViewBag.Categories = await db.Set<ExpenseCategory>().OrderBy(x => x.Name).ToListAsync();
         ViewBag.Items = await db.Items.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
         ViewBag.Parties = await db.Parties.Where(x => x.IsActive && x.Kind == PartyKind.Supplier).OrderBy(x => x.Name).ToListAsync();
     }

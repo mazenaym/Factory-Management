@@ -1,0 +1,120 @@
+{
+    "Items":  [
+                  {
+                      "Code":  "MIX",
+                      "Name":  "بلاستيك مختلط",
+                      "Category":  "",
+                      "Stage":  0,
+                      "IsActive":  true,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "PET",
+                      "Name":  "PET خام",
+                      "Category":  "",
+                      "Stage":  1,
+                      "IsActive":  true,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "PET-C",
+                      "Name":  "PET مجروش",
+                      "Category":  "",
+                      "Stage":  2,
+                      "IsActive":  false,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "PET-G",
+                      "Name":  "حبيبات PET",
+                      "Category":  "",
+                      "Stage":  3,
+                      "IsActive":  false,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "WASTE",
+                      "Name":  "هالك قابل للبيع",
+                      "Category":  "",
+                      "Stage":  4,
+                      "IsActive":  true,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "1",
+                      "Name":  "شكاير",
+                      "Category":  "",
+                      "Stage":  5,
+                      "IsActive":  true,
+                      "Notes":  ""
+                  },
+                  {
+                      "Code":  "9",
+                      "Name":  "بروبلين رصاصي",
+                      "Category":  "بلاستيك",
+                      "Stage":  2,
+                      "IsActive":  true,
+                      "Notes":  ""
+                  }
+              ],
+    "ProductionStages":  [
+                             {
+                                 "Name":  "الكسارة",
+                                 "IsActive":  true
+                             },
+                             {
+                                 "Name":  "التحبيب",
+                                 "IsActive":  true
+                             },
+                             {
+                                 "Name":  "تنطيط",
+                                 "IsActive":  true
+                             }
+                         ],
+    "ExpenseCategories":  [
+                              {
+                                  "Name":  "إيجار"
+                              },
+                              {
+                                  "Name":  "كهرباء"
+                              },
+                              {
+                                  "Name":  "نقل داخلي"
+                              },
+                              {
+                                  "Name":  "نقل خارجي"
+                              },
+                              {
+                                  "Name":  "صيانة"
+                              },
+                              {
+                                  "Name":  "أخرى"
+                              }
+                          ],
+    "Parties":  [
+                    {
+                        "Kind":  0,
+                        "Name":  "مورد تجريبي",
+                        "Phone":  "",
+                        "Address":  "",
+                        "Notes":  "",
+                        "IsActive":  true
+                    },
+                    {
+                        "Kind":  1,
+                        "Name":  "عميل تجريبي",
+                        "Phone":  "",
+                        "Address":  "",
+                        "Notes":  "",
+                        "IsActive":  true
+                    },
+                    {
+                        "Kind":  0,
+                        "Name":  "اسماعيل",
+                        "Phone":  "01000000000",
+                        "Address":  "",
+                        "Notes":  "",
+                        "IsActive":  true
+                    }
+                ]
+}

@@ -1,0 +1,23 @@
+@model GeneralLedgerReportViewModel
+@{
+    ViewData["Title"] = "دفتر الأستاذ العام";
+    string Bal(decimal b) => b == 0 ? "0.00" : Math.Abs(b).ToString("#,0.00") + (b > 0 ? " مدين" : " دائن");
+    string N(decimal v) => v == 0 ? "" : v.ToString("#,0.00####");
+    ViewData["Extra"] = new Microsoft.AspNetCore.Html.HtmlString($"<div class=\"ledger-field\"><label for=\"prefix\">كود الحساب يبدأ بـ</label><input id=\"prefix\" name=\"prefix\" inputmode=\"numeric\" value=\"{System.Net.WebUtility.HtmlEncode(Model.Prefix)}\" class=\"form-control\"/></div>");
+    var pages = (int)Math.Ceiling(Model.TotalAccounts / 50.0);
+    string from = Model.From.ToString("yyyy-MM-dd"), to = Model.To.ToString("yyyy-MM-dd");
+}
+<section class="ledger-page ledger-report" data-screen="FinancialReports/GeneralLedger" data-export="general-ledger">
+<div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>دفتر الأستاذ العام</h1><p class="muted">@Model.RangeLabel@if(Model.Prefix!=null){<span> · الحسابات @Model.Prefix*</span>} · @Model.TotalAccounts حساب</p></div></div>
+<partial name="_StatementNav"/>
+<partial name="_StatementFilter" model="Model"/>
+@foreach(var s in Model.Sections){
+<div class="panel"><div class="section-heading"><h2><a href="/Accounting/Ledger?accountId=@s.AccountId&amp;from=@from&amp;to=@to">@s.Code — @s.Name</a></h2><span class="muted">أول المدة @Bal(s.Opening) · آخر المدة @Bal(s.Closing)</span></div>
+<div class="table-responsive"><table class="table table-sm" data-export-table="gl-@s.Code"><thead><tr><th>التاريخ</th><th>القيد</th><th>البيان</th><th>الطرف</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>المصدر</th></tr></thead><tbody>
+@foreach(var r in s.Rows){<tr><td>@r.Date.ToString("yyyy/MM/dd")</td><td><a href="/Accounting/Entry/@r.EntryId">@r.Number</a></td><td>@r.Description</td><td>@r.Party</td><td>@N(r.Debit)</td><td>@N(r.Credit)</td><td>@Bal(r.Balance)</td><td>@if(r.SourceUrl!=null){<a href="@r.SourceUrl">@r.SourceLabel</a>}else{@r.SourceLabel}</td></tr>}
+@if(s.Rows.Count==0){<tr><td colspan="8" class="muted">لا حركة في الفترة؛ الرصيد منقول.</td></tr>}
+<tr class="fw-bold"><td colspan="4">الإجمالي</td><td>@s.Rows.Sum(x=>x.Debit).ToString("#,0.00")</td><td>@s.Rows.Sum(x=>x.Credit).ToString("#,0.00")</td><td>@Bal(s.Closing)</td><td></td></tr>
+</tbody></table></div></div>}
+@if(Model.Sections.Count==0){<p class="empty-state">لا توجد حسابات بأرصدة أو حركات.</p>}
+@if(pages>1){<nav class="d-print-none" aria-label="الصفحات"><ul class="pagination">@for(var i=1;i<=pages;i++){<li class="page-item @(i==Model.Page?"active":"")"><a class="page-link" href="?from=@from&amp;to=@to&amp;prefix=@Model.Prefix&amp;page=@i">@i</a></li>}</ul></nav>}
+</section>

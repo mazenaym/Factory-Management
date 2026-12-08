@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#drawer-toggle:checked ~ #nav-drawer{transform:translateX(0);visibility:visible;}#drawer-toggle:checked ~ #drawer-backdrop{opacity:1;pointer-events:auto;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { colors: { 'surface-container-high': '#dfecde', 'on-error': '#ffffff', 'inverse-surface': '#28332a', 'surface-container-low': '#eaf7e9', 'secondary': '#576153', 'tertiary-fixed-dim': '#e6c272', 'surface-tint': '#55633a', 'secondary-fixed': '#dbe6d4', 'tertiary': '#513b00', 'inverse-on-surface': '#e7f4e6', 'surface-bright': '#f0fdef', 'on-secondary-fixed-variant': '#40493d', 'outline-variant': '#c6c8ba', 'surface-container-highest': '#d9e6d8', 'background': '#f0fdef', 'on-tertiary-fixed-variant': '#5b4300', 'on-secondary': '#ffffff', 'on-error-container': '#93000a', 'surface-variant': '#d9e6d8', 'on-primary-container': '#c2d29f', 'error-container': '#ffdad6', 'primary': '#36431d', 'error': '#ba1a1a', 'surface-container': '#e5f1e4', 'on-secondary-fixed': '#151e13', 'secondary-container': '#dbe6d4', 'on-surface': '#131e16', 'surface-container-lowest': '#ffffff', 'outline': '#76786d', 'on-tertiary-fixed': '#251a00', 'on-surface-variant': '#45483e', 'inverse-primary': '#bdcd9a', 'on-secondary-container': '#5d6759', 'tertiary-fixed': '#ffdf9b', 'on-tertiary': '#ffffff', 'secondary-fixed-dim': '#bfcab9', 'surface': '#f0fdef', 'tertiary-container': '#6c520b', 'on-primary': '#ffffff', 'surface-dim': '#d1ddd0', 'on-primary-fixed': '#141f00', 'primary-fixed': '#d8e9b4', 'on-primary-fixed-variant': '#3e4b24', 'primary-fixed-dim': '#bdcd9a', 'primary-container': '#4d5b32', 'on-background': '#131e16', 'on-tertiary-container': '#ebc777' }, borderRadius: { 'DEFAULT': '0.125rem', 'lg': '0.25rem', 'xl': '0.5rem', 'full': '0.75rem' }, spacing: { 'space-xs': '0.25rem', 'space-xl': '1.5rem', 'space-md': '0.75rem', 'space-lg': '1rem', 'margin': '1.5rem', 'gutter-mobile': '0.5rem', 'gutter': '1rem', 'space-sm': '0.5rem', 'margin-mobile': '0.75rem' }, fontFamily: { 'headline-sm': ['Cairo'], 'tabular-md': ['Cairo'], 'body-lg': ['Cairo'], 'headline-lg-mobile': ['Cairo'], 'body-md': ['Cairo'], 'headline-lg': ['Cairo'], 'label-md': ['Cairo'], 'body-sm': ['Cairo'], 'tabular-sm': ['Cairo'], 'label-sm': ['Cairo'], 'title-md': ['Cairo'], 'headline-md': ['Cairo'], 'title-sm': ['Cairo'] }, fontSize: { 'headline-sm': ['1.25rem', { lineHeight: '1.75rem', fontWeight: '600' }], 'tabular-md': ['0.875rem', { lineHeight: '1.25rem', fontWeight: '600' }], 'body-lg': ['1rem', { lineHeight: '1.5rem', fontWeight: '400' }], 'headline-lg-mobile': ['1.5rem', { lineHeight: '2rem', fontWeight: '700' }], 'body-md': ['0.875rem', { lineHeight: '1.25rem', fontWeight: '400' }], 'headline-lg': ['2rem', { lineHeight: '2.5rem', fontWeight: '700' }], 'label-md': ['0.875rem', { lineHeight: '1.25rem', fontWeight: '600' }], 'body-sm': ['0.75rem', { lineHeight: '1.125rem', fontWeight: '400' }], 'tabular-sm': ['0.75rem', { lineHeight: '1rem', fontWeight: '500' }], 'label-sm': ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.02em', fontWeight: '700' }], 'title-md': ['1.125rem', { lineHeight: '1.5rem', fontWeight: '600' }], 'headline-md': ['1.5rem', { lineHeight: '2rem', fontWeight: '700' }], 'title-sm': ['1rem', { lineHeight: '1.5rem', fontWeight: '600' }] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen relative"><input class="hidden peer" id="drawer-toggle" type="checkbox"/><label class="fixed inset-0 z-50 bg-inverse-surface/40 opacity-0 pointer-events-none transition-opacity duration-300" for="drawer-toggle" id="drawer-backdrop"></label><aside class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-surface-container-lowest flex flex-col transition-transform duration-300 translate-x-full visibility-hidden shadow-[0_1px_8px_rgba(0,0,0,0.08)]" id="nav-drawer"><div class="h-16 px-space-md flex items-center justify-between pt-safe bg-surface-container-low"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">factory</span></div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface leading-tight">دفتر اليومية الصناعي</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">السجل التشغيلي الموحد</span></div></div><label class="w-11 h-11 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface cursor-pointer" for="drawer-toggle"><span class="material-symbols-outlined text-[20px]">close</span></label></div><div class="flex-1 overflow-y-auto py-space-sm px-space-xs"><div class="px-space-sm py-space-xs mb-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">السجلات والعمليات</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-primary font-bold"><a aria-current="page" class="flex items-center gap-space-md px-space-md h-11 rounded transition-colors bg-surface-container-high text-primary font-bold" data-path="daily-ledger" href="#"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span class="font-label-md text-label-md flex-1">اليوم</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="incoming-shipments" href="#"><span class="material-symbols-outlined text-[20px]">move_to_inbox</span><span class="font-label-md text-label-md flex-1">الوارد</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="manufacturing-ops" href="#"><span class="material-symbols-outlined text-[20px]">precision_manufacturing</span><span class="font-label-md text-label-md flex-1">التشغيل</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="materials-inventory" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span class="font-label-md text-label-md flex-1">المخزون</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="outgoing-dispatches" href="#"><span class="material-symbols-outlined text-[20px]">outbox</span><span class="font-label-md text-label-md flex-1">الصادر</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="financial-accounts" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="font-label-md text-label-md flex-1">الحسابات</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="labor-and-wages" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-label-md text-label-md flex-1">العمال والأجور</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="plant-reports" href="#"><span class="material-symbols-outlined text-[20px]">monitoring</span><span class="font-label-md text-label-md flex-1">التقارير</span></a></nav></div><div class="p-space-sm pb-safe bg-surface-container-low flex flex-col gap-space-xs"><a class="flex items-center gap-space-md px-space-md h-11 rounded text-on-surface-variant hover:text-on-surface transition-colors" data-path="plant-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span class="font-label-md text-label-md flex-1">الإعدادات</span></a><a class="flex items-center gap-space-md px-space-md h-11 rounded text-error hover:bg-error-container/20 transition-colors" data-path="system-logout" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span class="font-label-md text-label-md flex-1">تسجيل الخروج</span></a></div></aside><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><label class="w-11 h-11 flex items-center justify-center rounded text-on-surface hover:bg-surface-container transition-colors cursor-pointer" for="drawer-toggle"><span class="material-symbols-outlined text-[24px]">menu</span></label><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight select-none">Daily Ledger</h1></div><div class="flex items-center"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 px-gutter-mobile bg-surface min-h-screen"><div class="flex flex-col w-full gap-space-md text-on-surface select-none pb-space-xl">
+<!-- Header: Industrial Work Ledger Title & Business Date Stamp -->
+<header class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider">دفتر يومك · السجل التشغيلي الميداني</span>
+</div>
+<div class="bg-surface-container-high px-space-sm py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">event_available</span>
+<span class="font-tabular-sm text-tabular-sm text-on-surface font-semibold">الجمعة 09 أكتوبر 2026</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold leading-tight">أهلاً، نبدأ شغل اليوم</h2>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded">وردية أ (مفتوحة)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">متابعة دقيقة للتدفقات، حركة الخامات، ونشاط خطوط التكسير والفرز لحظياً.</p>
+</header>
+<!-- Zone 1: Fast Task Ledger (Equal Discovery Compact Operational Actions) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container-high mb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">bolt</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">تسجيل سريع في الدفتر</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 مهام فورية</span>
+</div>
+<div class="flex flex-col divide-y divide-surface-container-high">
+<!-- Action 1: Add Purchases -->
+<a class="flex items-center justify-between py-2.5 px-1 hover:bg-surface-container-low transition-colors group" href="/Purchases/Create">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded bg-primary-fixed flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">move_to_inbox</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">+ إضافة وارد</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">نقلة جديدة أو شراء خام</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-primary font-label-sm text-label-sm">
+<span>تسجيل</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</div>
+</a>
+<!-- Action 2: Batch Operation -->
+<a class="flex items-center justify-between py-2.5 px-1 hover:bg-surface-container-low transition-colors group" href="/Operations">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded bg-secondary-fixed flex items-center justify-center text-secondary shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">+ تشغيل دفعة</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">فرز، كسارة أو خرازة</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-secondary font-label-sm text-label-sm">
+<span>دخول</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</div>
+</a>
+<!-- Action 3: Add Dispatch / Sales -->
+<a class="flex items-center justify-between py-2.5 px-1 hover:bg-surface-container-low transition-colors group" href="/Sales/Create">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded bg-tertiary-fixed flex items-center justify-center text-tertiary shrink-0 group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">+ إضافة صادر</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">بيع وتحصيل في خطوة</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-tertiary font-label-sm text-label-sm">
+<span>صرف</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</div>
+</a>
+<!-- Action 4: Log Expense -->
+<a class="flex items-center justify-between py-2.5 px-1 hover:bg-surface-container-low transition-colors group" href="/Expenses/Create">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded bg-error-container flex items-center justify-center text-error shrink-0 group-hover:bg-error group-hover:text-on-error transition-colors">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">+ تسجيل مصروف</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">سجل مصروفك بسرعة وبند الصرف</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-error font-label-sm text-label-sm">
+<span>قيد</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</div>
+</a>
+<!-- Action 5: Settlement / Payment -->
+<a class="flex items-center justify-between py-2.5 px-1 hover:bg-surface-container-low transition-colors group" href="/Payments/Pay">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-9 h-9 rounded bg-surface-container-highest flex items-center justify-center text-on-surface-variant shrink-0 group-hover:bg-inverse-surface group-hover:text-inverse-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">+ تحصيل / سداد</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">قبض من عميل أو دفع لمورد</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 text-on-surface-variant font-label-sm text-label-sm">
+<span>تسوية</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- Zone 2: Period Control & Financial Metrics -->
+<section class="flex flex-col gap-space-sm">
+<!-- Period Filters -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-1">
+<div class="grid grid-cols-3 gap-1 flex-1">
+<button class="h-8 rounded bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold" type="button">اليوم</button>
+<button class="h-8 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center" type="button">٧ أيام</button>
+<button class="h-8 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center justify-center" type="button">الشهر</button>
+</div>
+<button class="h-8 px-2.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1 shrink-0" id="toggle-custom-date" onclick="document.getElementById('custom-date-pane').classList.toggle('hidden')" type="button">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span>
+<span>فترة أخرى</span>
+</button>
+</div>
+<!-- Collapsible Date Range Input -->
+<div class="hidden flex flex-col gap-2 pt-2 border-t border-surface-container-high" id="custom-date-pane">
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">من تاريخ:</span>
+<input class="h-8 px-2 rounded bg-surface-container-low text-on-surface font-tabular-sm text-tabular-sm focus:outline-none focus:bg-surface-container-lowest" type="date" value="2026-10-01"/>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">إلى تاريخ:</span>
+<input class="h-8 px-2 rounded bg-surface-container-low text-on-surface font-tabular-sm text-tabular-sm focus:outline-none focus:bg-surface-container-lowest" type="date" value="2026-10-09"/>
+</div>
+</div>
+<button class="h-8 rounded bg-primary-container text-on-primary font-label-sm text-label-sm flex items-center justify-center" type="button">تحديث المعاينة</button>
+</div>
+</div>
+<!-- 2x2 Financial Metrics Grid -->
+<div class="grid grid-cols-2 gap-2">
+<!-- Sales -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="font-label-sm text-label-sm font-semibold">قيمة المبيعات</span>
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tabular-nums">18,000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary bg-surface-container-low px-1.5 py-0.5 rounded w-fit">حركة اليوم الفعلي</span>
+</div>
+<!-- Purchases -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="font-label-sm text-label-sm font-semibold">قيمة المشتريات</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">inventory</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tabular-nums">12,000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary bg-surface-container-low px-1.5 py-0.5 rounded w-fit">حركة اليوم الفعلي</span>
+</div>
+<!-- Expenses -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="font-label-sm text-label-sm font-semibold">المصروفات</span>
+<span class="material-symbols-outlined text-[16px] text-error">trending_down</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tabular-nums">1,600</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary bg-surface-container-low px-1.5 py-0.5 rounded w-fit">حركة اليوم الفعلي</span>
+</div>
+<!-- Collections -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary mb-1">
+<span class="font-label-sm text-label-sm font-semibold">التحصيلات</span>
+<span class="material-symbols-outlined text-[16px] text-primary">account_balance</span>
+</div>
+<div class="flex items-baseline gap-1 my-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tabular-nums">7,000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary bg-surface-container-low px-1.5 py-0.5 rounded w-fit">حركة اليوم الفعلي</span>
+</div>
+</div>
+</section>
+<!-- Zone 3: Current Work & Follow-up (Tagged with "الآن") -->
+<section class="flex flex-col gap-space-sm">
+<!-- Active Inventory Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="bg-primary text-on-primary text-label-sm font-label-sm px-1.5 py-0.5 rounded font-bold">الآن</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">المخزون الحالي بالورشة</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">الإجمالي: 2,500 كجم خام ومفرز</span>
+</div>
+</div>
+<a class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-0.5 shrink-0" href="/Inventory">
+<span>عرض المخزون</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</a>
+</div>
+<!-- Top 5 Materials Progress Stack -->
+<div class="flex flex-col gap-2 pt-1 border-t border-surface-container-high">
+<!-- Item 1 -->
+<a class="flex flex-col gap-1 p-1.5 rounded hover:bg-surface-container-low transition-colors" href="/Inventory?itemId=101">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">1. بولي إيثيلين عالي الكثافة (HDPE) - أبيض</span>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold">950 كجم (38%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-primary h-full rounded" style="width: 38%"></div>
+</div>
+</a>
+<!-- Item 2 -->
+<a class="flex flex-col gap-1 p-1.5 rounded hover:bg-surface-container-low transition-colors" href="/Inventory?itemId=102">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">2. بولي بروبيلين (PP) حقن - ملون</span>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold">620 كجم (25%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-primary-container h-full rounded" style="width: 25%"></div>
+</div>
+</a>
+<!-- Item 3 -->
+<a class="flex flex-col gap-1 p-1.5 rounded hover:bg-surface-container-low transition-colors" href="/Inventory?itemId=103">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">3. خردة بلاستيك نفخ مختلط (خام غير مفروز)</span>
+<span class="font-tabular-sm text-tabular-sm text-tertiary font-bold">480 كجم (19%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-tertiary-container h-full rounded" style="width: 19%"></div>
+</div>
+</a>
+<!-- Item 4 -->
+<a class="flex flex-col gap-1 p-1.5 rounded hover:bg-surface-container-low transition-colors" href="/Inventory?itemId=104">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">4. حبيبات خرز معاد تدويره (خرز درجة ثانية)</span>
+<span class="font-tabular-sm text-tabular-sm text-secondary font-bold">310 كجم (12%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-secondary h-full rounded" style="width: 12%"></div>
+</div>
+</a>
+<!-- Item 5 -->
+<a class="flex flex-col gap-1 p-1.5 rounded hover:bg-surface-container-low transition-colors" href="/Inventory?itemId=105">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="text-on-surface font-bold">5. هالك تكسير وفرز (تحت التدوير)</span>
+<span class="font-tabular-sm text-tabular-sm text-error font-bold">140 كجم (6%)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded overflow-hidden">
+<div class="bg-error h-full rounded" style="width: 6%"></div>
+</div>
+</a>
+</div>
+</div>
+<!-- "محتاج متابعة" Urgent Action Ledger -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-2">
+<div class="flex items-center gap-2">
+<span class="bg-error text-on-error text-label-sm font-label-sm px-1.5 py-0.5 rounded font-bold">الآن</span>
+<span class="font-title-sm text-title-sm font-bold text-on-surface">محتاج متابعة فورية</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">شيكات وأقساط وديون</span>
+</div>
+<!-- Critical Item 1: Overdue Cheque -->
+<a class="p-2.5 rounded bg-error-container/20 flex flex-col gap-1 hover:bg-error-container/30 transition-colors" href="/Cheques?focusId=1#cheque-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<span class="font-label-md text-label-md text-error font-bold">شيك بنكي متأخر السداد</span>
+</div>
+<span class="font-tabular-sm text-tabular-sm text-error font-bold tabular-nums">4,500 ج.م</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>لصالح: شركة الأهرام لتجارة الخامات (مورد)</span>
+<span>استحقاق: 05 أكتوبر 2026</span>
+</div>
+</a>
+<!-- Critical Item 2: Association Installment -->
+<a class="p-2.5 rounded bg-surface-container-low flex flex-col gap-1 hover:bg-surface-container transition-colors" href="/Associations?focusId=1#association-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">group</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">قسط جمعية الورش الشهرية</span>
+</div>
+<span class="font-tabular-sm text-tabular-sm text-tertiary font-bold tabular-nums">1,200 ج.م</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>جمعية التضامن الصناعي (الدور 4)</span>
+<span class="text-error font-semibold">مستحق اليوم</span>
+</div>
+</a>
+<!-- Critical Item 3: Top 3 Receivables Debts -->
+<div class="flex flex-col gap-1.5 pt-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">أعلى 3 ديون مستحقة لنا (طرف العملاء):</span>
+<div class="flex flex-col divide-y divide-surface-container-high bg-surface-container-low rounded p-1">
+<a class="flex items-center justify-between py-1.5 px-2 hover:bg-surface-container-lowest rounded transition-colors" href="/Accounts?customerId=301">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">مصنع النور للبلاستيك</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">عميل سحب أسبوعي</span>
+</div>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold tabular-nums">14,200 ج.م</span>
+</a>
+<a class="flex items-center justify-between py-1.5 px-2 hover:bg-surface-container-lowest rounded transition-colors" href="/Accounts?customerId=302">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">ورشة الحاج محمود التوحيد</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">عميل تكسير وخرازة</span>
+</div>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold tabular-nums">9,800 ج.م</span>
+</a>
+<a class="flex items-center justify-between py-1.5 px-2 hover:bg-surface-container-lowest rounded transition-colors" href="/Accounts?customerId=303">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">مؤسسة البركة للحقن</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">عميل خرز ملوّن</span>
+</div>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold tabular-nums">6,500 ج.م</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Zone 4: Signed Net Balances Strip -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">الأرصدة الصافية الحالية</span>
+<a class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-0.5" href="/Accounts">
+<span>فتح الحسابات</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<!-- Receivable Net -->
+<a class="p-2.5 rounded bg-surface-container-low flex flex-col gap-1 hover:bg-surface-container transition-colors" href="/Accounts">
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="font-label-sm text-label-sm font-bold">لينا عند العملاء</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">صافي الرصيد الدائن</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold tabular-nums mt-0.5">34,500 <span class="font-body-sm text-body-sm font-normal">ج.م</span></span>
+</a>
+<!-- Payable Net -->
+<a class="p-2.5 rounded bg-surface-container-low flex flex-col gap-1 hover:bg-surface-container transition-colors" href="/Accounts?tab=suppliers">
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[18px]">remove_circle</span>
+<span class="font-label-sm text-label-sm font-bold">علينا للموردين</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">صافي الرصيد المدين</span>
+<span class="font-headline-sm text-headline-sm text-error font-bold tabular-nums mt-0.5">21,800 <span class="font-body-sm text-body-sm font-normal">ج.م</span></span>
+</a>
+</div>
+</section>
+<!-- Zone 5: Recent Activity Ledger Table (8 Records, High Density Mobile Style) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">history</span>
+<span class="font-title-sm text-title-sm font-bold text-on-surface">سجل الحركات الأخير</span>
+</div>
+<a class="text-primary font-label-sm text-label-sm hover:underline flex items-center gap-0.5" href="/Reports">
+<span>التقارير</span>
+<span class="material-symbols-outlined text-[16px] rtl:rotate-180">arrow_forward</span>
+</a>
+</div>
+<!-- List of 8 compact 2-line ledger events -->
+<div class="flex flex-col divide-y divide-surface-container-high">
+<!-- 1 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">بيع مفرز HDPE #1089</span>
+<span class="bg-primary-fixed text-primary text-label-sm font-label-sm px-1 rounded">صادر</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">الطرف: مصنع النور · 09:42 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-primary tabular-nums">+4,200 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Sales/Details/1089">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 2 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">شراء نقلة خردة #842</span>
+<span class="bg-tertiary-fixed text-tertiary text-label-sm font-label-sm px-1 rounded">وارد</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">الطرف: تاجر كفر الزيات · 09:15 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-error tabular-nums">-6,800 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Purchases/Details/842">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 3 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">تشغيل فرزة كسارة #310</span>
+<span class="bg-secondary-fixed text-secondary text-label-sm font-label-sm px-1 rounded">تشغيل</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">خط الإنتاج رقم 2 · 08:50 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-on-surface tabular-nums">450 كجم</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Operations/Details/310">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 4 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">تحصيل نقدي بالخزينة #521</span>
+<span class="bg-primary-fixed text-primary text-label-sm font-label-sm px-1 rounded">قبض</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">الحاج محمود التوحيد · 08:30 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-primary tabular-nums">+3,000 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Payments/Details/521">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 5 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">سولار للمولد وشحم #774</span>
+<span class="bg-error-container text-error text-label-sm font-label-sm px-1 rounded">مصروف</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">بند صيانة وتشغيل · 08:10 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-error tabular-nums">-350 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Expenses/Details/774">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 6 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">سداد دفعة مورد #604</span>
+<span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-1 rounded">سداد</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">شركة النصر للكيماويات · 07:55 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-error tabular-nums">-4,000 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Payments/Details/604">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 7 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">صرف سلفة عمال #128</span>
+<span class="bg-surface-container-high text-on-surface text-label-sm font-label-sm px-1 rounded">سلفة</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">العامل أحمد فتحي · 07:40 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-error tabular-nums">-200 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Wages/Details/128">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- 8 -->
+<div class="py-2.5 flex items-center justify-between gap-2">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface truncate">بيع كسر بولي بروبيلين #1088</span>
+<span class="bg-primary-fixed text-primary text-label-sm font-label-sm px-1 rounded">صادر</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">الطرف: مؤسسة البركة · 07:15 ص</span>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-tabular-md text-tabular-md font-bold text-primary tabular-nums">+5,000 ج.م</span>
+<a class="font-label-sm text-label-sm text-secondary hover:underline flex items-center" href="/Sales/Details/1088">
+<span>عرض</span>
+<span class="material-symbols-outlined text-[14px] rtl:rotate-180">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Zone 6: Advanced Metrics Disclosure (7 Exact Industrial & Labor Parameters) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<button class="w-full p-space-md flex items-center justify-between text-right hover:bg-surface-container-low transition-colors" onclick="document.getElementById('advanced-metrics-body').classList.toggle('hidden'); document.getElementById('disclosure-icon').classList.toggle('rotate-180');" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm font-bold text-on-surface">تفاصيل التشغيل والأجور للفترة</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">المدخلات، نسب الفرز، الهالك، وصافي المستحقات</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] transition-transform duration-200" id="disclosure-icon">expand_more</span>
+</button>
+<div class="hidden px-space-md pb-space-md border-t border-surface-container-high flex flex-col gap-2 pt-space-sm bg-surface-container-low/40" id="advanced-metrics-body">
+<!-- Metric 1: تكاليف التشغيل -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">1. تكاليف التشغيل:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-on-surface tabular-nums">1,850 ج.م</span>
+</div>
+<!-- Metric 2: مدخلات التصنيع والفرز كجم -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">2. مدخلات التصنيع والفرز:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-on-surface tabular-nums">1,400 كجم</span>
+</div>
+<!-- Metric 3: الناتج الجيد كجم -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">3. الناتج الجيد:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-primary tabular-nums">1,280 كجم</span>
+</div>
+<!-- Metric 4: نسبة الناتج الجيد % -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">4. نسبة الناتج الجيد:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-primary tabular-nums">91.4 %</span>
+</div>
+<!-- Metric 5: الهالك المستبعد كجم -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">5. الهالك المستبعد:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-error tabular-nums">120 كجم (8.6%)</span>
+</div>
+<!-- Metric 6: صافي أجور الفترة -->
+<div class="flex items-center justify-between py-1.5 border-b border-surface-container-high/60">
+<span class="font-body-md text-body-md text-on-surface">6. صافي أجور الفترة:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-on-surface tabular-nums">4,350 ج.م</span>
+</div>
+<!-- Metric 7: السلف المتبقية -->
+<div class="flex items-center justify-between py-1.5">
+<span class="font-body-md text-body-md text-on-surface">7. السلف المتبقية على العمال:</span>
+<span class="font-tabular-md text-tabular-md font-bold text-tertiary tabular-nums">850 ج.م</span>
+</div>
+</div>
+</section>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex items-center justify-around h-20 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center gap-space-xs w-16 h-16 transition-colors text-primary font-bold" data-path="daily-ledger" href="#"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span class="font-label-sm text-label-sm">اليوم</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-16 text-on-surface-variant hover:text-on-surface transition-colors" data-path="manufacturing-ops" href="#"><span class="material-symbols-outlined text-[22px]">precision_manufacturing</span><span class="font-label-sm text-label-sm">التشغيل</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-16 text-on-surface-variant hover:text-on-surface transition-colors" data-path="materials-inventory" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-sm text-label-sm">المخزون</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-16 text-on-surface-variant hover:text-on-surface transition-colors" data-path="financial-accounts" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-sm text-label-sm">الحسابات</span></a><a class="flex flex-col items-center justify-center gap-space-xs w-16 h-16 text-on-surface-variant hover:text-on-surface transition-colors" data-path="plant-reports" href="#"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-sm text-label-sm">التقارير</span></a></div></nav></body></html>

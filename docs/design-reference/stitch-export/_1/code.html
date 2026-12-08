@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-fixed-dim":"#bfcab9","primary-fixed-dim":"#bdcd9a","on-secondary-fixed-variant":"#40493d","on-error-container":"#93000a","inverse-primary":"#bdcd9a","on-error":"#ffffff","on-tertiary-fixed":"#251a00","outline":"#76786d","on-secondary-container":"#5d6759","tertiary":"#513b00","outline-variant":"#c6c8ba","surface-container-highest":"#d9e6d8","secondary-container":"#dbe6d4","on-tertiary-fixed-variant":"#5b4300","on-primary":"#ffffff","surface-container-low":"#eaf7e9","on-primary-fixed-variant":"#3e4b24","background":"#f0fdef","inverse-on-surface":"#e7f4e6","error-container":"#ffdad6","tertiary-fixed":"#ffdf9b","primary":"#36431d","on-background":"#131e16","surface-dim":"#d1ddd0","on-tertiary-container":"#ebc777","on-tertiary":"#ffffff","surface-variant":"#d9e6d8","primary-fixed":"#d8e9b4","tertiary-fixed-dim":"#e6c272","on-primary-fixed":"#141f00","surface-container-lowest":"#ffffff","tertiary-container":"#6c520b","surface-container-high":"#dfecde","secondary":"#576153","primary-container":"#4d5b32","on-primary-container":"#c2d29f","surface":"#f0fdef","surface-tint":"#55633a","error":"#ba1a1a","surface-bright":"#f0fdef","on-surface-variant":"#45483e","on-secondary-fixed":"#151e13","surface-container":"#e5f1e4","inverse-surface":"#28332a","secondary-fixed":"#dbe6d4","on-surface":"#131e16","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"margin":"1.5rem","margin-mobile":"0.75rem","gutter-mobile":"0.5rem","space-xl":"1.5rem","gutter":"1rem","space-md":"0.75rem","space-lg":"1rem","space-sm":"0.5rem","space-xs":"0.25rem"},fontFamily:{"title-md":["Cairo"],"label-md":["Cairo"],"label-sm":["Cairo"],"body-sm":["Cairo"],"headline-lg-mobile":["Cairo"],"tabular-md":["Cairo"],"tabular-sm":["Cairo"],"body-lg":["Cairo"],"title-sm":["Cairo"],"headline-sm":["Cairo"],"body-md":["Cairo"],"headline-md":["Cairo"],"headline-lg":["Cairo"]},fontSize:{"title-md":["1.125rem",{"lineHeight":"1.5rem","fontWeight":"600"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"600"}],"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"700"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","fontWeight":"700"}],"tabular-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"600"}],"tabular-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"500"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"title-sm":["1rem",{"lineHeight":"1.5rem","fontWeight":"600"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"600"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"headline-md":["1.5rem",{"lineHeight":"2rem","fontWeight":"700"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary selection:text-on-primary"><aside class="fixed right-0 top-0 h-full w-[216px] bg-surface-container border-l border-outline/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md border-b border-outline/20 flex items-center justify-between bg-surface-container-high"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[22px]">precision_manufacturing</span><span class="font-title-sm text-title-sm text-primary tracking-tight">سجل التدوير</span></div><span class="px-1.5 py-0.5 rounded-DEFAULT bg-primary-container text-on-primary-container font-label-sm text-label-sm">الورشة</span></div><div class="px-space-md py-space-xs bg-surface-container-highest border-b border-outline/20 text-on-surface-variant flex items-center justify-between"><span class="font-label-sm text-label-sm">وردية الإنتاج</span><span class="font-tabular-sm text-tabular-sm text-primary font-bold">#02 - مباشر</span></div><nav class="flex flex-col py-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-title-sm border-r-2 border-primary"><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="today-dashboard" href="#"><span class="material-symbols-outlined text-[18px]">calendar_today</span>اليوم</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="purchases-incoming" href="#"><span class="material-symbols-outlined text-[18px]">move_to_inbox</span>الوارد</a><a aria-current="page" class="flex items-center px-space-md py-space-xs transition-colors gap-space-sm bg-primary-container text-on-primary-container font-title-sm border-r-2 border-primary" data-path="operations-processing" href="#"><span class="material-symbols-outlined text-[18px]">sync_alt</span>التشغيل</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="inventory-stock" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span>المخزون</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="sales-outgoing" href="#"><span class="material-symbols-outlined text-[18px]">outbox</span>الصادر</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="ledger-accounts" href="#"><span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>الحسابات</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="workers-payroll" href="#"><span class="material-symbols-outlined text-[18px]">badge</span>العمال والأجور</a><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="reports-audits" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span>التقارير</a></nav></div><div class="flex flex-col border-t border-outline/20 bg-surface-container-low"><nav class="flex flex-col py-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-title-sm"><a class="flex items-center px-space-md py-space-xs text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md gap-space-sm" data-path="workshop-settings" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>الإعدادات</a></nav><div class="px-space-md py-space-xs border-t border-outline/20 flex items-center justify-between"><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface leading-tight">مدير المصنع</span><span class="font-body-sm text-body-sm text-on-surface-variant">خفر - أ</span></div></div><a class="text-on-surface-variant hover:text-error transition-colors p-1" data-path="workshop-login" href="#" title="تسجيل الخروج"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pr-[216px]"><header class="fixed top-0 right-[216px] left-0 h-14 bg-surface-container/95 border-b border-outline/20 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-sm py-1 border border-outline/30 rounded-DEFAULT"><span class="font-label-sm text-label-sm text-on-surface-variant">خط الإنتاج 1:</span><span class="font-label-sm text-label-sm text-primary font-bold">تخريز بولي إيثيلين</span></div><div class="flex items-center gap-space-xs"><span class="inline-block w-2 h-2 rounded-full bg-primary"></span><span class="font-body-sm text-body-sm text-on-surface-variant">الحالة: يعمل بكفاءة ٩٤٪</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-lowest border border-outline/30 rounded-DEFAULT px-space-sm py-1 text-on-surface-variant"><span class="material-symbols-outlined text-[16px] ml-space-xs">search</span><span class="font-body-sm text-body-sm">بحث بالسجل، الشحنة، أو المورد...</span></div><div class="flex items-center gap-space-xs text-on-surface-variant"><button class="p-1 hover:text-on-surface hover:bg-surface-container-high rounded-DEFAULT transition-colors" title="الإشعارات الصناعية"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="p-1 hover:text-on-surface hover:bg-surface-container-high rounded-DEFAULT transition-colors" title="مزامنة السجلات"><span class="material-symbols-outlined text-[20px]">cached</span></button></div></div></header><main class="w-full pt-14 bg-background min-h-screen px-margin"><div class="flex flex-col w-full pb-margin">
+<!-- Operational Breadcrumb & Global Shift Ledger Strip -->
+<div class="w-full bg-surface-container-high py-space-xs px-space-md mb-space-md flex flex-wrap items-center justify-between gap-space-sm rounded-DEFAULT">
+<div class="flex items-center gap-space-sm font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">precision_manufacturing</span>
+<span class="text-on-surface-variant font-medium">إدارة خطوط الإنتاج والتشغيل</span>
+<span class="text-outline text-body-sm">/</span>
+<span class="font-bold text-primary">تشغيل دفعة خام (Operations Workbench)</span>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-primary-container text-on-primary-container font-label-sm text-label-sm">S36 • B00</span>
+</div>
+<!-- Secondary Register Links -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-space-xs">السجلات والمخزون:</span>
+<a class="px-space-sm py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Inventory">
+        المخزون العام
+      </a>
+<a class="px-space-sm py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Sorting">
+        سجل الفرز
+      </a>
+<a class="px-space-sm py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Production">
+        سجل التشغيل
+      </a>
+</div>
+</div>
+<!-- Main Dual-Column Workbench (Desktop 1366px Canvas Target) -->
+<div class="w-full grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- RIGHT COLUMN (344px target): Selected Object & Action Panel -->
+<aside class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Primary Selected Lot Register Card -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md flex flex-col gap-space-md">
+<!-- Header: Selected Batch & Badge -->
+<div class="flex flex-col gap-space-xs pb-space-xs bg-surface-container-low p-space-sm rounded-DEFAULT">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-primary text-on-primary font-label-sm text-label-sm">
+              وارد خام (Mixed)
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">الحالة: قيد الانتظار</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface leading-tight mt-space-xs">
+            خردة بلاستيك نفخ مختلط (Mixed)
+          </h2>
+<div class="flex items-center justify-between mt-0.5">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">رقم الدفعة:</span>
+<a class="font-tabular-md text-tabular-md font-bold text-primary hover:underline" dir="ltr" href="/Inventory/Details/LOT-2026-001">
+                LOT-2026-001
+              </a>
+</div>
+<a class="font-label-sm text-label-sm text-primary flex items-center gap-0.5 hover:underline" href="/Inventory/Details/LOT-2026-001">
+<span>تفاصيل الجرد</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- 2x2 Structured Ledger Facts Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Item 1: Origin / Vendor -->
+<div class="bg-surface-container-low p-space-xs rounded-DEFAULT flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">الموردين والمصدر</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold mt-1 leading-snug">
+              شركة الأهرام لتجارة الخامات
+            </span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">فتح رصيد افتتاحي للوردية</span>
+</div>
+<!-- Item 2: Original Receipt Date -->
+<div class="bg-surface-container-low p-space-xs rounded-DEFAULT flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">تاريخ الورود الأصلي</span>
+<span class="font-tabular-md text-tabular-md text-on-surface font-bold mt-1 text-right" dir="ltr">
+              2026-10-04
+            </span>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">منذ ٤ أيام بالورشة</span>
+</div>
+<!-- Item 3: Original Weight -->
+<div class="bg-surface-container-low p-space-xs rounded-DEFAULT flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">الوزن الأصلي بالبوليصة</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-tabular-md text-tabular-md text-on-surface font-bold" dir="ltr">1,200.00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">كجم</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary mt-0.5">بميزان بسكول معتمد</span>
+</div>
+<!-- Item 4: Available for Operation -->
+<div class="bg-surface-container p-space-xs rounded-DEFAULT flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold">المتاح للتشغيل الفعلي</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-tabular-md text-tabular-md text-primary font-extrabold" dir="ltr">1,000.00</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">كجم</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-container font-medium mt-0.5">متاح على أرضية العنبر</span>
+</div>
+</div>
+<!-- Five-Stage Textual Journey Rail (مسار التحويل التشغيلي) -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-sm rounded-DEFAULT">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">مسار التحويل التشغيلي</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">المرحلة الحالية: 1 من 5</span>
+</div>
+<!-- Stage Track -->
+<div class="flex items-center justify-between text-center pt-space-xs">
+<!-- Stage 1 (Active) -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">
+                ✓
+              </div>
+<span class="font-label-sm text-label-sm font-bold text-primary mt-1">وارد خام</span>
+</div>
+<span class="text-on-surface-variant font-bold text-body-sm mb-4">←</span>
+<!-- Stage 2 (Next) -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-DEFAULT bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center">
+                ٢
+              </div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium mt-1">فرز وتصنيف</span>
+</div>
+<span class="text-on-surface-variant text-body-sm mb-4">←</span>
+<!-- Stage 3 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">
+                ٣
+              </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">كسارة</span>
+</div>
+<span class="text-on-surface-variant text-body-sm mb-4">←</span>
+<!-- Stage 4 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">
+                ٤
+              </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">خرازة</span>
+</div>
+<span class="text-on-surface-variant text-body-sm mb-4">←</span>
+<!-- Stage 5 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-6 h-6 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">
+                ٥
+              </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">منتج تام</span>
+</div>
+</div>
+<!-- Quiet caption disclaimer -->
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs text-justify">
+            المسار إرشادي لتوجيه الورشة ولا يفرض قيوداً آلية صارمة؛ يمكن تحويل الخام أو دمجه حسب معايير خبير الإنتاج.
+          </p>
+</div>
+<!-- Primary Contextual Action Button (Min 44px for shop floor) -->
+<a class="min-h-[44px] bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary font-title-sm text-title-sm flex items-center justify-center gap-space-sm rounded-DEFAULT transition-colors px-space-md" href="/Sorting/Create?batchId=LOT-2026-001">
+<span>ابدأ الفرز الآن</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<!-- Alternatives Disclosure Accordion -->
+<details class="group bg-surface-container-low rounded-DEFAULT overflow-hidden">
+<summary class="flex items-center justify-between p-space-sm cursor-pointer select-none text-on-surface hover:bg-surface-container font-label-md text-label-md">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">alt_route</span>
+<span>تشغيل آخر / دمج دفعات بديلة</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-space-sm bg-surface-container-lowest flex flex-col gap-space-xs text-body-md text-on-surface">
+<p class="text-on-surface-variant font-body-sm text-body-sm leading-normal">
+              في حال تقرر توجيه الدفعة للكسارة مباشرة دون فرز يدوي أو خلطها مع شحنة أخرى:
+            </p>
+<div class="flex flex-col gap-space-xs pt-1">
+<a class="flex items-center justify-between p-space-xs bg-surface-container-low hover:bg-surface-container rounded-DEFAULT font-label-sm text-label-sm text-on-surface" href="/Production/Create?batchId=LOT-2026-001&amp;operation=crushing">
+<span>توجيه مباشر للكسارة (تخطي الفرز)</span>
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</a>
+<a class="flex items-center justify-between p-space-xs bg-surface-container-low hover:bg-surface-container rounded-DEFAULT font-label-sm text-label-sm text-on-surface" href="/Production/Create?batchId=LOT-2026-001&amp;operation=merge">
+<span>دمج الدفعة مع رصيد تشغيل موجود</span>
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</a>
+</div>
+</div>
+</details>
+<!-- Origin Trace Disclosure Accordion -->
+<details class="group bg-surface-container-low rounded-DEFAULT overflow-hidden">
+<summary class="flex items-center justify-between p-space-sm cursor-pointer select-none text-on-surface hover:bg-surface-container font-label-md text-label-md">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">history_edu</span>
+<span>عرض مصدر وتتبع الدفعة</span>
+</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="p-space-sm bg-surface-container-lowest flex flex-col gap-space-xs text-body-sm text-body-sm">
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-medium">سند الاستلام:</span>
+<span class="font-tabular-sm text-tabular-sm font-bold text-on-surface" dir="ltr">REC-2026-8841</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-on-surface-variant font-medium">نسبة الشوائب المقدرة:</span>
+<span class="font-tabular-sm text-tabular-sm text-tertiary font-bold">~ 4.5%</span>
+</div>
+<div class="flex flex-col mt-1">
+<span class="text-on-surface-variant font-medium">ملاحظات أمين البوابة:</span>
+<p class="font-body-sm text-body-sm text-on-surface bg-surface-container-low p-space-xs rounded-DEFAULT mt-0.5">
+                حمولة جامبو بالات نفخ بيضاء وصفراء، تم عزل ٢٠٠ كجم رطوبة ومخلفات خارجية قبل الدخول للتشغيل.
+              </p>
+</div>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline flex items-center justify-end gap-1 mt-space-xs" href="/Inventory/Details/LOT-2026-001">
+<span>سجل التتبع والحركة بالتفصيل</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</details>
+<!-- Children Batches Panel (الدفعات الناتجة / المتفرعة) -->
+<div class="bg-surface-container-low p-space-sm rounded-DEFAULT flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">الدفعات المتفرعة مسبقاً</span>
+<span class="font-tabular-sm text-tabular-sm text-on-surface-variant">١ دفعة ناتجة</span>
+</div>
+<div class="bg-surface-container-lowest p-space-xs rounded-DEFAULT flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-tabular-sm text-tabular-sm font-bold text-primary" dir="ltr">LOT-2026-006</span>
+<span class="px-1 py-0.2 rounded-DEFAULT bg-surface-container text-on-surface font-label-sm text-label-sm text-[10px]">فرز جزئي</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface">كسر بولي إيثيلين مجروش</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-tabular-sm text-tabular-sm font-bold text-on-surface">600 كجم</span>
+<a class="p-1 hover:bg-surface-container rounded-DEFAULT text-primary" href="/Operations?batchId=LOT-2026-006" title="انتقل لتشغيل هذه الدفعة">
+<span class="material-symbols-outlined text-[18px]">launch</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- LEFT COLUMN (734px target): Browse Ledger -->
+<main class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Ledger Header & Search Strip -->
+<div class="bg-surface-container-lowest p-space-md rounded-DEFAULT flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-baseline gap-space-sm">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+              دفتر استعراض الدفعات التشغيلية
+            </h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+              (معروض ١٤ دفعة بالوردية الحالية)
+            </span>
+</div>
+<!-- Quick Action -->
+<a class="px-space-md py-1.5 bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md rounded-DEFAULT flex items-center gap-1 transition-colors" href="/Purchases/Create">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>+ إضافة وارد جديد</span>
+</a>
+</div>
+<!-- Search Toolbar Form -->
+<form action="/Operations" class="w-full flex items-center gap-space-sm" method="GET">
+<div class="relative flex-1">
+<span class="absolute inset-y-0 right-3 flex items-center text-outline pointer-events-none">
+<span class="material-symbols-outlined text-[18px]">search</span>
+</span>
+<input class="w-full h-9 pr-9 pl-space-md bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest" name="q" placeholder="ابحث بالمورد، نوع الصنف الخام، أو رقم الدفعة (LOT-...)" type="text"/>
+</div>
+<button class="h-9 px-space-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md rounded-DEFAULT transition-colors" type="submit">
+            بحث
+          </button>
+<a class="h-9 px-space-md bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-DEFAULT flex items-center justify-center transition-colors" href="/Operations" title="إعادة تعيين الفلاتر">
+            مسح
+          </a>
+</form>
+</div>
+<!-- Stage-Grouped Dense Ledger Bands -->
+<div class="flex flex-col gap-space-md">
+<!-- GROUP 1: خامات واردة تحتاج فرز (Mixed Raw Lots) -->
+<section class="bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<!-- Band Header -->
+<div class="bg-surface-container px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">move_to_inbox</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">
+                مرحلة: خامات واردة تحتاج فرز وتصنيف (Mixed Raw Lots)
+              </h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-tabular-sm text-tabular-sm font-bold">
+              ٣ دفعات
+            </span>
+</div>
+<!-- Table Container -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm h-8">
+<th class="px-space-md font-bold">رقم الدفعة</th>
+<th class="px-space-md font-bold">مسمى المادة والمواصفة</th>
+<th class="px-space-md font-bold text-left">المتاح للتشغيل</th>
+<th class="px-space-md font-bold text-left">تاريخ الورود</th>
+<th class="px-space-md font-bold text-left">التكلفة / كجم</th>
+<th class="px-space-md font-bold text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- ROW 1 (Active/Selected State) -->
+<tr class="bg-surface-container-highest text-on-surface h-10 font-body-md text-body-md">
+<td class="px-space-md">
+<span class="font-tabular-md text-tabular-md font-extrabold text-primary" dir="ltr">LOT-2026-001</span>
+</td>
+<td class="px-space-md">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">خردة بلاستيك نفخ مختلط</span>
+<span class="font-body-sm text-body-sm text-secondary">شركة الأهرام لتجارة الخامات</span>
+</div>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-extrabold text-primary" dir="ltr">1,000.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">04/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm font-bold" dir="ltr">4.25</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<span class="inline-flex items-center px-space-xs py-0.5 rounded-DEFAULT bg-primary text-on-primary font-label-sm text-label-sm font-bold">
+                      مختارة حالياً
+                    </span>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-003">
+                      LOT-2026-003
+                    </a>
+</td>
+<td class="px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">خردة حقن بولي بروبيلين</span>
+<span class="font-body-sm text-body-sm text-secondary">مصانع العبور للصناعات البلاستيكية</span>
+</div>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">850.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">06/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">5.10</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-003">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+<!-- ROW 3 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-005">
+                      LOT-2026-005
+                    </a>
+</td>
+<td class="px-space-md">
+<div class="flex flex-col">
+<span class="text-on-surface">هالك فرز ونفخ براميل</span>
+<span class="font-body-sm text-body-sm text-secondary">توريدات الجمعية التعاونية</span>
+</div>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">320.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">08/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">3.80</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-005">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- GROUP 2: خامات مفروزة جاهزة للكسارة (Sorted Raw) -->
+<section class="bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="bg-surface-container px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">filter_alt</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">
+                مرحلة: خامات مفروزة جاهزة للكسارة (Sorted Raw)
+              </h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-tabular-sm text-tabular-sm font-bold">
+              ٢ دفعة
+            </span>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm h-8">
+<th class="px-space-md font-bold">رقم الدفعة</th>
+<th class="px-space-md font-bold">مسمى المادة والمواصفة</th>
+<th class="px-space-md font-bold text-left">المتاح للتشغيل</th>
+<th class="px-space-md font-bold text-left">تاريخ الورود</th>
+<th class="px-space-md font-bold text-left">التكلفة / كجم</th>
+<th class="px-space-md font-bold text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- ROW 1 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-002">
+                      LOT-2026-002
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">كسر أبيض عالي الكثافة (HDPE) مفروز</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">650.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">05/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">7.20</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-002">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-004">
+                      LOT-2026-004
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">بي بي أزرق حقن مفروز (PP Injection)</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">420.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">07/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">6.90</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-004">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- GROUP 3: كسر مجروش جاهز للخرازة (Crushed / Flakes) -->
+<section class="bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="bg-surface-container px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">grain</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">
+                مرحلة: كسر مجروش جاهز للخرازة (Crushed / Flakes)
+              </h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-tabular-sm text-tabular-sm font-bold">
+              ٢ دفعة
+            </span>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm h-8">
+<th class="px-space-md font-bold">رقم الدفعة</th>
+<th class="px-space-md font-bold">مسمى المادة والمواصفة</th>
+<th class="px-space-md font-bold text-left">المتاح للتشغيل</th>
+<th class="px-space-md font-bold text-left">تاريخ الورود</th>
+<th class="px-space-md font-bold text-left">التكلفة / كجم</th>
+<th class="px-space-md font-bold text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- ROW 1 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-006">
+                      LOT-2026-006
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">كسر بولي إيثيلين مجروش ناعم مغسول</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">600.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">08/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">9.50</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-006">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Operations?batchId=LOT-2026-007">
+                      LOT-2026-007
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">مجروش بوليمر أسود مصفّى</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">510.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">08/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm" dir="ltr">8.75</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Operations?batchId=LOT-2026-007">
+                      كمّل التشغيل ←
+                    </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- GROUP 4: خرز منتج نهائي وحبيبات مخرزة (Granulated / Pellets) -->
+<section class="bg-surface-container-lowest rounded-DEFAULT overflow-hidden">
+<div class="bg-surface-container px-space-md py-2 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">inventory</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">
+                مرحلة: خرز منتج نهائي وحبيبات مخرزة (Granulated / Pellets)
+              </h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-tabular-sm text-tabular-sm font-bold">
+              ٢ دفعة
+            </span>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm h-8">
+<th class="px-space-md font-bold">رقم الدفعة</th>
+<th class="px-space-md font-bold">مسمى المادة والمواصفة</th>
+<th class="px-space-md font-bold text-left">المتاح للتشغيل</th>
+<th class="px-space-md font-bold text-left">تاريخ الورود</th>
+<th class="px-space-md font-bold text-left">التكلفة / كجم</th>
+<th class="px-space-md font-bold text-center">الإجراء</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- ROW 1 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Inventory/Details/LOT-2026-008">
+                      LOT-2026-008
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">خرز بولي إيثيلين معاد تدويره (درجة أولى)</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">1,100.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">09/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm font-bold text-primary" dir="ltr">14.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Inventory/Details/LOT-2026-008">
+                      عرض الدفعة ←
+                    </a>
+</td>
+</tr>
+<!-- ROW 2 -->
+<tr class="hover:bg-surface-container-low text-on-surface h-10 font-body-md text-body-md transition-colors">
+<td class="px-space-md">
+<a class="font-tabular-md text-tabular-md font-semibold text-primary hover:underline" dir="ltr" href="/Inventory/Details/LOT-2026-009">
+                      LOT-2026-009
+                    </a>
+</td>
+<td class="px-space-md">
+<span class="text-on-surface font-medium">حبيبات بولي بروبيلين رمادي معبأة شكائر</span>
+</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-md text-tabular-md font-semibold text-on-surface" dir="ltr">950.00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">كجم</span>
+</td>
+<td class="px-space-md text-left font-tabular-sm text-tabular-sm">09/10</td>
+<td class="px-space-md text-left">
+<span class="font-tabular-sm text-tabular-sm font-bold text-primary" dir="ltr">13.50</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ج.م</span>
+</td>
+<td class="px-space-md text-center">
+<a class="px-space-sm py-1 bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm rounded-DEFAULT transition-colors" href="/Inventory/Details/LOT-2026-009">
+                      عرض الدفعة ←
+                    </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Pagination & Ledger Footer Controls -->
+<div class="bg-surface-container-lowest p-space-sm rounded-DEFAULT flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1 bg-surface-container text-on-surface-variant opacity-60 cursor-not-allowed font-label-md text-label-md rounded-DEFAULT" disabled="">
+            السابق
+          </button>
+<span class="px-space-sm py-1 bg-primary text-on-primary font-tabular-sm text-tabular-sm font-bold rounded-DEFAULT">
+            1
+          </span>
+<a class="px-space-sm py-1 bg-surface-container hover:bg-surface-container-high text-on-surface font-tabular-sm text-tabular-sm rounded-DEFAULT transition-colors" href="/Operations?page=2">
+            2
+          </a>
+<a class="px-space-md py-1 bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md rounded-DEFAULT transition-colors" href="/Operations?page=2">
+            التالي
+          </a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          ملاحظة: التنقل بين الصفحات وتغيير محددات البحث يعيدان ضبط اختيار الدفعة تلقائياً للدفعة الأولى.
+        </p>
+</div>
+</main>
+</div>
+</div></main></div></body></html>

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using PlasticFactoryManagement.Data;
 
 namespace PlasticFactoryManagement.Services;
-public class SupplierService(ApplicationDbContext db, PostingService posting)
+public class SupplierService(ApplicationDbContext db, PostingService posting, JournalPostingService journal, PeriodGuard periods)
 {
     public Task<int> Save(EditSupplierViewModel f) => posting.Atomic(async () =>
     {
@@ -19,6 +19,7 @@ public class SupplierService(ApplicationDbContext db, PostingService posting)
         {
             db.Add(party);
             Rules.Amount(f.OpeningBalance);
+            if (f.OpeningBalance != 0) await periods.Require(f.StartDate); // TASK-052
             if (f.OpeningBalance != 0)
                 db.Add(new LedgerEntry { Party = party, Date = f.StartDate, Amount = f.OpeningBalance, Description = "رصيد افتتاحي" });
         }
@@ -31,6 +32,7 @@ public class SupplierService(ApplicationDbContext db, PostingService posting)
         party.Notes = f.Notes;
         party.IsActive = f.IsActive;
         await db.SaveChangesAsync();
+        if (f.Id == 0) await journal.PostPartyOpening(party, f.OpeningBalance, f.StartDate);
         return party.Id;
     });
 }

@@ -14,8 +14,9 @@ async function check(formatterInLayout) {
         querySelector: selector => ({ '.quantity': quantity, '.price': price, '.line-total': lineTotal }[selector])
     };
     const form = {
+        dataset: {},
         querySelectorAll: selector => selector.startsWith('#lines >') ? [row] : [],
-        querySelector: () => paid,
+        querySelector: selector => selector === '[name="Paid"]' ? paid : null,
         hasAttribute: () => false,
         addEventListener: (type, handler) => events[type] = handler
     };

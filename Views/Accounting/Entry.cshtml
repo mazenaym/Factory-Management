@@ -1,0 +1,23 @@
+@model JournalEntryViewModel
+@{var e=Model.Entry;ViewData["Title"]="قيد "+e.Number;}
+<section class="ledger-page ledger-register" data-screen="Accounting/Entry">
+<div class="page-heading"><div><span class="eyebrow">@Labels.Journal(e.SourceType) · @Labels.Accounting(e.Status)</span><h1>قيد @e.Number</h1><p class="muted">@e.Date.ToString("yyyy/MM/dd") — @e.Description</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button><a class="btn btn-light" href="/Accounting/Journal">رجوع</a></div></div>
+<partial name="_AccountingNav"/>
+@if(TempData["Error"] is string error){<div class="alert alert-danger">@error</div>}
+<div class="panel"><p>المصدر: @if(Model.SourceUrl!=null){<a href="@Model.SourceUrl">@Model.SourceLabel</a>}else{<span>@Model.SourceLabel</span>}
+@if(Model.ReversalOfNumber!=null){<span> · عكس للقيد <a href="/Accounting/Entry/@e.ReversalOfEntryId">@Model.ReversalOfNumber</a></span>}
+@if(Model.ReversedBy!=null){<span> · معكوس بالقيد <a href="/Accounting/Entry/@Model.ReversedBy.Id">@Model.ReversedBy.Number</a></span>}
+@if(!string.IsNullOrEmpty(e.ReversalReason)){<span> · السبب: @e.ReversalReason</span>}</p>
+<p class="muted">أنشأه @e.CreatedBy في @e.CreatedAt.ToString("yyyy/MM/dd HH:mm") UTC</p></div>
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>الحساب</th><th>الطرف</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody>
+@foreach(var l in Model.Lines){<tr><td><a href="/Accounting/Ledger?accountId=@l.AccountId&amp;from=@e.Date.ToString("yyyy-MM-dd")&amp;to=@e.Date.ToString("yyyy-MM-dd")">@l.Code — @l.Account</a></td><td>@l.Party</td><td>@l.Description</td><td>@(l.Debit==0?"":l.Debit.ToString("#,0.00####"))</td><td>@(l.Credit==0?"":l.Credit.ToString("#,0.00####"))</td></tr>}
+<tr><td colspan="3"><strong>الإجمالي</strong></td><td><strong>@Model.Lines.Sum(x=>x.Debit).ToString("#,0.00####")</strong></td><td><strong>@Model.Lines.Sum(x=>x.Credit).ToString("#,0.00####")</strong></td></tr>
+</tbody></table></div></div>
+@if(e.SourceType==JournalSourceType.Manual&&e.Status==JournalStatus.Posted){
+<form asp-action="Reverse" method="post" class="panel ledger-entry-form d-print-none"><h2>عكس القيد</h2><input type="hidden" name="Id" value="@e.Id"/><input type="hidden" name="RequestKey" value="@Guid.NewGuid()"/>
+<div class="form-grid"><div class="ledger-field"><label for="rev-date">تاريخ العكس</label><input id="rev-date" type="date" name="Date" value="@BusinessClock.Today.ToString("yyyy-MM-dd")" class="form-control"/></div>
+<div class="ledger-field"><label for="rev-reason">السبب</label><input id="rev-reason" name="Reason" class="form-control" maxlength="1000" required/></div></div>
+<div class="form-footer"><button class="btn btn-outline-danger">عكس القيد</button></div></form>}
+else if(e.SourceType==JournalSourceType.YearClosing&&e.Status==JournalStatus.Posted){<p class="muted">قيد إقفال السنة يُعكس فقط بإعادة فتح السنة (للمدير) من <a href="/Fiscal">السنوات والفترات المالية</a>.</p>}
+else if(e.SourceType!=JournalSourceType.Manual&&e.SourceType!=JournalSourceType.Reversal&&e.Status==JournalStatus.Posted){<p class="muted">القيود الآلية تُعكس تلقائياً عند إلغاء العملية الأصلية من شاشتها.</p>}
+</section>

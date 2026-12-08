@@ -1,0 +1,119 @@
+using PlasticFactoryManagement.Models.Associations;
+using PlasticFactoryManagement.ViewModels.Sales;
+using System.Collections;
+using System.Reflection;
+using System.Security.Claims;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Routing;
+using PlasticFactoryManagement.Controllers;
+using PlasticFactoryManagement.Models.Catalog;
+using PlasticFactoryManagement.Models.Common.Enums;
+using PlasticFactoryManagement.Models.Documents;
+using PlasticFactoryManagement.Models.Inventory;
+using PlasticFactoryManagement.Models.Parties;
+using PlasticFactoryManagement.Models.Finance;
+using PlasticFactoryManagement.Models.Workers;
+using PlasticFactoryManagement.ViewModels.Reports;
+using PlasticFactoryManagement.ViewModels.Production;
+using PlasticFactoryManagement.ViewModels.Dashboard;
+
+const string root = "E:/Projects/inventory";
+AppDomain.CurrentDomain.AssemblyResolve += (_, e) => {
+    var file = Path.Combine(Path.GetTempPath(), "inventory-redesign-build", new AssemblyName(e.Name).Name + ".dll");
+    return File.Exists(file) ? Assembly.LoadFrom(file) : null;
+};
+var columnMap=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(Path.GetTempPath(),"inventory-redesign-preview","report-columns.json")));
+var assembly = typeof(MoreController).Assembly;
+var types = assembly.GetTypes().Where(t => t.Namespace?.StartsWith("PlasticFactoryManagement.Models") == true || t.Namespace?.Contains(".ViewModels") == true).ToArray();
+Type Find(string name) => types.Single(t => t.Name == name.Split('.').Last());
+object? Make(Type t, int depth = 0) {
+    if (t == typeof(string)) return "سجل تجريبي طويل للمراجعة";
+    if (t == typeof(string[])) return new[]{"مرجع التجربة", "125.123456", "بيان السجل"};
+    if (depth > 6 || Nullable.GetUnderlyingType(t) != null) return null;
+    if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(Dictionary<,>)) return Activator.CreateInstance(t);
+    if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(List<>)) {
+        var list = (IList)Activator.CreateInstance(t)!;
+        if (depth == 0) { var item = Make(t.GetGenericArguments()[0], 1); if (item != null) list.Add(item); }
+        return list;
+    }
+    if (t.IsValueType) return Activator.CreateInstance(t);
+    if (t.IsAbstract || t.GetConstructor(Type.EmptyTypes) == null) return null;
+    var value = Activator.CreateInstance(t)!;
+    foreach (var p in t.GetProperties().Where(p => p.CanWrite && p.GetIndexParameters().Length == 0)) {
+        var pt = p.PropertyType;
+        if (p.Name is "Correction" or "ClassificationReview" or "DirectCostLink" or "BlockReason" or "NextDue" or "Selected" or "SalesSummary") continue;
+        if (pt == typeof(string)) p.SetValue(value, p.Name.Contains("Version") ? Convert.ToBase64String(new byte[8]) : p.Name == "Section" ? "Material" : "بيان تجريبي " + p.Name);
+        else if (pt == typeof(int)) p.SetValue(value, p.Name == "Months" ? 12 : p.Name == "PaymentDay" ? 15 : p.Name == "WorkingDays" ? 6 : 1);
+        else if (pt == typeof(decimal)) p.SetValue(value, p.Name.Contains("Quantity") || p.Name.EndsWith("Kg") ? 10.125m : p.Name.Contains("UnitPrice") || p.Name == "CostPerKg" ? 12.3456m : p.Name == "DayFraction" ? 0.5m : p.Name == "OvertimeHours" ? 1.125m : 250.25m);
+        else if (pt == typeof(DateOnly)) p.SetValue(value, new DateOnly(2026,10,10));
+        else if (pt == typeof(DateTime)) p.SetValue(value, new DateTime(2026,10,10,9,30,0,DateTimeKind.Utc));
+        else if (pt == typeof(bool)) p.SetValue(value, p.Name != "Cancelled" && p.Name != "IsReversal");
+        else if (pt == typeof(Guid)) p.SetValue(value, Guid.NewGuid());
+        else if (pt.IsEnum) p.SetValue(value, pt == typeof(DocumentStatus) ? DocumentStatus.Finalized : pt == typeof(PayrollStatus) ? PayrollStatus.Draft : Enum.GetValues(pt).GetValue(0));
+        else if (pt == typeof(string[])) p.SetValue(value, new[]{"المرجع","القيمة","الوصف"});
+        else if (pt.IsGenericType && pt.GetGenericTypeDefinition() == typeof(List<>)) {
+            if (depth == 0) { var list = (IList)p.GetValue(value)!; if (list.Count == 0) { var item = Make(pt.GetGenericArguments()[0], 1); if (item != null) list.Add(item); } else foreach(var item in list) FillLine(item); }
+        }
+        else if (p.GetValue(value) == null || pt.Namespace?.Contains("ViewModels") == true) { var child = Make(pt, depth+1); if(child != null) p.SetValue(value, child); }
+    }
+    return value;
+}
+void FillLine(object item) {
+    foreach(var p in item.GetType().GetProperties().Where(p=>p.CanWrite)) {
+        if(p.PropertyType==typeof(int))p.SetValue(item,1);
+        if(p.PropertyType==typeof(decimal))p.SetValue(item,p.Name.Contains("Price")?12.3456m:10.125m);
+    }
+}
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args=args, ContentRootPath=root, ApplicationName=assembly.GetName().Name });
+builder.Services.AddControllersWithViews().AddApplicationPart(assembly);
+var app = builder.Build();
+// NO database/Identity/business services; real controllers and POST endpoints never execute.
+app.Use(async(ctx,next)=> { if(!ctx.Request.Path.StartsWithSegments("/preview") && !new[]{"/css","/js","/lib"}.Any(p=>ctx.Request.Path.StartsWithSegments(p))) {ctx.Response.StatusCode=404;return;} await next(); });
+app.UseStaticFiles();
+app.MapGet("/preview/{role}", async(HttpContext ctx,string role)=> {
+    if(!new[]{"Owner","Admin","Employee","Anonymous"}.Contains(role)){ctx.Response.StatusCode=404;return;}
+    if(role!="Anonymous")ctx.User=new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim(ClaimTypes.Name,"معاينة محلية"),new Claim(ClaimTypes.Role,role)},"Fixture"));
+    var screen=ctx.Request.Query["screen"].ToString(); if(screen=="")screen="More/Index";
+    var view="/Views/"+screen+".cshtml";
+    if(!Regex.IsMatch(screen,@"^[A-Za-z]+/[A-Za-z]+$") || !File.Exists(root+view)){ctx.Response.StatusCode=404;return;}
+    var source=File.ReadAllText(root+view);
+    var state=ctx.Request.Query["state"].ToString();
+    var match=Regex.Match(source,@"@model ([^\r\n]+)"); object? model=null;
+    if(match.Success){ var name=match.Groups[1].Value.Trim(); var type=name.StartsWith("List<")?typeof(List<>).MakeGenericType(Find(name[5..^1])):Find(name);model=Make(type); }
+    if(state=="create" && model!=null)model.GetType().GetProperty("Id")?.SetValue(model,0);
+    if(model is PlasticFactoryManagement.ViewModels.Finance.AccountsViewModel account && ctx.Request.Query["tab"]=="suppliers")account.Tab="suppliers";
+    var route=new RouteData();route.Values["controller"]=screen.Split('/')[0];route.Values["action"]=screen.Split('/')[1];
+    var data=new ViewDataDictionary(new EmptyModelMetadataProvider(),new ModelStateDictionary()){Model=model};
+    data["Items"]=new List<Item>{new(){Id=1,Name="خام مختلط",Code="M01",Stage=MaterialStage.Mixed},new(){Id=2,Name="ناتج مفرز",Code="M02",Stage=MaterialStage.SortedRaw},new(){Id=3,Name="هالك قابل للبيع",Stage=MaterialStage.SellableWaste}};
+    data["Parties"]=new List<Party>{(Party)Make(typeof(Party))!}; data["Workers"]=new List<Worker>{(Worker)Make(typeof(Worker))!};data["Stages"]=new List<ProductionStage>{(ProductionStage)Make(typeof(ProductionStage))!};
+    data["Categories"]=new List<ExpenseCategory>{(ExpenseCategory)Make(typeof(ExpenseCategory))!};
+    data["Batches"]=new List<InventoryBatch>{(InventoryBatch)Make(typeof(InventoryBatch))!};
+    data["CostBatches"]=data["Batches"];data["Documents"]=new List<MaterialDocument>();data["Payments"]=new List<PartyPayment>();data["Entries"]=new List<LedgerEntry>();
+    data["Cheques"]=new List<Cheque>{(Cheque)Make(typeof(Cheque))!};data["Associations"]=new List<SavingAssociation>();
+    data["Recorded"]=new List<Attendance>();data["Locked"]=new List<PayrollLine>();data["Drafts"]=new List<PayrollLine>();data["Corrections"]=new List<AttendanceCorrection>();data["Attendance"]=Make(typeof(Attendance));data["IsLocked"]=state=="locked";
+    data["BatchOperationMap"]=new Dictionary<int,int[]>();data["Sources"]=new Dictionary<int,List<SaleSourceViewModel>>();data["CostSummary"]=new SaleCostSummaryViewModel();
+    data["CostBreakdown"]=new TransformationCostViewModel { Document=model as MaterialDocument ?? (MaterialDocument)Make(typeof(MaterialDocument))!, Outputs=(List<InventoryBatch>)data["Batches"]! };
+    if(model is MaterialDocument doc){ doc.Kind=screen.StartsWith("Sales")?DocumentKind.Sale:screen.StartsWith("Production")?DocumentKind.Production:screen.StartsWith("Sorting")?DocumentKind.Sorting:DocumentKind.Purchase; if(state=="cancelled")doc.Status=DocumentStatus.Cancelled; }
+    if(model is DailyDashboardViewModel dash){ foreach(Match m in Regex.Matches(source,@"(?=""([^""\r\n]+)"")"))dash.Metrics[m.Groups[1].Value]=12345.125m; }
+    if(model is ReportPageViewModel report){ report.Type=ctx.Request.Query["type"].ToString();if(report.Type=="")report.Type=screen.StartsWith("Attendance/")?"Attendance":screen.StartsWith("Cheques/")?"Cheque":screen.StartsWith("WorkerAdvances/")?"Advance":"Expense";report.Title=PlasticFactoryManagement.Helpers.Labels.Name(report.Type);report.Columns=columnMap.RootElement.GetProperty("general").GetProperty(report.Type).EnumerateArray().Select(x=>x.GetString()!).ToArray();report.Rows.Clear();report.Rows.Add(report.Columns.Select((c,i)=>i==0?"دليل تجريبي":i==1?"2026-10-10":i==2?"وصف طويل لمراجعة القراءة العربية":i%2==0?"125.123456":"—").ToArray());report.ActionLinks.Clear();if(new[]{"Sale","Expense","Attendance","Advance"}.Contains(report.Type))report.ActionLinks[0]=report.Type=="Sale"?"/Sales/Details/1":report.Type=="Attendance"?"/Attendance/Edit/1":report.Type=="Advance"?"/FinancialCorrections/Reverse?kind=WorkerAdvance&id=1":"/Expenses/Details/1"; }
+    if(model is ProfitabilityReportViewModel profit){profit.Filter.Section=ctx.Request.Query["section"].ToString();if(profit.Filter.Section=="")profit.Filter.Section="Material"; profit.Columns=columnMap.RootElement.GetProperty("profit").GetProperty(profit.Filter.Section).EnumerateArray().Select(x=>x.GetString()!).ToArray();profit.Rows.Clear();profit.Rows.Add(profit.Columns.Select((c,i)=>i==0 && profit.Filter.Section=="Source"?profit.SourceBatches[0].Number:i==0?"دليل تجريبي":i%2==0?"125.123456":"غير متاح").ToArray());profit.RowCount=51;profit.Totals.Add(new ReportMetric("إجمالي النتائج",1250.123456m)); }
+    if(model is BatchWorkbenchViewModel work && (state=="selected" || state=="consumed")){work.Selected=(InventoryBatch)Make(typeof(InventoryBatch))!;if(state=="consumed")work.Selected.AvailableKg=0;}
+    if(model is PlasticFactoryManagement.ViewModels.Associations.DeleteAssociationViewModel deletion)deletion.IsInstallment=state=="installment";
+    if(model is PlasticFactoryManagement.ViewModels.Finance.ReverseFinancialViewModel reversal){if(ctx.Request.Query["kind"].ToString()!="")reversal.Kind=Enum.Parse<FinancialCorrectionKind>(ctx.Request.Query["kind"].ToString());if(state=="blocked")reversal.BlockReason="هذه العملية مرتبطة بسجل مقفل؛ لا يمكن العكس.";if(state=="completed")reversal.Correction=(FinancialCorrection)Make(typeof(FinancialCorrection))!;}
+    if(model is Payroll payroll){if(state=="finalized")payroll.Status=PayrollStatus.Finalized;if(state=="paid")payroll.Status=PayrollStatus.Paid;if(state=="legacy")payroll.UsesAttendancePeriod=false;}
+    if(state=="empty" && model!=null){if(model is IList list)list.Clear();else foreach(var p in model.GetType().GetProperties()){if(p.GetValue(model) is IList values)values.Clear();}}
+    if(state=="invalid")data.ModelState.AddModelError("","تعذر حفظ البيانات؛ راجع الحقول وسبب التصحيح قبل إعادة المحاولة.");
+    var ac=new ActionContext(ctx,route,new ControllerActionDescriptor {ControllerName=route.Values["controller"]!.ToString()!,ActionName=route.Values["action"]!.ToString()!});
+    var vr=new ViewResult {ViewName=view,ViewData=data,TempData=ctx.RequestServices.GetRequiredService<ITempDataDictionaryFactory>().GetTempData(ctx)};
+    await vr.ExecuteResultAsync(ac);
+});
+app.MapControllerRoute("default","{controller=Home}/{action=Index}/{id?}");
+app.Run();
+
+
+
+

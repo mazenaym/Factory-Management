@@ -1,0 +1,13 @@
+@model CreateTransferViewModel
+@{ViewData["Title"]="تحويل بين الحسابات";}
+<section class="ledger-page ledger-entry" data-screen="Treasury/Transfer">
+<div class="page-heading"><div><span class="eyebrow">الخزنة والبنوك</span><h1>تحويل بين الحسابات</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"تحويل","خزنة ← بنك، بنك ← خزنة، أو بنك ← بنك. يُسجل الخصم والإضافة معاً أو لا يُسجل شيء."})'/>
+<form method="post" class="panel ledger-entry-form"><div asp-validation-summary="All"></div><input asp-for="RequestKey" type="hidden"/>
+<div class="form-grid"><div class="ledger-field"><label asp-for="FromAccountId">من حساب</label><select asp-for="FromAccountId" class="form-select" required><option value="">اختر</option>@foreach(CashAccount a in ViewBag.CashAccounts){<option value="@a.Id">@a.Name — @a.CurrentBalance.ToDisplayNumber() ج.م</option>}</select></div>
+<div class="ledger-field"><label asp-for="ToAccountId">إلى حساب</label><select asp-for="ToAccountId" class="form-select" required><option value="">اختر</option>@foreach(CashAccount a in ViewBag.CashAccounts){<option value="@a.Id">@a.Name — @Labels.Treasury(a.Type)</option>}</select></div></div>
+<div class="form-grid"><div class="ledger-field"><label asp-for="Amount">المبلغ ج.م</label><input asp-for="Amount" type="number" step=".01" min=".01" class="form-control" required/></div><div class="ledger-field"><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div></div>
+<div class="ledger-field"><label asp-for="Reference">المرجع (إيصال / رقم عملية)</label><input asp-for="Reference" class="form-control" maxlength="200"/></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control" maxlength="2000"></textarea></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">تنفيذ التحويل</button><a href="/Treasury">رجوع</a></div></form>
+</section>

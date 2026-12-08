@@ -1,0 +1,13 @@
+@model TreasuryIndexViewModel
+@{ViewData["Title"]="الخزنة والبنوك";}
+<section class="ledger-page ledger-register" data-screen="Treasury/Index">
+<div class="page-heading"><div><span class="eyebrow">الحسابات</span><h1>الخزنة والبنوك</h1></div><div class="actions"><a class="btn btn-primary" href="/Treasury/Edit">+ حساب جديد</a><a class="btn btn-outline-primary" href="/Treasury/Transfer">تحويل بين الحسابات</a></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"أرصدة الخزنة والبنوك","كل تحصيل أو سداد أو مصروف أو أجر أو سلفة يدخل حساباً واحداً. الرصيد = مجموع حركات الحساب، والإلغاء حركة عكسية مع بقاء الأصل."})'/>
+<partial name="_TreasuryNav"/>
+<div class="metrics"><div class="metric">الخزن النقدية<strong>@Model.CashTotal.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">البنوك<strong>@Model.BankTotal.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">الإجمالي<strong>@Model.Total.ToDisplayNumber() <small>ج.م</small></strong></div></div>
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>الحساب</th><th>النوع</th><th>البنك / المرجع</th><th>الرصيد ج.م</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody>
+@foreach(var a in Model.Accounts){<tr class="@(a.IsActive?"":"text-muted")"><td><a href="/Treasury/Statement/@a.Id">@a.Name</a> @if(a.IsDefault){<span class="status-badge">افتراضي</span>}</td><td>@Labels.Treasury(a.Type)</td><td>@a.BankName @(string.IsNullOrEmpty(a.AccountReference)?"":"· "+a.AccountReference)</td><td>@a.Balance.ToDisplayNumber() @if(a.Balance<0){<small>سحب على المكشوف</small>}</td><td>@(a.IsActive?"نشط":"موقوف")@(a.AllowNegative?" · يسمح بالسالب":"")</td>
+<td class="toolbar"><a class="btn btn-sm btn-outline-primary" href="/Treasury/Statement/@a.Id">كشف الحساب</a><a class="btn btn-sm btn-light" href="/Treasury/Edit/@a.Id">تعديل</a>
+<form asp-action="SetActive" method="post"><input type="hidden" name="id" value="@a.Id"/><input type="hidden" name="active" value="@(a.IsActive?"false":"true")"/><button class="btn btn-sm btn-light">@(a.IsActive?"إيقاف":"تفعيل")</button></form></td></tr>}
+</tbody></table></div>@if(Model.Accounts.Count==0){<p class="empty-state">لا توجد حسابات بعد.</p>}</div>
+</section>

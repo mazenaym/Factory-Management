@@ -67,10 +67,11 @@ public class ReportService(ApplicationDbContext db)
                 r.Rows.Add(["إيراد بيع الهالك خلال الفترة (ج.م)", N(revenue), "", "", "", "", ""]);
                 break;
             case "Inventory":
-                r.Columns = ["المادة", "الرصيد كجم", "عدد الدفعات المتاحة", "متوسط التكلفة / كجم"];
-                var inventory = await db.Batches.Where(x => (!itemId.HasValue || x.ItemId == itemId) && (q == null || x.Item.Name.Contains(q))).GroupBy(x => x.Item.Name).Select(g => new { Item = g.Key, Kg = g.Sum(x => x.AvailableKg), Count = g.Count(x => x.AvailableKg > 0), Cost = g.Sum(x => x.RemainingCost) }).OrderBy(x => x.Item).Skip(skip).Take(50).ToListAsync();
+                r.Columns = ["المادة", "الرصيد كجم", "قيمة المخزون ج.م", "متوسط التكلفة / كجم"];
+                var inventory = await MaterialStockQuery.Balances(db).Where(x => (!itemId.HasValue || x.ItemId == itemId) && (q == null || x.Name.Contains(q)))
+                    .OrderBy(x => x.Name).ThenBy(x => x.ItemId).Skip(skip).Take(50).ToListAsync();
                 foreach (var i in inventory)
-                    r.Rows.Add([i.Item, N(i.Kg), i.Count.ToString(), N(i.Kg == 0 ? 0 : i.Cost / i.Kg)]);
+                    r.Rows.Add([i.Name, N(i.Quantity), N(i.Cost), N(i.Quantity == 0 ? 0 : i.Cost / i.Quantity)]);
                 break;
             case "Balances":
                 r.Columns = ["الطرف", "النوع", "الرصيد المستحق"];
@@ -79,7 +80,8 @@ public class ReportService(ApplicationDbContext db)
                     r.Rows.Add([b.Name, Labels.Name(b.Kind), N(b.Amount)]);
                 break;
             case "Expense":
-                r.Columns = ["التاريخ", "الفئة", "الوصف", "المبلغ", "مرجع", "ملاحظات", "الحركة", "سبب العكس", "المستخدم", "وقت التنفيذ UTC", "المعالجة المحاسبية", "حالة التوزيع", "العملية", "الدفعة"];
+                r.ExpenseCategories = await ExpenseSummaryQuery.Categories(db, start, end, categoryId, q);
+                r.Columns = ["التاريخ", "الفئة", "الوصف", "المبلغ", "مرجع", "ملاحظات", "الحركة", "سبب العكس", "المستخدم", "وقت التنفيذ UTC", "المعالجة المحاسبية", "حالة التوزيع", "العملية", "الدفعة", "الوارد المرتبط"];
                 var expenseOriginals = await db.Set<Expense>().AsNoTracking().Include(x => x.ExpenseCategory).Include(x => x.ClassificationReview)
                     .Where(x => x.Date >= start && x.Date <= end && (!categoryId.HasValue || x.ExpenseCategoryId == categoryId) && (q == null || x.Description.Contains(q))).ToListAsync();
                 var expenseCorrections = await db.Set<FinancialCorrection>().AsNoTracking().IgnoreAutoIncludes().Include(x => x.Expense).ThenInclude(x => x!.ExpenseCategory)
@@ -94,7 +96,7 @@ public class ReportService(ApplicationDbContext db)
                     r.ActionLinks[r.Rows.Count] = "/Expenses/Details/" + e.Expense.Id;
                     r.Rows.Add([e.Date.ToString(), e.Expense.ExpenseCategory.Name, e.Expense.Description, N(e.Amount), e.Expense.Reference, e.Expense.Notes,
                         e.Reversal ? "عكس" : e.Expense.Correction != null ? "أصلي — معكوس" : "أصلي", e.Reason, e.User, e.ExecutedAt.ToString("yyyy-MM-dd HH:mm:ss"),
-                        ExpenseClassificationService.Label(state.Treatment), ExpenseClassificationService.StatusLabel(state.Status), state.OperationId?.ToString() ?? "—", state.BatchId?.ToString() ?? "—"]);
+                        ExpenseClassificationService.Label(state.Treatment), ExpenseClassificationService.StatusLabel(state.Status), state.OperationId?.ToString() ?? "—", state.BatchId?.ToString() ?? "—", e.Expense.PurchaseDocumentId?.ToString() ?? "—"]);
                 }
                 r.Notices.Add("المصروفات التاريخية غير المصنفة تحتاج مراجعة موثقة؛ لا تُعامل كمصروف فترة تلقائياً. المصروف المباشر داخل تكلفة العملية بالفعل ولا يزيد المخزون ثانية. مصروف التصنيع العام غير موزع حتى اعتماد السياسة. العكس يظهر سالباً بتاريخ التصحيح ويحفظ الأصل.");
                 break;

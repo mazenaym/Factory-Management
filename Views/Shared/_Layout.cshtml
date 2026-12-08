@@ -4,9 +4,9 @@
     var area = controller switch {
         "Purchases" => "incoming", "Sales" => "outgoing",
         "Operations" or "Sorting" or "Production" or "Inventory" => "operations",
-        "Accounts" or "Suppliers" or "Customers" or "Payments" or "Expenses" or "Cheques" or "Associations" or "FinancialCorrections" => "accounts",
+        "Accounts" or "Suppliers" or "Customers" or "Payments" or "Expenses" or "Cheques" or "Associations" or "FinancialCorrections" or "Treasury" or "Reconciliations" or "Accounting" or "Fiscal" => "accounts",
         "Workers" or "Attendance" or "WorkerAdvances" or "Payroll" => "workers",
-        "More" or "Items" or "ProductionStages" or "ExpenseCategories" => "more", "Reports" => "reports", _ => "home"
+        "More" or "Items" or "ProductionStages" or "ExpenseCategories" => "more", "Reports" or "FinancialReports" => "reports", _ => "home"
     };
     ViewData["NavigationArea"] = area;
 }
@@ -14,14 +14,16 @@
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>@ViewData["Title"] · دفتر المصنع</title>
+<link rel="icon" type="image/webp" href="~/images/logo.webp"/>
 <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/figma.css" asp-append-version="true"/></head>
-<body class="factory-ui" data-page="@controller">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/figma.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true"/></head>
+<body class="factory-ui ledger-shell" data-page="@controller">
 <a href="#main-content" class="skip-link">انتقل إلى المحتوى</a>
 @if(User.Identity?.IsAuthenticated == true){<partial name="_Sidebar"/>}
 <div class="factory-main">
 <header class="factory-topbar">
-<div class="factory-crumb"><button type="button" class="icon-button nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><partial name="_Icon" model='@("menu")'/></button><span>دفتر المصنع</span><span aria-hidden="true">/</span><b>@ViewData["Title"]</b></div>
+<div class="factory-crumb"><button type="button" class="icon-button nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><partial name="_Icon" model='@("menu")'/></button><nav class="ledger-breadcrumb" aria-label="مسار الصفحة"><a href="/">دفتر المصنع</a><span aria-hidden="true">/</span><b aria-current="page">@ViewData["Title"]</b></nav></div>
 <div class="top-actions"><span class="today"><partial name="_Icon" model='@("calendar")'/>@BusinessClock.Today.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("ar-EG"))</span>
 @if(User.Identity?.IsAuthenticated == true){<form asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-sm btn-outline-secondary">تسجيل الخروج</button></form>}</div>
 </header>
@@ -29,12 +31,14 @@
 
 @if(finance && area=="accounts" && controller!="Accounts") {<partial name="_AccountsNav"/>}
 @if(finance && area=="workers" && controller!="Workers") {<div class="section-nav"><a href="/Workers">العمال</a><a href="/Attendance/Day">حضور اليوم</a><a href="/Payroll">الأجور</a><a href="/WorkerAdvances">السلف</a></div>}
-@if(finance && area=="operations" && controller!="Operations") {<div class="section-nav"><a href="/Operations">تشغيل دفعة</a><a href="/Inventory">المخزون</a><a href="/Sorting">سجل الفرز</a><a href="/Production">سجل التشغيل</a></div>}
+@if(finance && area=="operations") {<nav class="section-nav" aria-label="التشغيل"><a href="/Operations">تشغيل المخزون</a><a href="/Inventory">المخزون</a><a href="/Sorting">سجل الفرز</a><a href="/Production">سجل التشغيل</a></nav>}
 <partial name="_Notifications"/>
-@RenderBody()
+<div class="ledger-content">@RenderBody()</div>
+<footer class="dev-signature">برمجة وتطوير: <strong>Mazen Ayman</strong> <span aria-hidden="true">·</span> <a href="tel:01284628961" dir="ltr">01284628961</a></footer>
 </main></div>
 <script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="~/js/decimal-format.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script>
 <script src="~/js/figma.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts",required:false)
+<script src="~/js/ledger.js" asp-append-version="true"></script>
 </body></html>
 

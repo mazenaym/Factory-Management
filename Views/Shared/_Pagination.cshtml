@@ -1,3 +1,8 @@
-@{int page=ViewBag.Page??1;var values=Context.Request.Query.ToDictionary(x=>x.Key,x=>x.Value.ToString());string Link(int p){values["page"]=p.ToString();return Context.Request.Path+"?"+string.Join("&",values.Select(x=>Uri.EscapeDataString(x.Key)+"="+Uri.EscapeDataString(x.Value)));}}
-<div class="toolbar">@if(page>1){<a href="@Link(page-1)" class="btn btn-light">السابق</a>}<span>صفحة @(page)</span><a href="@Link(page+1)" class="btn btn-light">التالي</a></div>
-
+@{int page=ViewBag.Page??1;var values=Context.Request.Query.ToDictionary(x=>x.Key,x=>x.Value.ToString());string Link(int p){values["page"]=p.ToString();return Context.Request.Path+"?"+string.Join("&",values.Select(x=>Uri.EscapeDataString(x.Key)+"="+Uri.EscapeDataString(x.Value)));}
+const int pageSize=50;
+object? model=Model;
+System.Collections.ICollection? rows=model as System.Collections.ICollection
+    ??model?.GetType().GetProperty("Rows")?.GetValue(model) as System.Collections.ICollection
+    ??model?.GetType().GetProperty("Parties")?.GetValue(model) as System.Collections.ICollection;
+bool hasNext=ViewBag.HasNext as bool? ?? (rows==null||rows.Count>=pageSize);}
+@if(page>1||hasNext){<div class="toolbar">@if(page>1){<a href="@Link(page-1)" class="btn btn-light">السابق</a>}<span>صفحة @(page)</span>@if(hasNext){<a href="@Link(page+1)" class="btn btn-light">التالي</a>}</div>}

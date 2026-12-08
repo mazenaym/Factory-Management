@@ -62,6 +62,6 @@ public class SalesController(ApplicationDbContext db, SalesService service, Sale
     {
         ViewBag.Items = await db.Items.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
         ViewBag.Parties = await db.Parties.Where(x => x.IsActive && x.Kind == PartyKind.Customer).OrderBy(x => x.Name).ToListAsync();
-        ViewBag.Batches = await db.Batches.Include(x => x.Item).Where(x => x.AvailableKg > 0).OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
+        ViewBag.Stock = await MaterialStockQuery.Balances(db).Where(x => x.IsActive).OrderBy(x => x.Name).ThenBy(x => x.ItemId).ToListAsync();
     }
 }

@@ -1,3 +1,8 @@
 @model List<ProductionStage>
 @{ViewData["Title"]="مراحل التصنيع";}
-<div class="page-heading"><div><h1>مراحل التصنيع</h1></div></div><div class="toolbar"><a asp-action="Edit" class="btn btn-primary">إضافة جديد</a><form method="get" class="d-flex gap-2"><input name="q" value="@Context.Request.Query["q"]" placeholder="بحث بالاسم" class="form-control"/><button class="btn btn-light">بحث</button></form></div><div class="table-responsive"><table class="table"><thead><tr><th>الاسم</th><th>الحالة</th><th></th></tr></thead><tbody>@foreach(var row in Model){<tr><td>@row.Name</td><td>@(row.IsActive?"نشط":"مؤرشف")</td><td><a asp-action="Edit" asp-route-id="@row.Id">تعديل</a> </td></tr>}</tbody></table></div><partial name="_Pagination"/>
+<section class="ledger-page ledger-register" data-screen="ProductionStages/Index">
+<div class="page-heading"><div><h1>مراحل التصنيع</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"مراحل التشغيل","تعريف المرحلة لا ينقل مخزوناً؛ تنفيذ التشغيل يتم من دفعة متاحة."})'/>
+<div class="toolbar"><a asp-action="Edit" class="btn btn-primary">إضافة جديد</a><form method="get" class="d-flex gap-2"><input name="q" value="@Context.Request.Query["q"]" placeholder="بحث بالاسم" class="form-control"/><button class="btn btn-light">بحث</button></form></div><div class="table-responsive"><table class="table"><thead><tr><th>الاسم</th><th>الحالة</th><th></th></tr></thead><tbody>@foreach(var row in Model){<tr><td>@row.Name</td><td>@(row.IsActive?"نشط":"مؤرشف")</td><td><a asp-action="Edit" asp-route-id="@row.Id">تعديل</a> </td></tr>}@if(Model.Count==0){<tr><td colspan="3" class="empty-state">لا توجد نتائج مطابقة. غيّر البحث أو أضف سجلاً جديداً من الزر أعلاه.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

@@ -1,0 +1,22 @@
+@model ManualEntryViewModel
+@{ViewData["Title"]="قيد يدوي";}
+<section class="ledger-page ledger-entry" data-screen="Accounting/Manual">
+<div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>قيد يومية يدوي</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"قيد يدوي","مجموع المدين يساوي مجموع الدائن. حسابات المراقبة (العملاء، الموردين، المخزون، الخزائن والبنوك، السلف، الأجور المستحقة) لا تقبل قيوداً يدوية؛ استخدم الشاشة التشغيلية."})'/>
+<partial name="_AccountingNav"/>
+<form method="post" class="panel ledger-entry-form" id="manual-journal"><div asp-validation-summary="All"></div><input asp-for="RequestKey" type="hidden"/>
+<div class="form-grid"><div class="ledger-field"><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div>
+<div class="ledger-field"><label asp-for="Description">البيان</label><input asp-for="Description" class="form-control" maxlength="500" required/></div></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>الحساب</th><th>الطرف (اختياري)</th><th>البيان</th><th>مدين</th><th>دائن</th><th></th></tr></thead><tbody id="journal-lines">
+@for(var i=0;i<Model.Lines.Count;i++){var l=Model.Lines[i];<tr class="journal-line">
+<td><select name="Lines[@i].AccountId" class="form-select" aria-label="الحساب"><option value="0">اختر</option>@foreach(var a in Model.Accounts){<option value="@a.Id" selected="@(l.AccountId==a.Id)">@a.Code — @a.NameAr</option>}</select></td>
+<td><select name="Lines[@i].PartyId" class="form-select" aria-label="الطرف"><option value="">—</option>@foreach(var p in Model.Parties){<option value="@p.Id" selected="@(l.PartyId==p.Id)">@p.Name</option>}</select></td>
+<td><input name="Lines[@i].Description" value="@l.Description" class="form-control" maxlength="500" aria-label="بيان السطر"/></td>
+<td><input name="Lines[@i].Debit" value="@(l.Debit==0?"":l.Debit.ToInputNumber())" type="number" step=".01" min="0" class="form-control journal-debit" aria-label="مدين"/></td>
+<td><input name="Lines[@i].Credit" value="@(l.Credit==0?"":l.Credit.ToInputNumber())" type="number" step=".01" min="0" class="form-control journal-credit" aria-label="دائن"/></td>
+<td><button type="button" class="btn btn-sm btn-light journal-remove" aria-label="حذف السطر">×</button></td></tr>}
+</tbody><tfoot><tr><td colspan="3"><button type="button" class="btn btn-light" id="journal-add">+ سطر</button></td><td><strong id="journal-debit-total">0.00</strong></td><td><strong id="journal-credit-total">0.00</strong></td><td></td></tr></tfoot></table></div>
+<p id="journal-balance" class="muted" role="status" aria-live="polite"></p>
+<div class="form-footer"><button class="btn btn-primary btn-lg" id="journal-submit">ترحيل القيد</button><a href="/Accounting/Journal">رجوع</a></div></form>
+</section>
+@section Scripts{<script src="~/js/journal.js" asp-append-version="true"></script>}

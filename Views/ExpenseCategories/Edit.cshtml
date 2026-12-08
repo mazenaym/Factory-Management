@@ -1,10 +1,16 @@
 @model EditExpenseCategoryViewModel
-@{ViewData["Title"]="إضافة / تعديل فئات المصروفات";}
-<div class="page-heading"><div><h1>إضافة / تعديل فئات المصروفات</h1></div></div>
-<form method="post" class="panel">
+@{ViewData["Title"]=Model.Id==0?"إضافة فئة مصروف":"تعديل فئة المصروف";}
+<section class="ledger-page ledger-entry" data-screen="ExpenseCategories/Edit">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"تصنيف المصروفات","الفئة تنظم سجل المصروفات. المعالجة المحاسبية تُحدد في كل مصروف."})'/>
+
+<form method="post" class="panel ledger-entry-form">
 <div asp-validation-summary="All"></div>
 <input asp-for="Id" type="hidden"/>
-<label asp-for="Name">الاسم</label>
-<input asp-for="Name" type="text" class="form-control" required/>
+<h2 class="ledger-group-title">تعريف الفئة</h2>
+<div class="ledger-field"><label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/></div>
 <button class="btn btn-primary mt-4">حفظ</button>
 </form>
+
+</section>

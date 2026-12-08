@@ -1,0 +1,137 @@
+PASS HTTP: admin@factory.local authenticates
+PASS HTTP: material-owner@factory.local authenticates
+PASS HTTP: material-employee@factory.local authenticates
+PASS HTTP: /Items/Edit renders
+PASS HTTP: create material RAW
+PASS HTTP: /Items/Edit renders
+PASS HTTP: create material SORT
+PASS HTTP: /Items/Edit renders
+PASS HTTP: create material CRUSH
+PASS HTTP: /Items/Edit renders
+PASS HTTP: create material FIN
+PASS HTTP: /Purchases/Create renders RTL form
+PASS HTTP: /Purchases/Create posts material quantities
+PASS HTTP: /Purchases/Create renders RTL form
+PASS HTTP: /Purchases/Create posts material quantities
+PASS HTTP: two incoming orders supply an 800 KG material balance
+PASS HTTP: inventory shows one material row across receipts
+PASS HTTP: availability respects receipt date
+PASS HTTP: availability response exposes no cost fields
+PASS HTTP: invalid availability date rejected 
+PASS HTTP: invalid availability date rejected bad
+PASS HTTP: invalid availability date rejected 0001-01-01
+PASS HTTP: /Sorting/Create renders
+PASS HTTP: /Sorting/Create chooses material and never posts a source selector
+PASS HTTP: /Production/Create renders
+PASS HTTP: /Production/Create chooses material and never posts a source selector
+PASS HTTP: /Sales/Create renders
+PASS HTTP: /Sales/Create chooses material and never posts a source selector
+PASS HTTP: sorting opens selected material
+PASS HTTP: /Sorting/Create renders RTL form
+PASS HTTP: /Sorting/Create posts material quantities
+PASS HTTP: sorting crosses both incoming orders without choosing either
+PASS HTTP: actual automatic input evidence is saved
+PASS HTTP: sorting details render material cost reconciliation
+PASS HTTP: /Sorting/Create renders RTL form
+PASS HTTP: insufficient material redisplays input and rolls back
+PASS HTTP: /Sorting/Create renders RTL form
+PASS HTTP: legacy or tampered source-only form cannot bypass material selection
+PASS HTTP: /Production/Create renders RTL form
+PASS HTTP: /Production/Create posts material quantities
+PASS HTTP: /Production/Create renders RTL form
+PASS HTTP: /Production/Create posts material quantities
+PASS HTTP: /Production/Create renders RTL form
+PASS HTTP: /Production/Create posts material quantities
+PASS HTTP: complete multi-stage material flow balances
+PASS HTTP: /Sales/Create renders RTL form
+PASS HTTP: /Sales/Create posts material quantities
+PASS HTTP: sale consumes selected material and ignores injected manual allocation
+PASS HTTP: sale cancellation restores full material balance
+PASS HTTP: material history renders sale and its reversal
+PASS HTTP: old source bookmark resolves to current material workbench
+PASS HTTP: Owner renders /
+PASS HTTP: Owner renders /Inventory
+PASS HTTP: Owner renders /Inventory/Material/6
+PASS HTTP: Owner renders /Operations?itemId=6
+PASS HTTP: Owner renders /Production/Details/11
+PASS HTTP: Owner renders /Purchases/Details/6
+PASS HTTP: Owner renders /Expenses/Create
+PASS HTTP: Owner renders /Reports?type=Inventory
+PASS HTTP: Owner renders /Reports?type=Sale
+PASS HTTP: Owner renders /Reports/Profitability?section=Material
+PASS HTTP: Owner renders /Reports/Profitability?section=Source
+PASS HTTP: Owner renders /Reports/Profitability?section=Valuation
+PASS HTTP: Owner renders /Accounts
+PASS HTTP: Owner renders /Payroll
+PASS HTTP: Owner renders /Workers
+PASS HTTP: expenses document operation without a source selection
+PASS HTTP: Admin renders /
+PASS HTTP: Admin renders /Inventory
+PASS HTTP: Admin renders /Inventory/Material/6
+PASS HTTP: Admin renders /Operations?itemId=6
+PASS HTTP: Admin renders /Production/Details/11
+PASS HTTP: Admin renders /Purchases/Details/6
+PASS HTTP: Admin renders /Expenses/Create
+PASS HTTP: Admin renders /Reports?type=Inventory
+PASS HTTP: Admin renders /Reports?type=Sale
+PASS HTTP: Admin renders /Reports/Profitability?section=Material
+PASS HTTP: Admin renders /Reports/Profitability?section=Source
+PASS HTTP: Admin renders /Reports/Profitability?section=Valuation
+PASS HTTP: Admin renders /Accounts
+PASS HTTP: Admin renders /Payroll
+PASS HTTP: Admin renders /Workers
+PASS HTTP: expenses document operation without a source selection
+PASS HTTP: employee quantity view hides financial values /Inventory
+PASS HTTP: employee quantity view hides financial values /Inventory/Material/6
+PASS HTTP: employee cannot operate stock /Operations
+PASS HTTP: employee cannot operate stock /Sorting/Create
+PASS HTTP: employee cannot operate stock /Production/Create
+PASS HTTP: employee cannot operate stock /Sales/Create
+PASS HTTP: employee cannot operate stock /Inventory/Availability?date=2040-10-01
+PASS HTTP: anonymous challenged /Inventory
+PASS HTTP: anonymous challenged /Inventory/Material/6
+PASS HTTP: anonymous challenged /Inventory/Availability?date=2040-10-01
+PASS HTTP: all actual HTTP postings reconcile to immutable quantity and cost movements
+PASS BROWSER: renders /Account/Login
+PASS BROWSER: renders /Inventory?q=HTTP-MS-RAW
+PASS BROWSER: single page heading inventory 1366
+PASS BROWSER: no page overflow inventory 1366
+PASS BROWSER: renders /Operations?itemId=6
+PASS BROWSER: single page heading operations 1366
+PASS BROWSER: no page overflow operations 1366
+PASS BROWSER: renders /Sorting/Create?itemId=6
+PASS BROWSER: single page heading sorting 1366
+PASS BROWSER: no page overflow sorting 1366
+PASS BROWSER: renders /Sales/Create?itemId=9
+PASS BROWSER: single page heading sales 1366
+PASS BROWSER: no page overflow sales 1366
+PASS BROWSER: renders /Inventory?q=HTTP-MS-RAW
+PASS BROWSER: single page heading inventory 390
+PASS BROWSER: no page overflow inventory 390
+PASS BROWSER: renders /Operations?itemId=6
+PASS BROWSER: single page heading operations 390
+PASS BROWSER: no page overflow operations 390
+PASS BROWSER: renders /Sorting/Create?itemId=6
+PASS BROWSER: single page heading sorting 390
+PASS BROWSER: no page overflow sorting 390
+PASS BROWSER: renders /Sales/Create?itemId=9
+PASS BROWSER: single page heading sales 390
+PASS BROWSER: no page overflow sales 390
+PASS BROWSER: renders /Sorting/Create?itemId=6
+PASS BROWSER: selected material shows all 150 remaining KG
+PASS BROWSER: duplicate transformation material is rejected
+PASS BROWSER: combined material quantity above availability is rejected
+PASS BROWSER: added rows bind material IDs without source IDs
+PASS BROWSER: removing input renumbers remaining material rows
+PASS BROWSER: earlier date cannot use later remaining receipt
+PASS BROWSER: renders /Sales/Create?itemId=9
+PASS BROWSER: sale displays finished material available balance
+PASS BROWSER: manual source allocations are absent
+PASS BROWSER: repeated sale lines cannot exceed total stock
+PASS BROWSER: reducing quantity clears material stock error
+PASS BROWSER: sale totals still calculate after adding material lines
+PASS BROWSER: changing sale date revalidates quantity against eligible stock
+PASS BROWSER: no browser JavaScript errors: 
+40 material stock browser checks passed.
+94 material stock HTTP checks passed.
+Disposable material-stock HTTP database cleanup: OK

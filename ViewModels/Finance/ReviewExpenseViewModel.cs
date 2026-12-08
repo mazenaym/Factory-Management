@@ -10,6 +10,7 @@ public class ReviewExpenseViewModel
     [Required(ErrorMessage = "هذا الحقل مطلوب")] public string Version { get; set; } = "";
     [Required(ErrorMessage = "هذا الحقل مطلوب")] public ExpenseAccountingTreatment? AccountingTreatment { get; set; }
     public int? DocumentId { get; set; }
+    [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever]
     public int? InventoryBatchId { get; set; }
     public string Reference { get; set; } = "";
     public bool ConfirmIncludedInOperationCost { get; set; }

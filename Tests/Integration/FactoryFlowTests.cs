@@ -212,8 +212,8 @@ public static class FactoryFlowTests
             Check(daily.Metrics["المخزون الحالي كجم"] == await db.Batches.SumAsync(x => x.AvailableKg), "consolidated dashboard uses current inventory");
             var accounts = await workbench.Accounts("customers", null, 1);
             Check(accounts.Parties.Single(x => x.Id == customer.Id).Balance == await db.Set<LedgerEntry>().Where(x => x.PartyId == customer.Id).SumAsync(x => x.Amount), "accounts hub preserves ledger balances");
-            var batchView = await workbench.Batches(g.Id, null, 1);
-            Check(batchView.Origins.Sum(x => x.Quantity) == 250 && batchView.Selected!.AvailableKg == 40, "batch workbench separates historical origins from remaining stock");
+            var materialView = await workbench.Materials(g.ItemId, null, 1);
+            Check(materialView.Selected!.Quantity == await db.Batches.Where(x => x.ItemId == g.ItemId).SumAsync(x => x.AvailableKg), "material workbench uses total available material stock");
             await PlasticFactoryManagement.Tests.Finance.AssociationOverviewTests.Run(db, sp, Check);
             await PlasticFactoryManagement.Tests.Finance.AssociationEditingTests.Run(db, sp, Check, Reject);
             await PlasticFactoryManagement.Tests.Finance.FinancialIdempotencyTests.Run(db, sp, Check, Reject);
@@ -229,6 +229,11 @@ public static class FactoryFlowTests
             await PlasticFactoryManagement.Tests.Finance.ExpenseClassificationTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             await PlasticFactoryManagement.Tests.Finance.ExpenseClassificationMigrationTests.Run(provider, cs.ConnectionString, Check);
             await CrossMonthFactoryTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await MaterialStockTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Finance.PurchaseExpenseTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Finance.TreasuryTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Accounting.AccountingTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Accounting.FiscalPeriodTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             var batches = await db.Batches.ToListAsync();
             foreach (var batch in batches)
             {

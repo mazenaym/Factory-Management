@@ -29,7 +29,7 @@ public static class CrossMonthFactoryTests
         finally { await db.Database.EnsureDeletedAsync(); }
     }
 
-    private static async Task Run(ApplicationDbContext db, IServiceProvider services, IServiceProvider provider, string connection,
+    internal static async Task Run(ApplicationDbContext db, IServiceProvider services, IServiceProvider provider, string connection,
         Action<bool, string> check, Func<Func<Task>, string, Task> reject)
     {
         var september = new DateOnly(2026, 9, 1);

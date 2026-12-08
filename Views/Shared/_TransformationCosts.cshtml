@@ -4,11 +4,11 @@
     <p class="muted">التكاليف من المدخلات والتخصيصات المحفوظة وقت الترحيل، مستقلة عن أسعار السوق والرصد المتبقي الآن. تشمل تكلفة المدخلات التشغيل المضاف في المراحل السابقة.</p>
     <div class="table-responsive">
         <table class="table">
-            <thead><tr><th>الدفعة الداخلة</th><th>المستهلك كجم</th><th>تكلفة الكيلو المستهلك ج.م</th><th>التكلفة المستهلكة ج.م</th></tr></thead>
+            <thead><tr><th>المادة الداخلة</th><th>المستهلك كجم</th><th>تكلفة الكيلو المستهلك ج.م</th><th>التكلفة المستهلكة ج.م</th></tr></thead>
             <tbody>
-                @foreach (var input in Model.Document.Inputs)
+                @foreach (var input in Model.Document.Inputs.GroupBy(x => new { x.Batch.ItemId, x.Batch.Item.Name }))
                 {
-                    <tr><td><a href="/Inventory/Details/@input.BatchId">@input.Batch.Number</a></td><td>@input.Quantity.ToDisplayNumber()</td><td>@((input.Cost / input.Quantity).ToDisplayNumber())</td><td>@input.Cost.ToDisplayNumber()</td></tr>
+                    <tr><td><a href="/Inventory/Material/@input.Key.ItemId">@input.Key.Name</a></td><td>@input.Sum(x=>x.Quantity).ToDisplayNumber()</td><td>@((input.Sum(x=>x.Cost) / input.Sum(x=>x.Quantity)).ToDisplayNumber())</td><td>@input.Sum(x=>x.Cost).ToDisplayNumber()</td></tr>
                 }
             </tbody>
         </table>
@@ -17,7 +17,7 @@
         <dt>تكلفة المدخلات المرحّلة</dt><dd>@Model.InputCost.ToDisplayNumber() ج.م</dd>
         <dt>التشغيل المباشر الجديد لهذه العملية فقط</dt><dd>@Model.NewlyAddedCost.ToDisplayNumber() ج.م</dd>
         <dt>إجمالي التكلفة المطلوب توزيعه</dt><dd>@Model.TotalCarriedCost.ToDisplayNumber() ج.م</dd>
-        <dt>التكلفة المخصصة للدفعات الناتجة</dt><dd>@Model.AllocatedOutputCost.ToDisplayNumber() ج.م</dd>
+        <dt>التكلفة المخصصة للمواد الناتجة</dt><dd>@Model.AllocatedOutputCost.ToDisplayNumber() ج.م</dd>
         <dt>فرق تسوية تكلفة المخزون</dt><dd>@Model.Difference.ToDisplayNumber() ج.م</dd>
     </dl>
     @if (Model.Difference != 0)
@@ -27,11 +27,11 @@
     <h3>توزيع التكلفة على الناتج</h3>
     <div class="table-responsive">
         <table class="table">
-            <thead><tr><th>الدفعة الناتجة</th><th>المادة / المرحلة</th><th>كجم أصلي</th><th>التكلفة الأصلية المخصصة ج.م</th></tr></thead>
+            <thead><tr><th>المادة الناتجة</th><th>المرحلة</th><th>كجم أصلي</th><th>التكلفة الأصلية المخصصة ج.م</th></tr></thead>
             <tbody>
-                @foreach (var output in Model.Outputs)
+                @foreach (var output in Model.Outputs.GroupBy(x=>new {x.ItemId,x.Item.Name,x.Item.Stage}))
                 {
-                    <tr><td><a href="/Inventory/Details/@output.Id">@output.Number</a></td><td>@output.Item.Name · @Labels.Name(output.Item.Stage)</td><td>@output.OriginalKg.ToDisplayNumber()</td><td>@output.OriginalCost.ToDisplayNumber()</td></tr>
+                    <tr><td><a href="/Inventory/Material/@output.Key.ItemId">@output.Key.Name</a></td><td>@Labels.Name(output.Key.Stage)</td><td>@output.Sum(x=>x.OriginalKg).ToDisplayNumber()</td><td>@output.Sum(x=>x.OriginalCost).ToDisplayNumber()</td></tr>
                 }
             </tbody>
         </table>

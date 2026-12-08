@@ -79,13 +79,13 @@ public static class ProfitabilityReportTests
         check(material.Rows.Single()[0].EndsWith(" / " + finished.Id) && material.Rows.Single()[1] == Labels.Name(MaterialStage.Granulated), "same-name raw and finished material are separate stage-aware IDs");
         var sourceFilter = Filter("Source"); sourceFilter.BatchId = a.Id;
         var source = await report.Get(sourceFilter); var row = source.Rows.Single();
-        check(Cell(row[3]) == 100 && Cell(row[4]) == 1000 && Cell(row[5]) == 40 && Cell(row[6]) == 82.5m,
+        check(row[3] == 100m.ToDisplayNumber() && row[4] == 1000m.ToDisplayNumber() && row[5] == 40m.ToDisplayNumber() && row[6] == 82.5m.ToDisplayNumber(),
             "source report separates original consumed and attributable remaining downstream quantity");
-        check(Cell(row[8]) == 875 && Cell(row[9]) == 328.125m && Cell(row[10]) == 546.875m && Cell(row[11]) == 1021.875m && row[12].Contains("جزئية"),
+        check(row[8] == 875m.ToDisplayNumber() && row[9] == 328.125m.ToDisplayNumber() && row[10] == 546.875m.ToDisplayNumber() && row[11] == 1021.875m.ToDisplayNumber() && row[12].Contains("جزئية"),
             "source report separates realized estimated profit from remaining inventory value");
         var otherSourceFilter = Filter("Source"); otherSourceFilter.BatchId = b.Id;
         var otherSource = await report.Get(otherSourceFilter);
-        check(Cell(otherSource.Rows.Single()[11]) == 1621.875m && otherSource.Rows.Single()[2].Contains("افتتاح"), "opening source keeps historical value and does not invent supplier");
+        check(otherSource.Rows.Single()[11] == 1621.875m.ToDisplayNumber() && otherSource.Rows.Single()[2].Contains("افتتاح"), "opening source keeps historical value and does not invent supplier");
         check(Total(source, "إيراد البيع") + Total(otherSource, "إيراد البيع") == 1750 && Total(source, "تكلفة البضاعة المباعة") + Total(otherSource, "تكلفة البضاعة المباعة") == 656.25m,
             "source-batch attribution reconciles exactly to actual saved sale revenue and COGS");
         check(source.Notices.Any(x => x.Contains("تقدير محاسبي")), "mixed source attribution is explicitly accounting estimate");
@@ -129,7 +129,7 @@ public static class ProfitabilityReportTests
         var expenseReport = await report.Get(expenseFilter);
         check(Total(expenseReport, "مصروفات أصلية مسجلة") == 425 && Total(expenseReport, "عكس مصروفات بتاريخ التصحيح") == -25 && Total(expenseReport, "صافي حركات غير مصنفة") == 400,
             "expenses retain original and dated signed reversal exactly once");
-        check(Cell(expenseReport.Rows.Single(x => x[0] == october.ToString("yyyy-MM-dd"))[6]) == 25 && Cell(expenseReport.Rows.Single(x => x[5].Contains("عكس"))[6]) == -25,
+        check(expenseReport.Rows.Single(x => x[0] == october.ToString("yyyy-MM-dd"))[6] == 25m.ToDisplayNumber() && Cell(expenseReport.Rows.Single(x => x[5].Contains("عكس"))[6]) == -25,
             "expense reversal stays in its correction month instead of deleting original period");
         var customerMonthly = Filter("Monthly"); customerMonthly.CustomerId = customer.Id;
         await services.GetRequiredService<LedgerService>().Pay(new RecordPaymentViewModel { PartyId = customer.Id, DocumentId = saleId, Date = november.AddDays(10), Amount = 200, Method = PaymentMethod.Cash });
@@ -150,15 +150,15 @@ public static class ProfitabilityReportTests
         var priceFilter = Filter("Prices", prices.Id); priceFilter.From = october;
         var priceReport = await report.Get(priceFilter);
         var octPrices = priceReport.Rows.Single(x => x[2] == "2040-10"); var novPrices = priceReport.Rows.Single(x => x[2] == "2040-11");
-        check(Cell(octPrices[4]) == 17.5m && Cell(octPrices[6]) == 30 && Cell(novPrices[7]) == 15 && Cell(novPrices[8]) == 25,
+        check(octPrices[4] == 17.5m.ToDisplayNumber() && octPrices[6] == 30m.ToDisplayNumber() && novPrices[7] == 15m.ToDisplayNumber() && novPrices[8] == 25m.ToDisplayNumber(),
             "monthly prices use quantity-weighted purchase and sale averages with historical finished COGS per KG");
-        check(novPrices[4] == "—" && novPrices[9] == "—" && Cell(novPrices[10]) == 33.333333m && Cell(novPrices[11]) == 50,
+        check(novPrices[4] == "—" && novPrices[9] == "—" && novPrices[10] == 33.333333m.ToDisplayNumber() && novPrices[11] == 50m.ToDisplayNumber(),
             "price changes compare immediate previous calendar month and missing quantities do not divide by zero");
         var novemberPrice = await report.Get(Filter("Prices", prices.Id));
         check(novemberPrice.Rows.Single().SequenceEqual(novPrices), "previous-month comparator loads outside selected reporting dates");
         var partialPrice = Filter("Prices", prices.Id); partialPrice.From = october.AddDays(1); partialPrice.To = october.AddMonths(1).AddDays(-1);
         var partialReport = await report.Get(partialPrice);
-        check(Cell(partialReport.Rows.Single()[3]) == 300 && Cell(partialReport.Rows.Single()[4]) == 20
+        check(partialReport.Rows.Single()[3] == 300m.ToDisplayNumber() && partialReport.Rows.Single()[4] == 20m.ToDisplayNumber()
             && Total(partialReport, "شراء كجم") == 300 && Total(partialReport, "قيمة مشتريات الفترة") == 6000,
             "partial-month date filters affect weighted purchase rows and full-result totals consistently");
         var nextPrice = Filter("Prices", prices.Id); nextPrice.From = november.AddMonths(1); nextPrice.To = nextPrice.From.Value.AddMonths(1).AddDays(-1);
@@ -188,7 +188,7 @@ public static class ProfitabilityReportTests
         var reversibleSale = await Sell(prices, reversible, 1, 5, november);
         await services.GetRequiredService<CancellationService>().Cancel(reversibleSale, "Undo source consumption");
         var reversibleFilter = Filter("Source"); reversibleFilter.BatchId = reversible.Id;
-        check(Cell((await report.Get(reversibleFilter)).Rows.Single()[5]) == 0, "source consumption nets exact sale reversal rather than counting receipt reversal as usage");
+        check((await report.Get(reversibleFilter)).Rows.Single()[5] == 0m.ToDisplayNumber(), "source consumption nets exact sale reversal rather than counting receipt reversal as usage");
         var reversibleDocument = await db.Batches.Where(x => x.Id == reversible.Id).Select(x => x.DocumentLine.DocumentId).SingleAsync();
         await reject(() => services.GetRequiredService<CancellationService>().Cancel(reversibleDocument, "Retain dependency history"), "source reversal still respects existing later-movement guard after reversed sale");
         var unused = await Open(prices, 2, 4);

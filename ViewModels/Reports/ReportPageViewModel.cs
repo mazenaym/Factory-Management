@@ -10,4 +10,5 @@ public class ReportPageViewModel
     public string Type { get; set; } = "";
     public SaleCostSummaryViewModel? SalesSummary { get; set; }
     public List<string> Notices { get; set; } = [];
+    public List<ExpenseCategoryTotalViewModel> ExpenseCategories { get; set; } = [];
 }

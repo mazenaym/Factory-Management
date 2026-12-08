@@ -1,10 +1,13 @@
 @model DailyAttendanceViewModel
 @{ViewData["Title"]="حضور اليوم";var recorded=(List<Attendance>)ViewBag.Recorded;}
+<section class="ledger-page ledger-attendance" data-screen="Attendance/Day">
 <div class="page-heading"><div><span class="eyebrow">العمال</span><h1>حضور اليوم</h1><p class="muted">حدد حالة كل عامل واحفظ اليوم كله مرة واحدة.</p></div><a href="/Workers">العمال ←</a></div>
-<form method="get" class="toolbar"><label for="attendance-date">اليوم</label><input id="attendance-date" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control"/><button class="btn btn-outline-primary">عرض اليوم</button></form>
+<partial name="_ScreenContext" model='@(new string[]{"الحضور والأجور","السجل المعتمد بالأجور مقفل. التصحيح المسموح يحفظ القيم السابقة وسبب التعديل."})'/>
+
+<form method="get" class="toolbar"><div class="ledger-field"><label for="attendance-date">اليوم</label><input id="attendance-date" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control"/></div><button class="btn btn-outline-primary">عرض اليوم</button></form>
 <form method="post" class="panel"><div asp-validation-summary="All"></div><input asp-for="Date" type="hidden"/>
 @if(Model.Rows.Count>0){<div class="section-heading"><h2>@Model.Rows.Count عامل لم يُسجل</h2><button type="button" class="btn btn-outline-primary" id="all-present">تحديد الكل حاضر</button></div>
-<div class="attendance-roster">@for(int i=0;i<Model.Rows.Count;i++){<div class="attendance-row" id="worker-@Model.Rows[i].WorkerId"><input asp-for="Rows[i].WorkerId" type="hidden"/><strong>@Model.Rows[i].Name</strong><fieldset><legend class="visually-hidden">حالة @Model.Rows[i].Name</legend>@foreach(var status in new[]{AttendanceStatus.Present,AttendanceStatus.Absent,AttendanceStatus.PartialDay}){<label class="attendance-choice"><input type="radio" asp-for="Rows[i].Status" value="@status" id="status-@i-@status" required/> @Labels.Name(status)</label>}</fieldset><div><label for="overtime-@i">ساعات إضافية</label><input asp-for="Rows[i].OvertimeHours" id="overtime-@i" type="number" min="0" max="24" step=".001" class="form-control"/></div><details><summary>جزء يوم / ملاحظة</summary><label>نسبة اليوم الجزئي (مثلاً 0.5)</label><input asp-for="Rows[i].DayFraction" type="number" min=".001" max=".999" step=".001" class="form-control"/><label>ملاحظات</label><input asp-for="Rows[i].Notes" class="form-control"/></details></div>}</div>
+<section class="ledger-attendance-register" aria-label="العمال المؤهلون غير المسجلين"><div class="attendance-roster">@for(int i=0;i<Model.Rows.Count;i++){<div class="attendance-row" id="worker-@Model.Rows[i].WorkerId"><input asp-for="Rows[i].WorkerId" type="hidden"/><strong>@Model.Rows[i].Name</strong><fieldset><legend class="visually-hidden">حالة @Model.Rows[i].Name</legend>@foreach(var status in new[]{AttendanceStatus.Present,AttendanceStatus.Absent,AttendanceStatus.PartialDay}){<label class="attendance-choice"><input type="radio" asp-for="Rows[i].Status" value="@status" id="status-@i-@status" required/> @Labels.Name(status)</label>}</fieldset><div><div class="ledger-field"><label for="overtime-@i">ساعات إضافية</label><input asp-for="Rows[i].OvertimeHours" id="overtime-@i" type="number" min="0" max="24" step=".001" class="form-control"/></div></div><details><summary>جزء يوم / ملاحظة</summary><div class="ledger-field"><label>نسبة اليوم الجزئي (مثلاً 0.5)</label><input asp-for="Rows[i].DayFraction" type="number" min=".001" max=".999" step=".001" class="form-control"/></div><div class="ledger-field"><label>ملاحظات</label><input asp-for="Rows[i].Notes" class="form-control"/></div></details></div>}</div></section>
 <div class="form-footer"><button class="btn btn-primary btn-lg">حفظ حضور اليوم</button><small>لا يُحفظ أي صف إذا احتاج أحد الصفوف تصحيحاً.</small></div>
 }else{<p class="empty-state">✓ لا يوجد عمال غير مسجلين لهذا اليوم.</p>}
 </form>
@@ -12,3 +15,5 @@
 @if(recorded.Count>0){<section class="panel"><h2>تم تسجيلهم بالفعل</h2>@foreach(var a in recorded){<div class="activity-row"><strong>@a.Worker.Name</strong><span class="status-badge">@Labels.Name(a.Status)</span><span>@a.OvertimeHours.ToDisplayNumber() ساعة إضافية</span><a href="/Attendance/Edit/@a.Id">تصحيح / السجل</a></div>}<p class="muted">السجلات المحفوظة لا تُستبدل عند حفظ بقية العمال.</p></section>}
 
 
+
+</section>

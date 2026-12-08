@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup><Reference Include="PlasticFactoryManagement"><HintPath>E:/Projects/inventory/bin/Debug/net10.0/PlasticFactoryManagement.dll</HintPath></Reference></ItemGroup></Project>

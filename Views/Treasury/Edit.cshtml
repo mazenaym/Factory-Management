@@ -1,0 +1,14 @@
+@model CashAccountFormViewModel
+@{ViewData["Title"]=Model.Id==0?"حساب جديد":"تعديل حساب";}
+<section class="ledger-page ledger-entry" data-screen="Treasury/Edit">
+<div class="page-heading"><div><span class="eyebrow">الخزنة والبنوك</span><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"بيانات الحساب","لا تسجل رقم الحساب البنكي أو البطاقة كاملاً؛ يكفي مرجع مختصر مثل آخر ٤ أرقام. الحساب الافتراضي يُستخدم عند عدم اختيار حساب."})'/>
+<form method="post" class="panel ledger-entry-form"><div asp-validation-summary="All"></div><input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+<div class="ledger-field"><label asp-for="Name">اسم الحساب</label><input asp-for="Name" class="form-control" required maxlength="150"/></div>
+<div class="ledger-field"><label asp-for="Type">النوع</label>@if(Model.HasMovements){<input asp-for="Type" type="hidden"/><p>@Labels.Treasury(Model.Type) <small class="muted">(لا يتغير بعد وجود حركات)</small></p>}else{<select asp-for="Type" class="form-select"><option value="Cash">@Labels.Treasury(CashAccountType.Cash)</option><option value="Bank">@Labels.Treasury(CashAccountType.Bank)</option></select>}</div>
+<div class="ledger-field"><label asp-for="BankName">اسم البنك (للحسابات البنكية)</label><input asp-for="BankName" class="form-control" maxlength="150"/></div>
+<div class="ledger-field"><label asp-for="AccountReference">مرجع مختصر</label><input asp-for="AccountReference" class="form-control" maxlength="50" placeholder="مثال: ****1234"/></div>
+<div class="form-check"><input asp-for="AllowNegative" class="form-check-input"/><label asp-for="AllowNegative" class="form-check-label">السماح بالرصيد السالب (سحب على المكشوف)</label></div>
+<div class="form-check"><input asp-for="IsDefault" class="form-check-input"/><label asp-for="IsDefault" class="form-check-label">الحساب الافتراضي لهذا النوع</label></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ</button><a href="/Treasury">رجوع</a></div></form>
+</section>

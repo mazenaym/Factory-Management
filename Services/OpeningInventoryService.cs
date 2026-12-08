@@ -4,7 +4,7 @@ using PlasticFactoryManagement.ViewModels.Inventory;
 
 namespace PlasticFactoryManagement.Services;
 
-public class OpeningInventoryService(ApplicationDbContext db, PostingService posting, InventoryService stock)
+public class OpeningInventoryService(ApplicationDbContext db, PostingService posting, InventoryService stock, JournalPostingService journal, PeriodGuard periods)
 {
     public Task<int> Create(CreateOpeningInventoryViewModel input) => posting.Idempotent(input.RequestKey, "OpeningInventory", new
     {
@@ -17,6 +17,7 @@ public class OpeningInventoryService(ApplicationDbContext db, PostingService pos
         Rules.Weight(input.Quantity);
         Rules.Amount(input.HistoricalCost);
         Rules.Require(input.Date != default, "تاريخ الرصيد الافتتاحي مطلوب");
+        await periods.Require(input.Date); // TASK-052 (earlier dates are checked at the cutover date)
         Rules.Require((input.Notes?.Length ?? 0) <= 2000, "المرجع / الملاحظات بحد أقصى 2000 حرف");
         var item = await db.Items.SingleOrDefaultAsync(x => x.Id == input.ItemId && x.IsActive);
         Rules.Require(item != null, "اختر مادة نشطة");
@@ -47,6 +48,7 @@ public class OpeningInventoryService(ApplicationDbContext db, PostingService pos
         db.Add(document);
         var batch = await stock.Receive(document, line, input.HistoricalCost, "OBL");
         db.Add(new BatchOrigin { Batch = batch, SourceBatch = batch, Quantity = batch.OriginalKg });
+        await journal.PostDocument(document);
         return document.Id;
     });
 }

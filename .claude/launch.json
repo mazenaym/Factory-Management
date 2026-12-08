@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "smoke-treasury",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_Smoke_1796753509;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& dotnet run --no-build --no-launch-profile --urls http://localhost:5090"
+      ],
+      "port": 5090
+    }
+  ]
+}

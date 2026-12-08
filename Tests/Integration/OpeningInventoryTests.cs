@@ -203,9 +203,9 @@ public static class OpeningInventoryTests
         check(metrics["قيمة المشتريات"] == purchaseTotal, "October purchases unchanged by opening inventory");
         var prices = await services.GetRequiredService<ReportService>().Get("Prices", openingDate, openingDate.AddMonths(3), 1, itemId: item.Id);
         check(prices.Rows.Count == 0, "opening historical costs do not appear as monthly purchase prices");
-        var workbench = await services.GetRequiredService<WorkbenchReadService>().Batches(batch.Id, null, 1);
-        check(workbench.Origins.Single().SourceBatch.DocumentLine.Document.Kind == DocumentKind.OpeningBalance,
-            "workbench loads opening source without supplier");
+        var workbench = await services.GetRequiredService<WorkbenchReadService>().Materials(batch.ItemId, null, 1);
+        check(workbench.Selected!.Quantity == await db.Batches.Where(x => x.ItemId == batch.ItemId).SumAsync(x => x.AvailableKg),
+            "material workbench includes opening inventory without supplier");
 
         foreach (var method in typeof(InventoryController).GetMethods().Where(x => x.Name is "Opening" or "OpeningDetails" or "ReverseOpening"))
             check(method.GetCustomAttribute<AuthorizeAttribute>()?.Policy == "Finance", "opening MVC finance policy: " + method.Name);

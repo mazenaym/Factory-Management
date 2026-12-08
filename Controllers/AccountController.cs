@@ -30,5 +30,5 @@ public class AccountController(SignInManager<ApplicationUser> signIn) : Controll
         return RedirectToAction(nameof(Login));
     }
 
-    public IActionResult Denied() => Content("ليس لديك صلاحية للاطلاع على هذه البيانات");
+    public IActionResult Denied() => View();
 }

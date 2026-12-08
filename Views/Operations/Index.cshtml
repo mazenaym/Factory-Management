@@ -1,27 +1,21 @@
-@model BatchWorkbenchViewModel
-@{ViewData["Title"]="تشغيل دفعة";var b=Model.Selected;}
-<div class="page-heading"><div><span class="eyebrow">من النقلة للمنتج</span><h1>تشغيل دفعة</h1><p class="muted">اختر النقلة، وشوف وصلت لفين وكمل شغلها.</p></div><details><summary>السجلات والمخزون</summary><div class="actions"><a href="/Inventory">المخزون</a><a href="/Sorting">سجل الفرز</a><a href="/Production">سجل التشغيل</a></div></details></div>
-@if(b!=null){
-<section class="panel batch-focus"><div class="section-heading"><h2>@b.Item.Name <small class="muted">@b.Number</small></h2><span class="status-badge">@Labels.Name(b.Item.Stage)</span></div>
-<div class="batch-facts"><div><small>الأصل / الموردين الأصليين</small><strong>@string.Join("، ",Model.Origins.Select(x=>x.SourceBatch.DocumentLine.Document.Kind == DocumentKind.OpeningBalance ? Labels.Name(DocumentKind.OpeningBalance) : x.SourceBatch.DocumentLine.Document.Party?.Name).Distinct())</strong></div><div><small>دخول النقلة الأصلية</small><strong>@string.Join("، ",Model.Origins.Select(x=>x.SourceBatch.Date.ToString("dd/MM/yyyy")).Distinct())</strong></div><div><small>وزن هذه الدفعة الأصلي</small><strong>@b.OriginalKg.ToDisplayNumber() كجم</strong></div><div><small>المتبقي المتاح</small><strong>@b.AvailableKg.ToDisplayNumber() كجم</strong></div></div>
-<ol class="journey" aria-label="رحلة المادة؛ المرحلة الحالية حسب صنف الدفعة"><li class="@(b.Item.Stage==MaterialStage.Mixed?"current":"")">وارد</li><li class="@(b.Item.Stage==MaterialStage.SortedRaw?"current":"")">فرز</li><li class="@(b.Item.Stage==MaterialStage.Crushed?"current":"")">كسارة</li><li class="@(b.Item.Stage==MaterialStage.Granulated?"current":"")">خرازة</li><li>منتج نهائي</li></ol>
-@if(b.AvailableKg>0){<div class="actions">@if(b.Item.Stage==MaterialStage.Mixed){<a class="btn btn-primary btn-lg" href="/Sorting/Create?batchId=@b.Id">ابدأ الفرز ←</a>}else if(b.Item.Stage==MaterialStage.SortedRaw || b.Item.Stage==MaterialStage.Crushed){<a class="btn btn-primary btn-lg" href="/Production/Create?batchId=@b.Id&stageId=@Model.SuggestedStageId">@(b.Item.Stage==MaterialStage.SortedRaw?"إرسال للكسارة":"إرسال للخرازة") ←</a>}else{<a class="btn btn-primary btn-lg" href="/Sales/Create?itemId=@b.ItemId">إضافة صادر من هذا الصنف ←</a>}<details><summary>تشغيل آخر / دمج دفعات</summary><a href="/Sorting/Create?batchId=@b.Id">فرز</a> · <a href="/Production/Create?batchId=@b.Id">مرحلة تصنيع أخرى أو دمج</a></details></div>}else{<p class="notice">تم استهلاك هذه الدفعة. كمل من إحدى الدفعات الناتجة أدناه.</p>}
-<details><summary>عرض مصدر الدفعة</summary><p class="muted">الرحلة توضح المرحلة الحالية للصنف؛ نسب المصادر في الناتج تقديرية حسب أوزان المدخلات وليست إثباتاً مادياً للأصل. السجل الفعلي محفوظ في التفاصيل.</p>@foreach(var o in Model.Origins){<p>@o.SourceBatch.Number · @(o.SourceBatch.DocumentLine.Document.Kind == DocumentKind.OpeningBalance ? Labels.Name(DocumentKind.OpeningBalance) : o.SourceBatch.DocumentLine.Document.Party?.Name) · وزن النقلة @o.SourceBatch.OriginalKg.ToDisplayNumber() كجم</p>}<a href="/Inventory/Details/@b.Id">التتبع والحركة بالتفصيل ←</a></details>
-@if(Model.Children.Count>0){<h2>كمل من الدفعات الناتجة</h2><div class="batch-list">@foreach(var child in Model.Children){<a class="batch-choice" href="/Operations?batchId=@child.ChildBatchId"><strong>@child.ChildBatch.Item.Name</strong><small>@child.ChildBatch.Number</small><span>@child.ChildBatch.AvailableKg.ToDisplayNumber() كجم متاح ←</span></a>}</div>}
-</section>}
-<div class="section-heading"><h2>@(b==null?"اختر الدفعة / النقلة":"دفعة أخرى")</h2><a href="/Purchases/Create">+ إضافة وارد</a></div>
-<form class="toolbar" method="get"><input name="q" value="@Model.Query" class="form-control" placeholder="ابحث بالمورد أو الصنف أو رقم الدفعة" aria-label="بحث الدفعات"/><button class="btn btn-outline-primary">بحث</button></form>
-<p class="muted">الدفعات المتاحة في صفحة النتائج الحالية · @Model.Batches.Count دفعة</p>
-<div class="kanban">
-@foreach(var stage in Enum.GetValues<MaterialStage>()){
-var rows = Model.Batches.Where(x => x.Item.Stage == stage).ToList();
-if(rows.Count == 0 && stage is MaterialStage.SellableWaste or MaterialStage.Other){continue;}
-<section class="kanban-column" aria-label="@Labels.Name(stage)"><div class="kanban-heading"><span class="stage-dot stage-@stage"></span><h3>@(stage == MaterialStage.Mixed ? "بانتظار الفرز" : stage == MaterialStage.SortedRaw ? "جاهز للكسارة" : stage == MaterialStage.Crushed ? "جاهز للخرازة" : stage == MaterialStage.Granulated ? "جاهز للبيع" : Labels.Name(stage))</h3><span class="badge status-neutral">@rows.Count</span></div>
-@foreach(var row in rows){<article class="panel batch-card @(row.Id == b?.Id ? "selected" : "")"><a href="/Inventory/Details/@row.Id">@row.Number</a><h3>@row.Item.Name</h3><div class="batch-meta"><span><partial name="_Icon" model='@("scale")'/> @row.AvailableKg.ToDisplayNumber() كجم</span><span><partial name="_Icon" model='@("calendar")'/> @row.Date.ToString("dd/MM")</span></div><div class="batch-cost"><span>تكلفة الكيلو المتاح</span><strong>@((row.AvailableKg > 0 ? row.RemainingCost / row.AvailableKg : 0).ToDisplayNumber()) ج.م</strong></div><a class="btn @(stage == MaterialStage.Granulated ? "btn-outline-secondary" : "btn-primary")" href="/Operations?batchId=@row.Id">@(stage == MaterialStage.Granulated ? "عرض الدفعة" : "كمّل التشغيل") ←</a></article>}
-@if(rows.Count == 0){<p class="empty-state">لا توجد دفعات في هذه الصفحة</p>}
-</section>}
-</div>
-@if(Model.Batches.Count==0){<p class="panel empty-state">لا توجد دفعات متاحة تطابق البحث.</p>}
-<div class="toolbar">@if(Model.Page>1){<a class="btn btn-light" asp-action="Index" asp-route-page="@(Model.Page-1)" asp-route-q="@Model.Query">السابق</a>}@if(Model.Batches.Count==30){<a class="btn btn-light" asp-action="Index" asp-route-page="@(Model.Page+1)" asp-route-q="@Model.Query">التالي</a>}</div>
-
-
+@model MaterialWorkbenchViewModel
+@{ViewData["Title"]="تشغيل المخزون";var selected=Model.Selected;}
+<section class="ledger-page" data-screen="Operations/Index">
+<div class="page-heading"><h1>تشغيل المخزون</h1><a href="/Inventory">كل المواد</a></div>
+<partial name="_ScreenContext" model='@(new string[]{"التشغيل من مخزون المادة","اختر المادة والكمية؛ السحب من إجمالي المخزون تلقائيًا، وتظل تفاصيل الوارد والتكلفة محفوظة."})'/>
+@if(selected!=null){<section class="panel"><h2>@selected.Name · @Labels.Name(selected.Stage)</h2><p>إجمالي المتاح: <strong>@selected.Quantity.ToDisplayNumber() كجم</strong></p>
+@if(selected.IsActive && selected.Quantity>0){<div class="actions">
+@if(selected.Stage==MaterialStage.Mixed){<a class="btn btn-primary" href="/Sorting/Create?itemId=@selected.ItemId">فرز كمية</a>}
+else if(selected.Stage==MaterialStage.SortedRaw || selected.Stage==MaterialStage.Crushed){<a class="btn btn-primary" href="/Production/Create?itemId=@selected.ItemId&stageId=@Model.SuggestedStageId">@(selected.Stage==MaterialStage.SortedRaw?"إرسال كمية للكسارة":"إرسال كمية للخرازة")</a>}
+<a class="btn btn-outline-primary" href="/Sales/Create?itemId=@selected.ItemId">إضافة صادر</a>
+<details><summary>عملية أخرى</summary><a href="/Sorting/Create?itemId=@selected.ItemId">فرز</a> · <a href="/Production/Create?itemId=@selected.ItemId">تشغيل / دمج مواد</a></details></div>}
+else{<p class="notice">المادة مؤرشفة أو لا يوجد رصيد متاح للتشغيل.</p>}
+<a href="/Inventory/Material/@selected.ItemId">رصيد المادة وحركتها</a></section>}
+<form class="toolbar"><input name="q" value="@Model.Query" placeholder="اسم المادة أو الكود" class="form-control"/><button class="btn btn-primary">بحث</button></form>
+@foreach(var group in Model.Materials.GroupBy(x=>x.Stage)){
+<h2>@Labels.Name(group.Key)</h2><div class="batch-list">
+@foreach(var stock in group){<article class="panel batch-card @(stock.ItemId==selected?.ItemId?"selected":"")"><h3>@stock.Name</h3><p>@stock.Quantity.ToDisplayNumber() كجم متاح</p><p>متوسط التكلفة: @((stock.Quantity==0?0:stock.Cost/stock.Quantity).ToDisplayNumber()) ج.م / كجم</p><a class="btn btn-primary" href="/Operations?itemId=@stock.ItemId">اختيار المادة</a><a href="/Inventory/Material/@stock.ItemId">الحركة</a></article>}
+</div>}
+@if(Model.Materials.Count==0){<p class="panel empty-state">لا توجد مواد متاحة تطابق البحث.</p>}
+<div class="toolbar">@if(Model.Page>1){<a asp-action="Index" asp-route-page="@(Model.Page-1)" asp-route-q="@Model.Query">السابق</a>}@if(Model.Materials.Count==30){<a asp-action="Index" asp-route-page="@(Model.Page+1)" asp-route-q="@Model.Query">التالي</a>}</div>
+</section>

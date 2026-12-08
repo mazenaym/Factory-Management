@@ -1,0 +1,62 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+const base = process.env.PURCHASE_EXPENSES_BASE;
+if (!base) throw new Error('Run with scripts/verify-purchase-expenses.py.');
+(async () => {
+    const browser = await chromium.launch({ headless: true, executablePath: process.env.LEDGER_BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
+    const page = await browser.newPage();
+    const errors = [];
+    let checks = 0;
+    const check = (ok, name) => { assert.ok(ok, name); checks++; console.log('PASS BROWSER:', name); };
+    const go = async path => { check((await page.goto(base + path)).status() === 200, 'renders ' + path); };
+    const fill = async (name, value) => { const input = page.locator(`[name="${name}"]`); await input.focus(); await input.fill(value); };
+    page.on('pageerror', error => errors.push(error.message));
+    fs.mkdirSync('.artifacts/purchase-expenses', { recursive: true });
+    try {
+        await go('/Account/Login');
+        await fill('Email', 'admin@factory.local');
+        await fill('Password', 'Factory-Dev!2026');
+        await Promise.all([page.waitForURL(base + '/'), page.locator('button[type="submit"]').click()]);
+        const categories = process.env.PURCHASE_EXPENSES_CATEGORIES.split(',');
+        for (const width of [1366, 390]) {
+            await page.setViewportSize({ width, height: 900 });
+            await go('/Purchases/Create');
+            await page.waitForFunction(() => document.getElementById('document-total').textContent === '0');
+            await page.locator('[name="SupplierId"]').selectOption(process.env.PURCHASE_EXPENSES_SUPPLIER);
+            await page.locator('[name="Lines[0].ItemId"]').selectOption(process.env.PURCHASE_EXPENSES_ITEM);
+            await fill('Lines[0].Quantity', '100'); await fill('Lines[0].UnitPrice', '10'); await fill('Paid', '100');
+            await page.locator('#add-purchase-expense').click();
+            await page.locator('[name="Expenses[0].CategoryId"]').selectOption(categories[0]);
+            await fill('Expenses[0].Description', 'Browser transport'); await fill('Expenses[0].Amount', '50.25');
+            await page.locator('#add-purchase-expense').click();
+            await page.locator('[name="Expenses[1].CategoryId"]').selectOption(categories[1]);
+            await fill('Expenses[1].Description', 'Browser labour'); await fill('Expenses[1].Amount', '20');
+            check(await page.locator('#purchase-expenses-total').innerText() === '70.25', 'separate expense total ' + width);
+            check(await page.locator('#document-total').innerText() === '1,000' && await page.locator('#remaining-total').innerText() === '900', 'invoice and remaining debt exclude expenses ' + width);
+            await page.locator('[data-remove-expense]').first().click();
+            check(await page.locator('[name="Expenses[0].Description"]').inputValue() === 'Browser labour' && await page.locator('[name="Expenses[1].Amount"]').count() === 0, 'deleting a row renumbers the remaining expense ' + width);
+            check(await page.locator('#purchase-expenses-total').innerText() === '20', 'deletion updates separate expense total ' + width);
+            await page.locator('[data-remove-expense]').click();
+            check(await page.locator('[data-expense-row]').count() === 0 && await page.locator('#purchase-expenses-total').innerText() === '0', 'all optional expenses can be removed ' + width);
+            await page.locator('#add-purchase-expense').click();
+            await page.locator('[name="Expenses[0].CategoryId"]').selectOption(categories[0]);
+            await fill('Expenses[0].Description', 'Browser saved transport'); await fill('Expenses[0].Amount', '33.75');
+            const formData = await page.locator('#workflow').evaluate(form => Object.fromEntries(new FormData(form)));
+            check(formData['Expenses[0].Amount'] === '33.75' && !Object.keys(formData).some(key => key.includes('Expenses[100]')), 'only actual expense rows submit precise amounts ' + width);
+            check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'incoming expense layout has no page overflow ' + width);
+            await page.screenshot({ path: `.artifacts/purchase-expenses/create-${width}.png`, fullPage: true });
+            await Promise.all([page.waitForURL(/\/Purchases\/Details\/\d+/), page.locator('#workflow button[type="submit"], #workflow .form-footer .btn-primary').click()]);
+            check(await page.locator('body').innerText().then(text => text.includes('Browser saved transport') && text.includes('33.75')), 'browser posting shows linked saved expense ' + width);
+            await go('/Accounts');
+            check(await page.getByRole('heading', { name: 'مصاريف الشهر حسب النوع' }).count() === 1, 'accounts show category breakdown ' + width);
+            check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'accounts category layout has no page overflow ' + width);
+            await page.screenshot({ path: `.artifacts/purchase-expenses/accounts-${width}.png`, fullPage: true });
+            await go('/Expenses?categoryId=' + categories[0]);
+            check(await page.locator('#expense-category').inputValue() === categories[0], 'category filter stays selected ' + width);
+            await page.screenshot({ path: `.artifacts/purchase-expenses/expenses-${width}.png`, fullPage: true });
+        }
+        check(errors.length === 0, 'no browser JavaScript errors: ' + errors.join('; '));
+        console.log(`${checks} purchase expense browser checks passed.`);
+    } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

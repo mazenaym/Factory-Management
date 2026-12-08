@@ -85,8 +85,8 @@ public static class SalesCogsTests
         });
         check(await SnapshotAllocations(db, new[] { id, november, december }) == historical, "later purchase price 99 does not revalue sale COGS or unit snapshots");
         var octoberReport = await reports.Get("Sale", date, date.AddMonths(1).AddDays(-1), 1, itemId: finished.Id);
-        check(octoberReport.Rows.Single()[4] == "2250.00" && octoberReport.Rows.Single()[5] == "1600.000000"
-            && octoberReport.Rows.Single()[6] == "650.000000" && octoberReport.Rows.Single()[7] == "28.89",
+        check(octoberReport.Rows.Single()[4] == 2250m.ToDisplayNumber() && octoberReport.Rows.Single()[5] == 1600m.ToDisplayNumber()
+            && octoberReport.Rows.Single()[6] == 650m.ToDisplayNumber() && octoberReport.Rows.Single()[7] == 28.89m.ToDisplayNumber(),
             "authorized sales report uses persisted COGS and revenue-based margin");
         var allMonths = await reports.Get("Sale", date, date.AddMonths(3).AddDays(-1), 1, itemId: finished.Id);
         check(allMonths.SalesSummary!.Revenue == 3310 && allMonths.SalesSummary.CostOfGoodsSold == 2200 && allMonths.SalesSummary.GrossProfit == 1110,

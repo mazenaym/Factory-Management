@@ -6,7 +6,7 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class PayrollController(ApplicationDbContext db, PayrollService service) : FactoryController
+public class PayrollController(ApplicationDbContext db, PayrollService service, TreasuryService treasury) : FactoryController
 {
     public async Task<IActionResult> Index(int page = 1)
     {
@@ -26,7 +26,8 @@ public class PayrollController(ApplicationDbContext db, PayrollService service) 
 
     public async Task<IActionResult> Details(int id)
     {
-        var payroll = await db.Set<Payroll>().Include(x => x.Lines).ThenInclude(x => x.Worker).SingleOrDefaultAsync(x => x.Id == id);
+        var payroll = await db.Set<Payroll>().Include(x => x.Lines).ThenInclude(x => x.Worker).Include(x => x.PaidFromAccount).SingleOrDefaultAsync(x => x.Id == id);
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         return payroll == null ? NotFound() : View(payroll);
     }
 
@@ -38,9 +39,9 @@ public class PayrollController(ApplicationDbContext db, PayrollService service) 
     }
 
     [HttpPost]
-    public async Task<IActionResult> MarkPaid(int id)
+    public async Task<IActionResult> MarkPaid(int id, int? cashAccountId)
     {
-        await Feedback(() => service.MarkPaid(id));
+        await Feedback(() => service.MarkPaid(id, cashAccountId));
         return RedirectToAction(nameof(Details), new { id });
     }
 

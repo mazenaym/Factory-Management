@@ -6,7 +6,7 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class WorkerAdvancesController(ApplicationDbContext db, WorkerAdvanceService service, ReportService reports) : FactoryController
+public class WorkerAdvancesController(ApplicationDbContext db, WorkerAdvanceService service, ReportService reports, TreasuryService treasury) : FactoryController
 {
     public async Task<IActionResult> Index(DateOnly? from, DateOnly? to, int page = 1)
     {
@@ -36,6 +36,7 @@ public class WorkerAdvancesController(ApplicationDbContext db, WorkerAdvanceServ
     private async Task LoadChoices()
     {
         ViewBag.Workers = await db.Set<Worker>().Where(x => x.IsActive).ToListAsync();
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         await Task.CompletedTask;
     }
 

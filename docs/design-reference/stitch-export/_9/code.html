@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","on-tertiary-fixed":"#251a00","primary-fixed":"#d8e9b4","on-error":"#ffffff","secondary-fixed":"#dbe6d4","surface-dim":"#d1ddd0","surface-container-high":"#dfecde","on-primary-container":"#c2d29f","secondary-fixed-dim":"#bfcab9","on-surface":"#131e16","on-surface-variant":"#45483e","outline-variant":"#c6c8ba","on-secondary-fixed-variant":"#40493d","on-primary-fixed":"#141f00","surface-container":"#e5f1e4","inverse-primary":"#bdcd9a","secondary":"#576153","tertiary-container":"#6c520b","on-tertiary-fixed-variant":"#5b4300","on-primary-fixed-variant":"#3e4b24","tertiary-fixed-dim":"#e6c272","secondary-container":"#dbe6d4","primary-container":"#4d5b32","surface-tint":"#55633a","on-secondary-container":"#5d6759","surface-container-low":"#eaf7e9","on-tertiary":"#ffffff","primary-fixed-dim":"#bdcd9a","on-secondary":"#ffffff","primary":"#36431d","on-background":"#131e16","surface":"#f0fdef","tertiary":"#513b00","outline":"#76786d","error":"#ba1a1a","inverse-surface":"#28332a","surface-container-lowest":"#ffffff","background":"#f0fdef","tertiary-fixed":"#ffdf9b","error-container":"#ffdad6","surface-variant":"#d9e6d8","surface-bright":"#f0fdef","surface-container-highest":"#d9e6d8","on-error-container":"#93000a","on-tertiary-container":"#ebc777","inverse-on-surface":"#e7f4e6","on-secondary-fixed":"#151e13"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-md":"0.75rem","margin":"1.5rem","space-lg":"1rem","space-xl":"1.5rem","margin-mobile":"0.75rem","space-xs":"0.25rem","gutter-mobile":"0.5rem","space-sm":"0.5rem","gutter":"1rem"},"fontFamily":{"label-sm":["Cairo"],"body-lg":["Cairo"],"body-sm":["Cairo"],"body-md":["Cairo"],"label-md":["Cairo"],"headline-md":["Cairo"],"tabular-sm":["Cairo"],"tabular-md":["Cairo"],"title-md":["Cairo"],"headline-lg-mobile":["Cairo"],"title-sm":["Cairo"],"headline-lg":["Cairo"],"headline-sm":["Cairo"]},"fontSize":{"label-sm":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.02em","fontWeight":"700"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"label-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"600"}],"headline-md":["1.5rem",{"lineHeight":"2rem","fontWeight":"700"}],"tabular-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"500"}],"tabular-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"600"}],"title-md":["1.125rem",{"lineHeight":"1.5rem","fontWeight":"600"}],"headline-lg-mobile":["1.5rem",{"lineHeight":"2rem","fontWeight":"700"}],"title-sm":["1rem",{"lineHeight":"1.5rem","fontWeight":"600"}],"headline-lg":["2rem",{"lineHeight":"2.5rem","fontWeight":"700"}],"headline-sm":["1.25rem",{"lineHeight":"1.75rem","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container"><aside class="fixed right-0 top-0 h-full w-64 bg-surface-container-low border-l border-outline-variant z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-lg border-b border-outline-variant flex items-center justify-between bg-surface-container"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary font-bold text-2xl">precision_manufacturing</span><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface leading-tight">سجل التصنيع</span><span class="font-label-sm text-label-sm text-outline tracking-wider">نظام التحكم والتشغيل</span></div></div><span class="px-space-xs py-0.5 rounded-DEFAULT bg-primary-fixed text-on-primary-fixed font-tabular-sm text-tabular-sm">V2.4</span></div><div class="px-space-md py-space-sm"><div class="px-space-sm py-space-xs text-outline font-label-sm text-label-sm uppercase tracking-wider">سجلات الإنتاج والمالية</div></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-label-md shadow-none rounded-lg"><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-yawm" href="#"><span class="material-symbols-outlined text-xl">today</span><span>اليوم</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-warid" href="#"><span class="material-symbols-outlined text-xl">move_to_inbox</span><span>الوارد</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-tashgheel" href="#"><span class="material-symbols-outlined text-xl">settings_suggest</span><span>التشغيل</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-makhzoon" href="#"><span class="material-symbols-outlined text-xl">inventory_2</span><span>المخزون</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-sader" href="#"><span class="material-symbols-outlined text-xl">outbox</span><span>الصادر</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-hisabat" href="#"><span class="material-symbols-outlined text-xl">account_balance_wallet</span><span>الحسابات</span></a><a class="flex items-center gap-space-md px-space-md py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="al-ummal-wal-ujoor" href="#"><span class="material-symbols-outlined text-xl">engineering</span><span>العمال والأجور</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-2 transition-colors bg-primary text-on-primary font-label-md shadow-none rounded-lg" data-path="al-taqareer" href="#"><span class="material-symbols-outlined text-xl">analytics</span><span>التقارير</span></a></nav></div><div class="p-space-md border-t border-outline-variant bg-surface-container-low"><div class="p-space-sm rounded-lg border border-outline-variant bg-surface-container-lowest flex items-center justify-between"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">حالة المزامنة الأرشيفية</span><span class="font-tabular-sm text-tabular-sm text-primary font-bold">متصل ومحدث 100%</span></div><span class="material-symbols-outlined text-primary text-lg">cloud_done</span></div></div></aside><div class="pr-64"><header class="fixed top-0 right-64 left-0 h-16 bg-surface-container-lowest border-b border-outline-variant z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute right-2.5 text-outline text-lg pointer-events-none">search</span><input class="w-72 h-8 pr-9 pl-3 rounded-lg border border-outline-variant bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary" placeholder="بحث برقم القيد، المادة، أو أمر الشغل..." type="search"/><kbd class="absolute left-2 px-1.5 py-0.5 rounded-DEFAULT border border-outline-variant bg-surface-container font-tabular-sm text-tabular-sm text-outline">/</kbd></div><div class="h-6 w-px bg-outline-variant"></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-2.5 py-1 rounded-DEFAULT border border-outline-variant bg-surface-container-low"><span class="material-symbols-outlined text-primary text-base">speed</span><span class="font-label-sm text-label-sm text-on-surface-variant">كفاءة الخط:</span><span class="font-tabular-sm text-tabular-sm text-primary font-bold">94.8%</span></div><div class="flex items-center gap-space-xs px-2.5 py-1 rounded-DEFAULT border border-outline-variant bg-surface-container-low"><span class="material-symbols-outlined text-tertiary text-base">schedule</span><span class="font-label-sm text-label-sm text-on-surface-variant">الوردية:</span><span class="font-tabular-sm text-tabular-sm text-on-surface font-bold">#02 (مسائية)</span></div></div></div><div class="flex items-center gap-space-md"><button aria-label="التنبيهات" class="relative p-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1 left-1 w-2 h-2 rounded-full bg-error"></span></button><div class="h-6 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm pl-2"><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">مدير المصنع - خفر أ</span><span class="font-label-sm text-label-sm text-outline">صلاحية كاملة (مشرف أول)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-16 w-full px-space-lg py-space-md bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Industrial Metadata Ribbon / Shift & System Strip -->
+<div class="w-full bg-surface-container-high px-space-md py-1 border-b border-outline-variant flex items-center justify-between text-body-sm font-body-sm mb-space-md">
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-base">verified</span>
+<span>دفتر أستاذ المصروفات الصناعية المعياري</span>
+</span>
+<span class="text-outline">/</span>
+<span class="font-tabular-sm text-tabular-sm text-on-surface-variant">كود النموذج: RPT-S50-EXPENSE</span>
+<span class="text-outline">/</span>
+<span class="font-tabular-sm text-tabular-sm text-on-surface-variant">دقة التدقيق المالي: حركة بحركة (Non-cumulative)</span>
+</div>
+<div class="flex items-center gap-space-sm text-outline font-tabular-sm text-tabular-sm">
+<span class="material-symbols-outlined text-sm">print_disabled</span>
+<span>محكوم بضوابط المعاينة: 50 سجلاً للصفحة</span>
+</div>
+</div>
+<!-- Header & Navigation Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-md pb-space-sm border-b border-outline-variant">
+<div class="flex flex-col gap-1">
+<nav aria-label="مسار التصفح" class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span>التقارير</span>
+<span class="material-symbols-outlined text-xs">arrow_back_ios</span>
+<span class="text-on-surface">دفتر الأستاذ والمصروفات العامة</span>
+</nav>
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">التقارير · المصروفات</h1>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container-highest border border-outline-variant font-tabular-sm text-tabular-sm text-on-surface-variant">
+          الفترة: 2026-10-01 — 2026-10-09
+        </span>
+</div>
+</div>
+<!-- Secondary Link Button (neutral outline styling) -->
+<a class="inline-flex items-center justify-center gap-2 h-9 px-space-md rounded-DEFAULT border border-outline bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1" href="/Reports/Profitability">
+<span class="material-symbols-outlined text-lg text-primary">monitoring</span>
+<span>ربحية الشغل والأصناف والدفعات · فرق الأسعار · قيمة المخزون · مصاريف المصنع</span>
+<span class="material-symbols-outlined text-sm">arrow_left</span>
+</a>
+</div>
+<!-- Multi-tiered Filtering Ledger Toolbar (S50 Engine) -->
+<form class="w-full bg-surface-container-lowest rounded-lg border border-outline mb-space-md overflow-hidden" id="ledgerFilterForm" method="GET">
+<!-- Primary Filter Engine Ribbon -->
+<div class="p-space-md bg-surface-container-low border-b border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-end">
+<!-- 1. Mode Chooser (14 system report modes) -->
+<div class="md:col-span-3 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1" for="reportType">
+<span class="material-symbols-outlined text-sm text-primary">view_list</span>
+<span>نمط التقرير وسجل المحاسبة (الوضع الحالي)</span>
+</label>
+<div class="relative">
+<select class="w-full h-8 pr-2.5 pl-8 rounded-DEFAULT border border-outline bg-surface-container-lowest font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1 appearance-none" id="reportType" name="type">
+<option selected="" value="Expense">المصروفات (Expense) — النشط</option>
+<option value="Inventory">المخزون (Inventory)</option>
+<option value="Purchase">الوارد (Purchase)</option>
+<option value="Sale">الصادر (Sale)</option>
+<option value="Sorting">الفرز (Sorting)</option>
+<option value="Production">التشغيل (Production)</option>
+<option value="Waste">الهوالك (Waste)</option>
+<option value="Balances">الأرصدة (Balances)</option>
+<option value="Payroll">الأجور (Payroll)</option>
+<option value="Cheque">الشيكات (Cheque)</option>
+<option value="Association">الجمعيات (Association)</option>
+<option value="Prices">متوسطات الأسعار (Prices)</option>
+<option value="Attendance">الحضور (Attendance)</option>
+<option value="Advance">السلف (Advance)</option>
+</select>
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- 2. Effective Filters for Expense -->
+<div class="md:col-span-2 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="fromDate">من تاريخ (قيد الفعالية)</label>
+<input class="w-full h-8 px-2 rounded-DEFAULT border border-outline bg-surface-container-lowest font-tabular-md text-tabular-md text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1" id="fromDate" name="from" type="date" value="2026-10-01"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="toDate">إلى تاريخ</label>
+<input class="w-full h-8 px-2 rounded-DEFAULT border border-outline bg-surface-container-lowest font-tabular-md text-tabular-md text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1" id="toDate" name="to" type="date" value="2026-10-09"/>
+</div>
+<div class="md:col-span-2 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="categoryId">تصنيف المصروف</label>
+<div class="relative">
+<select class="w-full h-8 pr-2 pl-7 rounded-DEFAULT border border-outline bg-surface-container-lowest font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1 appearance-none" id="categoryId" name="categoryId">
+<option selected="" value="maintenance">صيانة وقطع غيار</option>
+<option value="energy">كهرباء ووقود</option>
+<option value="buffet">بوفيه ونظافة</option>
+<option value="freight">نقل وموازين</option>
+<option value="workshop">مستلزمات ورشة</option>
+<option value="general">عمومية وإدارية</option>
+<option value="all">كافة التصنيفات</option>
+</select>
+<span class="material-symbols-outlined absolute left-1.5 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-3 flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="searchQuery">بحث بالشرح أو البيان (q)</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-2 text-outline text-base pointer-events-none">search</span>
+<input class="w-full h-8 pr-8 pl-2 rounded-DEFAULT border border-outline bg-surface-container-lowest font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary focus:ring-offset-1" id="searchQuery" name="q" placeholder="بيان القيد أو رقم الإيصال..." type="text" value="سولار ومحروقات"/>
+</div>
+</div>
+</div>
+<!-- Action Button Belt -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mt-space-md pt-space-sm border-t border-outline-variant">
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+<span>4 معايير تصفية نشطة للمصروفات</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-space-md rounded-DEFAULT bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors flex items-center gap-1.5 border border-primary-container" type="submit">
+<span class="material-symbols-outlined text-base">refresh</span>
+<span>عرض التقرير</span>
+</button>
+<button class="h-8 px-space-md rounded-DEFAULT border border-outline bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-1.5" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-base">print</span>
+<span>طباعة الصفحة الحالية</span>
+</button>
+<a class="h-8 px-space-md rounded-DEFAULT border border-outline bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-1.5" href="/Inventory">
+<span class="material-symbols-outlined text-base">fact_check</span>
+<span>تتبع الدفعات والمخزون</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Collapsible Disclosure: Retained Non-affecting Parameters (Auditing Policy) -->
+<details class="group bg-surface-container-lowest text-on-surface transition-all">
+<summary class="flex items-center justify-between px-space-md py-2 cursor-pointer hover:bg-surface-container-high border-t border-outline-variant select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-base text-tertiary group-open:rotate-180 transition-transform">tune</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">مرشحات عامة لا تؤثر في تقرير المصروفات (4 مرشحات)</span>
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-surface-container-highest text-outline font-tabular-sm text-tabular-sm">معايير احتفاظ دفتري</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5">
+<span class="group-open:hidden">عرض الحقول المتبقية</span>
+<span class="hidden group-open:inline">إخفاء</span>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</span>
+</summary>
+<div class="p-space-md border-t border-outline-variant bg-surface-container-low/60">
+<!-- Explanatory note -->
+<div class="flex items-start gap-2 p-2 mb-space-sm rounded-DEFAULT bg-surface-container border border-outline-variant text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-base text-tertiary mt-0.5">info</span>
+<div>
+<strong class="font-bold text-on-surface">ملاحظة تدقيق:</strong> الحقول التالية (الصنف، المورد/العميل، العامل، الحالة) تظل مفعلة ويتم إرسالها بالطلب، لكنها لا تؤثر حسابياً في نتائج تقرير المصروفات بموجب قواعد النظام، بل تُحفظ لأغراض التتبع وسياق التنقل بين الأقسام.
+          </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline" for="itemId">الصنف المرتبط (itemId)</label>
+<div class="relative">
+<select class="w-full h-8 pr-2 pl-7 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-outline appearance-none" id="itemId" name="itemId">
+<option selected="" value="hdpe-white">كسر أبيض عالي الكثافة (HDPE)</option>
+<option value="pp-black">بولي بروبيلين أسود محقون</option>
+<option value="pet-clear">مجروش PET شفاف نخب أول</option>
+</select>
+<span class="material-symbols-outlined absolute left-1.5 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline" for="partyId">الجهة / المورد / العميل (partyId)</label>
+<div class="relative">
+<select class="w-full h-8 pr-2 pl-7 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-outline appearance-none" id="partyId" name="partyId">
+<option selected="" value="al-noor">شركة النور لتوريد الخامات</option>
+<option value="modern-chem">الكيماويات الحديثة المتحدة</option>
+<option value="all">كافة الأطراف</option>
+</select>
+<span class="material-symbols-outlined absolute left-1.5 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline" for="workerId">العامل المسؤول (workerId)</label>
+<div class="relative">
+<select class="w-full h-8 pr-2 pl-7 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-outline appearance-none" id="workerId" name="workerId">
+<option selected="" value="all">كافة العمال</option>
+<option value="w101">محمود البدري (فني صيانة)</option>
+<option value="w108">شعبان عبد العال (مشغل خط)</option>
+</select>
+<span class="material-symbols-outlined absolute left-1.5 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline" for="status">حالة التشغيل العامة (status)</label>
+<div class="relative">
+<select class="w-full h-8 pr-2 pl-7 rounded-DEFAULT border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-outline appearance-none" id="status" name="status">
+<option selected="" value="all">الكل</option>
+<option value="posted">مرحل دفترياً</option>
+<option value="pending">معلق للمراجعة</option>
+</select>
+<span class="material-symbols-outlined absolute left-1.5 top-1.5 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</details>
+</form>
+<!-- Scope & Policy Notice Box -->
+<div class="w-full p-space-md mb-space-md rounded-DEFAULT bg-surface-container border border-outline flex items-start gap-space-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl flex-shrink-0 mt-0.5">policy</span>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md font-bold text-primary">نطاق العرض والتوثيق المعتمد</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        يعرض التقرير حركات المصروفات الأصلية وحركات التصحيح المالي (العكس) السالبة بتاريخ حدوث كل حركة بشكل منفصل. التاريخ المحدد يمثل تاريخ واقعة القيد وليس تاريخ إغلاق الحسابات. الطباعة تشمل الصفحة الحالية فقط (حتى 50 قيداً). لا يوجد إجمالي تراكمي مصطنع حفاظاً على الأثر الدفتري ومطابقة التسويات الميدانية.
+      </p>
+</div>
+</div>
+<!-- Scan Ledger Table Container -->
+<div class="w-full bg-surface-container-lowest rounded-lg border border-outline overflow-hidden mb-space-md">
+<!-- Ledger Top Metadata Counter Strip -->
+<div class="h-8 px-space-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>سجل قيود المصروفات الفعلية</span>
+<span class="text-outline">|</span>
+<span class="text-primary font-bold">4 قيود معروضة بالصفحة</span>
+</div>
+<div class="flex items-center gap-space-sm font-tabular-sm text-tabular-sm">
+<span>صافي الحركات المعروضة:</span>
+<span class="font-bold text-on-surface font-tabular-md">+770.00 ج.م</span>
+<span class="text-outline">(شامل العكس التصحيحي)</span>
+</div>
+</div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-right border-collapse min-w-[1000px]">
+<thead>
+<tr class="bg-surface-container h-8 border-b border-outline text-on-surface-variant font-label-sm text-label-sm">
+<th class="px-space-md py-1 font-bold w-28">تاريخ الحركة</th>
+<th class="px-space-md py-1 font-bold w-36">التصنيف</th>
+<th class="px-space-md py-1 font-bold">البيان والشرح الدفتري</th>
+<th class="px-space-md py-1 font-bold text-left w-40">القيمة الموقعة (ج.م)</th>
+<th class="px-space-md py-1 font-bold w-36">نوع القيد</th>
+<th class="px-space-md py-1 font-bold w-48">المعالجة المحاسبية</th>
+<th class="px-space-md py-1 font-bold w-36">حالة التخصيص</th>
+<th class="px-space-md py-1 font-bold text-left w-28">الإجراء</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant">
+<!-- ROW 1: Original Expense (EXP-2026-0891) -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-space-md py-2 font-tabular-md text-tabular-md text-on-surface align-top whitespace-nowrap">
+              2026-10-03
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-DEFAULT border border-primary text-primary font-label-sm text-label-sm">
+                صيانة وقطع غيار
+              </span>
+</td>
+<td class="px-space-md py-2 align-top">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">شراء طلمبة هيدروليك لخرازة البوليمر رقم 2</span>
+<span class="text-outline font-body-sm text-body-sm">استبدال طوارئ لخط السحب الرئيسي للماكينة</span>
+</div>
+</td>
+<td class="px-space-md py-2 text-left font-tabular-md text-tabular-md font-bold text-on-surface align-top whitespace-nowrap">
+              +1,200.00 ج.م
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span>قيد أصلي</span>
+</span>
+</td>
+<td class="px-space-md py-2 font-body-sm text-body-sm text-on-surface-variant align-top">
+              مصروف تشغيل مباشر (Direct Operation Cost)
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-1.5 py-0.5 rounded-DEFAULT border border-primary bg-transparent text-primary font-label-sm text-label-sm">
+                مخصص للتشغيل
+              </span>
+</td>
+<td class="px-space-md py-2 text-left align-top whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline" href="/Expenses/Details/1042">
+<span>عرض التفاصيل</span>
+<span class="material-symbols-outlined text-sm">arrow_left</span>
+</a>
+</td>
+</tr>
+<!-- ROW 1 SUB-ROW: Expanded Primary Evidence (all 7 secondary fields) -->
+<tr class="bg-surface-container-low/80">
+<td class="p-0" colspan="8">
+<div class="px-space-md py-2 border-r-2 border-primary mr-space-md my-1 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<div class="flex items-center justify-between pb-1 mb-1.5 border-b border-outline-variant">
+<span class="font-label-sm text-label-sm text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">link</span>
+<span>المستندات الدالة والربط العملياتي (سند أصلي #EXP-2026-0891)</span>
+</span>
+<span class="font-tabular-sm text-tabular-sm text-outline">7 حقول إثبات مالي موثقة دفترياً</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-space-sm text-body-sm">
+<!-- 1. رقم السند / المرجع -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">رقم السند / المرجع</span>
+<span class="font-tabular-md text-tabular-md font-bold text-on-surface">EXP-2026-0891</span>
+</div>
+<!-- 2. ملاحظات الفاتورة -->
+<div class="flex flex-col lg:col-span-1">
+<span class="text-outline font-label-sm text-label-sm">ملاحظات الفاتورة</span>
+<span class="text-on-surface truncate" title="فاتورة ضريبية رقم 9821 - شركة الهيدروليك المتحدة">ف.ض 9821 - الهيدروليك المتحدة</span>
+</div>
+<!-- 3. سبب القيد -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">سبب القيد</span>
+<span class="text-on-surface truncate" title="استبدال طلمبة تالفة أثناء وردية الصباح">استبدال طلمبة أثناء الوردية</span>
+</div>
+<!-- 4. المنشئ / المستخدم -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">المنشئ / المستخدم</span>
+<span class="text-on-surface">عادل سامي (مشرف الصيانة)</span>
+</div>
+<!-- 5. التوقيت (UTC) -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">التوقيت (UTC)</span>
+<span class="font-tabular-sm text-tabular-sm text-on-surface-variant">2026-10-03 08:45:12</span>
+</div>
+<!-- 6. العملية المرتبطة -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">العملية المرتبطة</span>
+<span class="font-label-sm text-label-sm text-on-surface">تشغيل خرازة 2 (Op #340)</span>
+</div>
+<!-- 7. كود الدفعة المرتبطة -->
+<div class="flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">كود الدفعة</span>
+<span class="font-tabular-sm text-tabular-sm text-primary font-bold">LOT-2026-002</span>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 2: Financial Reversal / Correction (Paired with Row 1) -->
+<tr class="hover:bg-surface-container-low transition-colors bg-error-container/20">
+<td class="px-space-md py-2 font-tabular-md text-tabular-md text-on-surface align-top whitespace-nowrap">
+              2026-10-09
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-DEFAULT border border-primary text-primary font-label-sm text-label-sm">
+                صيانة وقطع غيار
+              </span>
+</td>
+<td class="px-space-md py-2 align-top">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded-DEFAULT border border-error text-error font-label-sm text-label-sm font-bold">
+                    عكس مالي
+                  </span>
+<span class="font-label-md text-label-md text-on-surface font-bold">
+                    عكس قيد: شراء طلمبة هيدروليك لخرازة رقم 2 (إلغاء وتصحيح استحقاق)
+                  </span>
+</div>
+<span class="text-outline font-body-sm text-body-sm">
+                  تصحيح مالي استدراكي مرتبط بالسند EXP-2026-0891
+                </span>
+</div>
+</td>
+<td class="px-space-md py-2 text-left font-tabular-md text-tabular-md font-bold text-error align-top whitespace-nowrap">
+              −1,200.00 ج.م
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-error">
+<span class="material-symbols-outlined text-sm">undo</span>
+<span>عكس مالي تصحيحي</span>
+</span>
+</td>
+<td class="px-space-md py-2 font-body-sm text-body-sm text-on-surface-variant align-top">
+              تسوية عكسية للمصروف المباشر (Direct Cost Offset)
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-1.5 py-0.5 rounded-DEFAULT border border-outline text-outline font-label-sm text-label-sm">
+                ملغي ومصحح
+              </span>
+</td>
+<td class="px-space-md py-2 text-left align-top whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline" href="/Expenses/Details/1049">
+<span>عرض التفاصيل</span>
+<span class="material-symbols-outlined text-sm">arrow_left</span>
+</a>
+</td>
+</tr>
+<!-- ROW 2 SUB-ROW: Evidence details for Reversal -->
+<tr class="bg-surface-container-low/40">
+<td class="p-0" colspan="8">
+<div class="px-space-md py-1.5 border-r-2 border-error mr-space-md my-1 bg-surface-container-lowest rounded-DEFAULT border border-outline-variant">
+<div class="flex flex-wrap items-center gap-space-lg text-body-sm font-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="text-outline font-label-sm text-label-sm">المرجع التصحيحي:</span>
+<span class="font-tabular-sm text-tabular-sm font-bold text-on-surface">EXP-REV-2026-012</span>
+</div>
+<div class="flex items-center gap-1.5 flex-1 min-w-[280px]">
+<span class="text-outline font-label-sm text-label-sm">سبب العكس:</span>
+<span class="text-on-surface">خطأ في احتساب مركز التكلفة، تم توريد الطلمبة كضمان صيانة معتمد دون صرف نقدي</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-outline font-label-sm text-label-sm">المنشئ والاعتماد:</span>
+<span class="text-on-surface">مدير المصنع (خفر أ)</span>
+<span class="font-tabular-sm text-tabular-sm text-outline">· 2026-10-09 11:20:00 UTC</span>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW 3: Another Original Expense (Fuel / Energy) -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-space-md py-2 font-tabular-md text-tabular-md text-on-surface align-top whitespace-nowrap">
+              2026-10-05
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-DEFAULT border border-tertiary text-tertiary font-label-sm text-label-sm">
+                كهرباء ووقود
+              </span>
+</td>
+<td class="px-space-md py-2 align-top">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">توريد 400 لتر سولار لتشغيل المولد الرئيسي</span>
+<span class="text-outline font-body-sm text-body-sm">إذن صرف وقود مخزن طوارئ المحطة - قيد رقم #1045</span>
+</div>
+</td>
+<td class="px-space-md py-2 text-left font-tabular-md text-tabular-md font-bold text-on-surface align-top whitespace-nowrap">
+              +350.00 ج.م
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span>قيد أصلي</span>
+</span>
+</td>
+<td class="px-space-md py-2 font-body-sm text-body-sm text-on-surface-variant align-top">
+              وقود وقوى محركة (Direct Utility)
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-1.5 py-0.5 rounded-DEFAULT border border-primary bg-transparent text-primary font-label-sm text-label-sm">
+                محمل على ورديات الأسبوع
+              </span>
+</td>
+<td class="px-space-md py-2 text-left align-top whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline" href="/Expenses/Details/1045">
+<span>عرض التفاصيل</span>
+<span class="material-symbols-outlined text-sm">arrow_left</span>
+</a>
+</td>
+</tr>
+<!-- ROW 4: General overhead expense (Office & Admin) -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-space-md py-2 font-tabular-md text-tabular-md text-on-surface align-top whitespace-nowrap">
+              2026-10-08
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-2 py-0.5 rounded-DEFAULT border border-secondary text-secondary font-label-sm text-label-sm">
+                عمومية وإدارية
+              </span>
+</td>
+<td class="px-space-md py-2 align-top">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface font-bold">مستلزمات مكتبية ودفاتر قبانة مطبوعة</span>
+<span class="text-outline font-body-sm text-body-sm">دفاتر قبانة الوزن، أختام مراقبة الجودة، ونماذج ترحيل</span>
+</div>
+</td>
+<td class="px-space-md py-2 text-left font-tabular-md text-tabular-md font-bold text-on-surface align-top whitespace-nowrap">
+              +420.00 ج.م
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+<span>قيد أصلي</span>
+</span>
+</td>
+<td class="px-space-md py-2 font-body-sm text-body-sm text-on-surface-variant align-top">
+              مصاريف عمومية وإدارية (Overhead)
+            </td>
+<td class="px-space-md py-2 align-top whitespace-nowrap">
+<span class="px-1.5 py-0.5 rounded-DEFAULT border border-outline text-outline font-label-sm text-label-sm">
+                غير محمل على الدفعات
+              </span>
+</td>
+<td class="px-space-md py-2 text-left align-top whitespace-nowrap">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline" href="/Expenses/Details/1047">
+<span>عرض التفاصيل</span>
+<span class="material-symbols-outlined text-sm">arrow_left</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Balance Ledger Footer (Zero artificial accumulation note + precise totals) -->
+<div class="p-space-md bg-surface-container-low border-t border-outline flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span>إجمالي المقيد أصلياً: <strong class="font-tabular-md text-tabular-md text-on-surface">+1,970.00 ج.م</strong></span>
+</div>
+<span class="text-outline">/</span>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span>إجمالي العكس الدفتري: <strong class="font-tabular-md text-tabular-md text-error">−1,200.00 ج.م</strong></span>
+</div>
+<span class="text-outline">/</span>
+<div>
+<span>الأثر الصافي الحالي: <strong class="font-tabular-md text-tabular-md text-primary font-bold">+770.00 ج.م</strong></span>
+</div>
+</div>
+<div class="text-outline font-label-sm text-label-sm">
+        قاعدة الأثر الفردي: لا يتم احتساب فوائض مرحلية تراكمية منعاً للازدواج الحسابي.
+      </div>
+</div>
+</div>
+<!-- Pagination Footer System (S50 Rules) -->
+<div class="w-full bg-surface-container-lowest rounded-lg border border-outline p-space-md flex flex-col gap-space-sm mb-space-xl">
+<div class="flex items-center justify-between">
+<!-- Left: Previous Button (Disabled on Page 1) -->
+<div>
+<button class="h-8 px-space-md rounded-DEFAULT border border-outline-variant bg-surface-container-low text-outline font-label-md text-label-md flex items-center gap-1 cursor-not-allowed opacity-60" disabled="" type="button">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span>السابق</span>
+</button>
+</div>
+<!-- Center: Current Page Notice -->
+<div class="flex items-center gap-space-sm font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">auto_stories</span>
+<span>عرض صفحة 1 (النتائج حتى 50 قيداً)</span>
+</div>
+<!-- Right: Next Button (Active GET link to page 2 preserving query parameters) -->
+<div>
+<a class="h-8 px-space-md rounded-DEFAULT border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center gap-1 transition-colors" href="?type=Expense&amp;from=2026-10-01&amp;to=2026-10-09&amp;categoryId=maintenance&amp;q=%D8%B3%D9%88%D9%84%D8%A7%D8%B1+%D9%88%D9%85%D8%AD%D8%B1%D9%88%D9%82%D8%A7%D8%AA&amp;itemId=hdpe-white&amp;partyId=al-noor&amp;workerId=all&amp;status=all&amp;page=2">
+<span>التالي</span>
+<span class="material-symbols-outlined text-base">chevron_left</span>
+</a>
+</div>
+</div>
+<!-- Auditing Notice on Ledger Pagination -->
+<div class="pt-2 border-t border-outline-variant flex items-center justify-center text-outline font-label-sm text-label-sm gap-1">
+<span class="material-symbols-outlined text-xs">info</span>
+<span>نظام الترحيل الدفتري: يتم جلب 50 قيداً للصفحة الواحدة. زر التالي يتبع ترقيم السجلات الفعلي.</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple ledger keyboard shortcut helper & dynamic mode switcher support
+  document.addEventListener('DOMContentLoaded', function () {
+    const reportTypeSelect = document.getElementById('reportType');
+    if (reportTypeSelect) {
+      reportTypeSelect.addEventListener('change', function (e) {
+        if (e.target.value !== 'Expense') {
+          // In a live system, this submits or redirects to the appropriate report view
+          console.info('Switching Ledger Mode to: ' + e.target.value);
+        }
+      });
+    }
+  });
+</script></main></div></body></html>

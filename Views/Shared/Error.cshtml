@@ -1,5 +1,8 @@
 @model ErrorViewModel
 @{ ViewData["Title"] = "تعذر إكمال الطلب"; }
-<section class="panel empty-state"><span class="stat-icon tone-amber"><partial name="_Icon" model='@("alert")'/></span><h1>تعذر إكمال الطلب</h1><p>حدث خطأ أثناء تنفيذ الطلب. ارجع للسجل وتأكد من حالة العملية قبل إعادة المحاولة.</p>
+<section class="ledger-page ledger-feedback" data-screen="Shared/Error">
+<section class="panel empty-state ledger-recovery"><span class="stat-icon tone-amber"><partial name="_Icon" model='@("alert")'/></span><h1>تعذر إكمال الطلب</h1><p>حدث خطأ أثناء تنفيذ الطلب. ارجع للسجل وتأكد من حالة العملية قبل إعادة المحاولة.</p>
 @if(Model.ShowRequestId){<p>رقم المتابعة: <code dir="ltr">@Model.RequestId</code></p>}
 <a class="btn btn-primary" href="/">العودة للرئيسية</a></section>
+
+</section>

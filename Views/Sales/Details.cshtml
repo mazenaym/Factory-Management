@@ -1,6 +1,9 @@
 @model MaterialDocument
 @{ViewData["Title"]=Model.Number;}
-<div class="page-heading"><div><h1>المبيعات · @Model.Number</h1></div><a asp-controller="Sales" asp-action="Index" class="btn btn-outline-primary">الرجوع لصفحة الصادر</a></div><div class="panel"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p><p>@Model.Notes</p><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p>@if(Model.Status==DocumentStatus.Cancelled){<p>سبب الإلغاء: @Model.CancellationReason</p>}</div>
+<section class="ledger-page ledger-record" data-screen="Sales/Details">
+<div class="page-heading"><div><h1>المبيعات · @Model.Number</h1></div><a asp-controller="Sales" asp-action="Index" class="btn btn-outline-primary">الرجوع لصفحة الصادر</a></div>
+<partial name="_ScreenContext" model='@(new string[]{"سجل الصادر","الصادر يسحب من رصيد المادة تلقائيًا. تكلفة البيع التاريخية تبقى محفوظة."})'/>
+<div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
 @{var payments=(List<PartyPayment>)ViewBag.Payments;}
 @if(Model.Status==DocumentStatus.Cancelled){<p class="notice">البيع ملغى. الأرقام التالية تحفظ إيراده وتكلفته الأصلية للتدقيق؛ يُستبعد من تقرير المبيعات الحالي.</p>}
 <partial name="_SaleCostSummary" model="(SaleCostSummaryViewModel)ViewBag.CostSummary"/>
@@ -15,3 +18,5 @@
 <h2>سجل السداد</h2><div class="panel">@foreach(var p in payments){<p>@p.Date · @p.Amount.ToDisplayNumber() · @Labels.Name(p.Method) · @(p.Cancelled?"ملغى":"مسجل")</p>}@if(Model.Status==DocumentStatus.Finalized){<a class="btn btn-primary" href="/Payments/Pay?partyId=@Model.PartyId&documentId=@Model.Id">تسجيل سداد / تحصيل</a>}</div>
 <partial name="_DocumentCancellation" model="Model"/>
 
+
+</section>

@@ -6,12 +6,13 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class PaymentsController(ApplicationDbContext db, LedgerService ledger) : FactoryController
+public class PaymentsController(ApplicationDbContext db, LedgerService ledger, TreasuryService treasury) : FactoryController
 {
     public async Task<IActionResult> Pay(int partyId = 0, int? documentId = null)
     {
         ViewBag.Parties = await db.Parties.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
         ViewBag.Party = await db.Parties.FindAsync(partyId);
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         return View(new RecordPaymentViewModel { PartyId = partyId, DocumentId = documentId });
     }
 
@@ -22,6 +23,7 @@ public class PaymentsController(ApplicationDbContext db, LedgerService ledger) :
             return Redirect(DocumentLinks.Party(await db.Parties.SingleAsync(x => x.Id == f.PartyId)));
         ViewBag.Parties = await db.Parties.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
         ViewBag.Party = await db.Parties.FindAsync(f.PartyId);
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         return View(f);
     }
 

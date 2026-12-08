@@ -13,6 +13,8 @@ public class RecordPaymentViewModel
     [Range(0.01, 999999999, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")]
     public decimal Amount { get; set; }
     public PaymentMethod Method { get; set; }
+    // Treasury account; empty = default account of the method type.
+    public int? CashAccountId { get; set; }
     public string Reference { get; set; } = "";
     public string Notes { get; set; } = "";
 }

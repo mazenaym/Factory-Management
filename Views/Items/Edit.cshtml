@@ -1,17 +1,23 @@
 @model EditItemViewModel
-@{ViewData["Title"]="إضافة / تعديل المواد";}
-<div class="page-heading"><div><h1>إضافة / تعديل المواد</h1></div></div>
-<form method="post" class="panel">
+@{ViewData["Title"]=Model.Id==0?"إضافة مادة":"تعديل المادة";}
+<section class="ledger-page ledger-entry" data-screen="Items/Edit">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"دليل المواد","الأصناف ومراحلها مرجع للوارد والتشغيل والبيع. الأرشفة تحفظ السجل السابق."})'/>
+
+<form method="post" class="panel ledger-entry-form">
 <div asp-validation-summary="All"></div>
 <input asp-for="Id" type="hidden"/><input asp-for="OriginalRowVersion" type="hidden"/>
-<label asp-for="Name">الاسم</label>
-<input asp-for="Name" type="text" class="form-control" required/>
-<label asp-for="Code">الكود</label>
-<input asp-for="Code" type="text" class="form-control" required/>
-<label asp-for="Category">الفئة</label>
-<input asp-for="Category" type="text" class="form-control" />
-<label>المرحلة</label><select asp-for="Stage" class="form-select">@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s">@Labels.Name(s)</option>}</select><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<h2 class="ledger-group-title">هوية المادة</h2>
+<div class="ledger-field"><label asp-for="Name">الاسم</label>
+<input asp-for="Name" type="text" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="Code">الكود</label>
+<input asp-for="Code" type="text" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="Category">الفئة</label>
+<input asp-for="Category" type="text" class="form-control" /></div>
+<h2 class="ledger-group-title">المرحلة والملاحظات</h2><div class="ledger-field"><label>المرحلة</label><select asp-for="Stage" class="form-select">@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s">@Labels.Name(s)</option>}</select></div><div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div>
 <label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
 @if(Model.Id != 0){<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-light mt-4">فتح أحدث نسخة</a>}
 </form>
 
+
+</section>

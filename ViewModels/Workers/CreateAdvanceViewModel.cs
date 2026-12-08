@@ -9,5 +9,7 @@ public class CreateAdvanceViewModel
     public string Notes { get; set; } = "";
     public int WorkerId { get; set; }
     public decimal Amount { get; set; }
+    // Paying account; empty = default cash account.
+    public int? PaidFromAccountId { get; set; }
 }
 

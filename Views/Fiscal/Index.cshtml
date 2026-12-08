@@ -1,0 +1,38 @@
+@model FiscalIndexViewModel
+@{
+    ViewData["Title"] = "السنوات والفترات المالية";
+    var admin = User.IsInRole("Admin");
+    var y = Model.Year;
+}
+<section class="ledger-page ledger-register" data-screen="Fiscal/Index">
+<div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>السنوات والفترات المالية</h1><p class="muted">التسجيل مسموح فقط بتاريخ داخل فترة مفتوحة. الإقفال لا يحذف شيئاً؛ التصحيح بعد الإقفال يُسجل في الفترة المفتوحة الحالية.</p></div>
+<div class="actions d-print-none">@if(Model.ActivatedOn!=null){<form asp-action="CreateYear" method="post" onsubmit="return confirm('إنشاء السنة المالية التالية بـ ١٢ فترة شهرية؟')"><button class="btn btn-outline-primary">+ إنشاء السنة التالية</button></form>}<button type="button" class="btn btn-light" onclick="window.print()">طباعة</button></div></div>
+<partial name="~/Views/FinancialReports/_StatementNav.cshtml"/>
+@if(Model.ActivatedOn==null){<p class="notice">المحاسبة العامة غير مفعلة؛ تُنشأ السنة المالية لتاريخ التفعيل تلقائياً عند <a href="/Accounting/Activation">التفعيل</a>. لا يُطبق إقفال الفترات قبل التفعيل.</p>}
+<div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>السنة</th><th>من</th><th>إلى</th><th>الحالة</th><th>فترات مفتوحة</th><th>قيد الإقفال</th></tr></thead><tbody>
+@foreach(var r in Model.Years){<tr class="@(y?.Id==r.Id?"table-active":"")"><td><a href="/Fiscal?yearId=@r.Id">@r.Name</a></td><td>@r.StartDate.ToString("yyyy/MM/dd")</td><td>@r.EndDate.ToString("yyyy/MM/dd")</td><td><span class="status-badge">@Labels.Fiscal(r.Status)</span></td><td>@r.OpenPeriods</td><td>@if(r.ClosingEntryId!=null){<a href="/Accounting/Entry/@r.ClosingEntryId">عرض</a>}</td></tr>}
+</tbody></table></div>@if(Model.Years.Count==0){<p class="empty-state">لا توجد سنوات مالية بعد.</p>}</div>
+@if(y!=null){
+<div class="panel"><div class="section-heading"><h2>السنة @y.Name · @Labels.Fiscal(y.Status)</h2>
+<div class="actions d-print-none">
+@if(y.Status==FiscalYearStatus.Open){<a class="btn btn-primary" href="/Fiscal/CloseYear/@y.Id">معالج إقفال السنة</a>}
+else{<span class="muted">أُقفلت في @y.ClosedAt?.ToString("yyyy/MM/dd HH:mm") UTC بواسطة @y.ClosedBy @if(Model.ClosingEntryNumber!=null){<span>· قيد <a href="/Accounting/Entry/@y.ClosingEntryId">@Model.ClosingEntryNumber</a></span>}</span>}
+</div></div>
+@if(y.Status==FiscalYearStatus.Closed&&admin){
+<form asp-action="ReopenYear" method="post" class="toolbar d-print-none" onsubmit="return confirm('سيتم ترحيل قيد عكسي لقيد الإقفال وإعادة فتح السنة. متابعة؟')"><input type="hidden" name="Id" value="@y.Id"/><input type="hidden" name="RequestKey" value="@Guid.NewGuid()"/><input type="hidden" name="Confirm" value="true"/>
+<input name="Reason" class="form-control" maxlength="1000" required placeholder="سبب إعادة فتح السنة (مطلوب)" aria-label="سبب إعادة فتح السنة"/><button class="btn btn-outline-danger">إعادة فتح السنة</button></form>}
+<div class="table-responsive"><table class="table"><thead><tr><th>الفترة</th><th>من</th><th>إلى</th><th>الحالة</th><th>أُقفلت</th><th class="d-print-none">إجراء</th></tr></thead><tbody>
+@foreach(var p in Model.Periods){<tr><td>@p.Name</td><td>@p.StartDate.ToString("yyyy/MM/dd")</td><td>@p.EndDate.ToString("yyyy/MM/dd")</td><td><span class="status-badge">@Labels.Fiscal(p.Status)</span></td><td>@(p.ClosedAt==null?"":p.ClosedAt.Value.ToString("yyyy/MM/dd")+" · "+p.ClosedBy)</td>
+<td class="d-print-none">@if(y.Status==FiscalYearStatus.Open){
+if(p.Status==FiscalPeriodStatus.Open){<form asp-action="Close" method="post" class="d-inline" onsubmit="return confirm('إقفال الفترة @p.Name؟ لن يُقبل أي تسجيل بتاريخ داخلها.')"><input type="hidden" name="id" value="@p.Id"/><input type="hidden" name="yearId" value="@y.Id"/><button class="btn btn-sm btn-outline-primary">إقفال</button></form>}
+else if(admin&&p.Status==FiscalPeriodStatus.Closed){<form asp-action="Lock" method="post" class="d-inline"><input type="hidden" name="id" value="@p.Id"/><input type="hidden" name="yearId" value="@y.Id"/><button class="btn btn-sm btn-outline-secondary">إقفال نهائي</button></form>
+<form asp-action="Reopen" method="post" class="d-inline-flex gap-1"><input type="hidden" name="Id" value="@p.Id"/><input type="hidden" name="yearId" value="@y.Id"/><input name="Reason" class="form-control form-control-sm" maxlength="1000" required placeholder="سبب إعادة الفتح" aria-label="سبب إعادة فتح @p.Name"/><button class="btn btn-sm btn-outline-danger">إعادة فتح</button></form>}
+else if(admin&&p.Status==FiscalPeriodStatus.Locked){<form asp-action="Unlock" method="post" class="d-inline-flex gap-1"><input type="hidden" name="Id" value="@p.Id"/><input type="hidden" name="yearId" value="@y.Id"/><input name="Reason" class="form-control form-control-sm" maxlength="1000" required placeholder="سبب فك الإقفال" aria-label="سبب فك إقفال @p.Name"/><button class="btn btn-sm btn-outline-danger">فك الإقفال النهائي</button></form>}
+}
+<a class="btn btn-sm btn-light" href="/FinancialReports/TrialBalance?periodId=@p.Id">ميزان</a></td></tr>}
+</tbody></table></div></div>
+<div class="panel"><h2>سجل تغييرات الحالة</h2><div class="table-responsive"><table class="table table-sm"><thead><tr><th>الوقت (UTC)</th><th>المستخدم</th><th>الفترة</th><th>الإجراء</th><th>من</th><th>إلى</th><th>السبب</th><th>القيد</th></tr></thead><tbody>
+@foreach(var l in Model.Log){<tr><td>@l.At.ToString("yyyy/MM/dd HH:mm")</td><td>@l.By</td><td>@(l.Period??"السنة")</td><td>@Labels.Fiscal(l.Action)</td><td>@l.FromStatus</td><td>@l.ToStatus</td><td>@l.Reason</td><td>@if(l.EntryId!=null){<a href="/Accounting/Entry/@l.EntryId">عرض</a>}</td></tr>}
+</tbody></table></div>@if(Model.Log.Count==0){<p class="empty-state">لا يوجد سجل.</p>}</div>
+}
+</section>

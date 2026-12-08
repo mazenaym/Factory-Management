@@ -1,6 +1,9 @@
 @model MaterialDocument
 @{ViewData["Title"]=Model.Number;}
-<div class="page-heading"><div><h1>التصنيع · @Model.Number</h1></div></div><div class="panel"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p><p>@Model.Notes</p><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p>@if(Model.Status==DocumentStatus.Cancelled){<p>سبب الإلغاء: @Model.CancellationReason</p>}</div>
+<section class="ledger-page ledger-record" data-screen="Production/Details">
+<div class="page-heading"><div><h1>التصنيع · @Model.Number</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"ميزان التشغيل","يمكن دمج مدخلات وتقسيم الناتج. أدخل تكلفة هذه العملية الجديدة فقط، ثم راجع تسوية الوزن."})'/>
+<div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
 <partial name="_BatchOutputs" model="Model"/>
 <partial name="_TransformationCosts" model="(TransformationCostViewModel)ViewBag.CostBreakdown"/>
 <details class="panel"><summary>تفاصيل الكميات والتكلفة</summary>
@@ -8,3 +11,5 @@
 <h2>المدخلات والفاقد</h2><div class="panel"><p>المرحلة: @Model.ProductionStage?.Name</p>@foreach(var i in Model.Inputs){<p><a href="/Inventory/Details/@i.BatchId">@i.Batch.Number</a> · @i.Quantity.ToDisplayNumber() كجم · تكلفة @i.Cost.ToDisplayNumber() ج.م</p>}<p>المدخلات: @Model.InputKg.ToDisplayNumber() كجم · المخرجات: @Model.OutputKg.ToDisplayNumber() كجم · الهالك: @Model.WasteKg.ToDisplayNumber() كجم</p><p>سبب الهالك: @Model.WasteReason</p><p>نسبة الناتج الجيد: @((Model.InputKg==0?0:Model.Lines.Where(x=>x.Item.Stage!=MaterialStage.SellableWaste).Sum(x=>x.Quantity)/Model.InputKg*100).ToDisplayNumber()) %</p><p>تكلفة تشغيل الكيلو: @Model.CostPerKg.ToDisplayNumber() · إجمالي التشغيل المباشر: @Model.DirectCost.ToDisplayNumber() ج.م</p></div>
 </details>
 <partial name="_DocumentCancellation" model="Model"/>
+
+</section>

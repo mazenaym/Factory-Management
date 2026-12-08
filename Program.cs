@@ -55,11 +55,21 @@ builder.Services.AddScoped<SortingService>();
 builder.Services.AddScoped<SupplierService>();
 builder.Services.AddScoped<WorkerAdvanceService>();
 builder.Services.AddScoped<WorkerService>();
+builder.Services.AddScoped<TreasuryService>();
+builder.Services.AddScoped<JournalPostingService>();
+builder.Services.AddScoped<AccountingService>();
+builder.Services.AddScoped<PeriodGuard>();
+builder.Services.AddScoped<FiscalService>();
+builder.Services.AddScoped<FinancialReportService>();
+builder.Services.AddScoped<BankReconciliationService>();
 var app = builder.Build();
 if (args.Contains("--self-test")) { await PlasticFactoryManagement.Tests.Integration.FactoryFlowTests.Run(app.Services); return; }
 if (args.Contains("--create-user")) { await UserSetup.Create(app.Services, app.Configuration); return; }
+if (args.Contains("--seed-master")) { await MasterDataSeed.Run(app.Services); return; }
 if (args.Contains("--seed")) { if (!app.Environment.IsDevelopment()) throw new InvalidOperationException("Seed is Development-only"); await Seed.Run(app.Services); return; }
+await AdminSeed.Run(app.Services);
 if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); app.UseHsts(); app.UseHttpsRedirection(); }
+app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage", "?code={0}");
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

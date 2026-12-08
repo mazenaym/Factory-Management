@@ -1,0 +1,32 @@
+{
+  "passed": [
+    "drawer/roles/logout Owner/1366",
+    "drawer/roles/logout Owner/360",
+    "drawer/roles/logout Owner/768",
+    "drawer/roles/logout Owner/1024",
+    "drawer/roles/logout Admin/1366",
+    "drawer/roles/logout Admin/360",
+    "drawer/roles/logout Admin/768",
+    "drawer/roles/logout Admin/1024",
+    "drawer/roles/logout Employee/1366",
+    "drawer/roles/logout Employee/360",
+    "drawer/roles/logout Employee/768",
+    "drawer/roles/logout Employee/1024",
+    "More: all five destinations",
+    "Employee batch cost/action exclusions",
+    "Purchases: raw decimals, add/remove/indexing, nested allocation if sale, inline JSON selection/focus",
+    "Sales: raw decimals, add/remove/indexing, nested allocation if sale, inline JSON selection/focus",
+    "Sorting: multi-input/output/waste ownership and decimal FormData",
+    "Production: multi-input/output/waste ownership and decimal FormData",
+    "Daily attendance: all-present and precise overtime; atomic POST remains one form",
+    "Association payment: modal, remaining/max, replay key and Escape",
+    "Anonymous login: password reveal; credential POST not executed",
+    "Server validation fixture: focusable error summary",
+    "Report filters: ignored controls serialized; type changes regroup fields without changing results",
+    "Current-page print: hidden shell, real table headers, PDF generated",
+    "Print disclosures: expand all evidence and restore original state, including repeated events",
+    "Native invalid invoice: Arabic field feedback and first-invalid focus without POST",
+    "Opening stock: separate raw KG and historical total cost"
+  ],
+  "errors": []
+}

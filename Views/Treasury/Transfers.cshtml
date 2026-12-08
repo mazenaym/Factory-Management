@@ -1,0 +1,9 @@
+@model List<CashTransfer>
+@{ViewData["Title"]="سجل التحويلات"; var focus=Context.Request.Query["focusId"].ToString();}
+<section class="ledger-page ledger-register" data-screen="Treasury/Transfers">
+<div class="page-heading"><div><span class="eyebrow">الخزنة والبنوك</span><h1>سجل التحويلات</h1></div><div class="actions"><a class="btn btn-primary" href="/Treasury/Transfer">+ تحويل</a></div></div>
+<partial name="_TreasuryNav"/>
+<div class="panel">@foreach(var t in Model){<details id="transfer-@t.Id" open="@(focus==t.Id.ToString())"><summary>@t.Number — @t.Date.ToString("yyyy/MM/dd") — @t.FromAccount.Name ← @t.ToAccount.Name — @t.Amount.ToDisplayNumber() ج.م @if(t.Cancelled){<span class="status-badge">ملغى</span>}</summary>
+<p>@t.Reference @t.Notes</p>@if(t.Cancelled){<p class="notice">سبب الإلغاء: @t.CancellationReason</p>}else{<form asp-action="CancelTransfer" method="post" class="toolbar"><input type="hidden" name="id" value="@t.Id"/><input name="reason" class="form-control" required maxlength="1000" placeholder="سبب الإلغاء" aria-label="سبب الإلغاء"/><button class="btn btn-outline-danger">إلغاء التحويل بحركة عكسية</button></form>}</details>}
+@if(Model.Count==0){<p class="empty-state">لا توجد تحويلات.</p>}<partial name="_Pagination"/></div>
+</section>

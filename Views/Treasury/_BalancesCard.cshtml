@@ -1,0 +1,5 @@
+@* Finance-only dashboard card (Home/Index is already restricted to Admin/Owner). *@
+@inject PlasticFactoryManagement.Services.TreasuryService treasury
+@{var balances=(await treasury.Index()).Accounts.Where(x=>x.IsActive).ToList();}
+<section class="panel"><div class="section-heading"><h2>الخزنة والبنوك</h2><a href="/Treasury">كل الحسابات ←</a></div><div class="stock-total">@balances.Sum(x=>x.Balance).ToDisplayNumber() <small>ج.م</small></div>
+<div class="stock-list">@foreach(var a in balances){<a href="/Treasury/Statement/@a.Id"><span>@a.Name <small>@Labels.Treasury(a.Type)</small></span><strong>@a.Balance.ToDisplayNumber() <small>ج.م</small></strong></a>}</div><a class="btn btn-sm btn-outline-primary mt-2" href="/Treasury/Daily">ملخص اليوم</a></section>

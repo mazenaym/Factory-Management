@@ -1,5 +1,10 @@
 @model AssociationTrashViewModel
 @{ViewData["Title"]="محذوفات الجمعيات";}
+<section class="ledger-page ledger-association" data-screen="Associations/Trash">
 <div class="page-heading"><div><h1>المحذوفات</h1><p class="muted">استرجاع الجمعية أو القسط يعيد المبالغ والدفعات المسجلة للملخص.</p></div><a href="/Associations">الجمعيات ←</a></div>
+<partial name="_ScreenContext" model='@(new string[]{"سجل الجمعية","القسط الجزئي والمدفوع يحتفظان بالتاريخ. الحذف ينقل للمحذوفات ولا يعني رد المدفوعات."})'/>
+
 <section class="panel"><h2>الجمعيات المحذوفة</h2>@foreach(var a in Model.Associations){<div class="activity-row"><strong>@a.Name</strong><small>@a.Months دور · @a.MonthlyAmount.ToDisplayNumber() ج.م للقسط</small><form asp-action="Restore" method="post"><input type="hidden" name="id" value="@a.Id"/><button class="btn btn-outline-primary">استرجاع الجمعية</button></form></div>}@if(Model.Associations.Count==0){<p class="muted">لا توجد جمعيات محذوفة.</p>}</section>
 <section class="panel"><h2>الأقساط المحذوفة من جمعيات موجودة</h2>@foreach(var i in Model.Installments){<div class="activity-row"><span>@i.SavingAssociation.Name <small>الدور @i.Period · @i.DueDate</small></span><strong>@i.Amount.ToDisplayNumber() ج.م</strong><form asp-action="Restore" method="post"><input type="hidden" name="id" value="@i.Id"/><input type="hidden" name="installmentOnly" value="true"/><button class="btn btn-outline-primary">استرجاع القسط</button></form></div>}@if(Model.Installments.Count==0){<p class="muted">لا توجد أقساط محذوفة منفردة.</p>}</section>
+
+</section>

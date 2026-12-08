@@ -7,6 +7,7 @@ public class ExpenseClassificationConfiguration : IEntityTypeConfiguration<Expen
 {
     public void Configure(EntityTypeBuilder<Expense> b)
     {
+        b.HasOne(x => x.PurchaseDocument).WithMany().HasForeignKey(x => x.PurchaseDocumentId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(x => x.InventoryBatch).WithMany().HasForeignKey(x => x.InventoryBatchId).OnDelete(DeleteBehavior.Restrict);
         b.ToTable(t => t.HasCheckConstraint("CK_Expense_Treatment", "([AccountingTreatment] IS NULL AND [AllocationStatus] IS NULL AND [InventoryBatchId] IS NULL) OR "
             + "([AccountingTreatment] IS NOT NULL AND [AllocationStatus] IS NOT NULL AND (([AccountingTreatment]=1 AND [AllocationStatus]=2 AND [DocumentId] IS NOT NULL) OR "

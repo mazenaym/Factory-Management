@@ -12,4 +12,7 @@ public class PartyPayment : AuditedEntity
     public string Reference { get; set; } = "";
     public string Notes { get; set; } = "";
     public bool Cancelled { get; set; }
+    // Treasury account that received / paid the money (null only for cancelled legacy rows).
+    public int? CashAccountId { get; set; }
+    public CashAccount? CashAccount { get; set; }
 }

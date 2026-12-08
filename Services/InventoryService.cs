@@ -6,6 +6,34 @@ using PlasticFactoryManagement.ViewModels;
 namespace PlasticFactoryManagement.Services;
 public class InventoryService(ApplicationDbContext db, PostingService posting)
 {
+    public sealed record Consumption(InventoryBatch Batch, decimal Quantity, decimal Cost);
+
+    // Must run inside PostingService.Atomic/Idempotent so validation and all deductions share the posting lock.
+    public async Task<List<Consumption>> ConsumeItem(int itemId, decimal kg, MaterialDocument document)
+    {
+        await MaterialValidation.Line(db, itemId, kg, 0);
+        var candidates = await db.Batches
+            .Where(x => x.ItemId == itemId && x.AvailableKg > 0 && x.Date <= document.Date
+                && x.DocumentLine.DocumentId != document.Id)
+            .OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
+        // Tracked balances also include deductions from earlier lines in this same posting.
+        var available = candidates.Sum(x => x.AvailableKg);
+        var name = await db.Items.Where(x => x.Id == itemId).Select(x => x.Name).SingleAsync();
+        Rules.Require(available >= kg,
+            $"المخزون غير كافٍ للمادة «{name}»: المطلوب {kg:0.###} كجم، والمتاح حتى تاريخ العملية {available:0.###} كجم. قلل الكمية أو سجل الوارد أولاً.");
+        var result = new List<Consumption>();
+        var remaining = kg;
+        foreach (var batch in candidates)
+        {
+            var quantity = Math.Min(remaining, batch.AvailableKg);
+            if (quantity <= 0) continue;
+            result.Add(new(batch, quantity, Consume(batch, quantity, document)));
+            remaining -= quantity;
+            if (remaining == 0) break;
+        }
+        return result;
+    }
+
     public async Task<InventoryBatch> Receive(MaterialDocument document, MaterialDocumentLine line, decimal cost, string batchPrefix = "LOT")
     {
         var batch = new InventoryBatch

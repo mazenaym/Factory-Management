@@ -1,0 +1,16 @@
+@model AccountingSettingsViewModel
+@{ViewData["Title"]="ربط الحسابات";}
+<section class="ledger-page ledger-entry" data-screen="Accounting/Settings">
+<div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>ربط الحسابات بالعمليات</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"الربط الآلي","كل عملية تشغيلية تُرحَّل إلى هذه الحسابات. بعد التفعيل لا تتغير حسابات المراقبة (العملاء، الموردين، المخزون، الخزائن والبنوك، السلف، الأجور المستحقة، الوسيط)."})'/>
+<partial name="_AccountingNav"/>
+<form method="post" class="panel ledger-entry-form"><div asp-validation-summary="All"></div><input asp-for="Version" type="hidden"/>
+<div class="table-responsive"><table class="table"><thead><tr><th>البند</th><th>الحساب</th></tr></thead><tbody>
+@foreach(var f in Model.Fields){<tr><td><label for="map-@f.Property">@f.Label</label></td><td><select id="map-@f.Property" name="Mappings[@f.Property]" class="form-select">@foreach(var a in Model.Accounts.Where(x=>x.IsPosting!=f.Header&&f.Types.Contains(x.Type))){<option value="@a.Id" selected="@(Model.Mappings.GetValueOrDefault(f.Property)==a.Id)">@a.Code — @a.NameAr</option>}</select></td></tr>}
+</tbody></table></div>
+<h2>حساب كل فئة مصروفات (مصروفات الفترة)</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>الفئة</th><th>الحساب</th></tr></thead><tbody>
+@foreach(var c in Model.Categories){<tr><td><label for="cat-@c.Id">@c.Name</label></td><td><select id="cat-@c.Id" name="CategoryAccounts[@c.Id]" class="form-select"><option value="">— الحساب الافتراضي لمصروفات التشغيل —</option>@foreach(var a in Model.Accounts.Where(x=>x.IsPosting&&x.Type==AccountType.Expense)){<option value="@a.Id" selected="@(Model.CategoryAccounts.GetValueOrDefault(c.Id)==a.Id)">@a.Code — @a.NameAr</option>}</select></td></tr>}
+</tbody></table></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ الربط</button></div></form>
+</section>

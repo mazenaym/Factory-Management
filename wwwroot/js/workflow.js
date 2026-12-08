@@ -9,7 +9,6 @@
     const show = (id, value) => { const output = document.getElementById(id); if (output) output.textContent = DecimalFormatting.display(value); };
     function renumber() {
         rows().forEach((row, index) => {
-            row.querySelectorAll('.allocation-row').forEach((allocation, allocationIndex) => allocation.querySelectorAll('[name]').forEach(element => element.name = element.name.replace(/Allocations\[\d+\]/, `Allocations[${allocationIndex}]`)));
             row.querySelectorAll('[name]').forEach(element => {
                 element.name = element.name.replace(/Lines\[\d+\]/, `Lines[${index}]`);
                 element.id = element.name.replace(/[^a-zA-Z0-9_]/g, '_');
@@ -35,16 +34,22 @@
         });
         show('document-total', total, 2);
         show('remaining-total', total - number(form.querySelector('[name="Paid"]')), 2);
+        const used = new Map();
+        form.querySelectorAll('.material-select').forEach(select => {
+            const row = select.closest('.input-row,.line-row');
+            const quantity = row.querySelector('.input-quantity,.quantity');
+            const option = select.selectedOptions[0];
+            const available = Number(option?.dataset.available || 0);
+            const consumed = (used.get(select.value) || 0) + number(quantity);
+            used.set(select.value, consumed);
+            row.querySelector('.material-availability').textContent = select.value ? `متاح للمادة حتى تاريخ العملية ${DecimalFormatting.display(available)} كجم` : '';
+            quantity.setCustomValidity(select.value && consumed > available ? 'مجموع الكمية المطلوبة أكبر من رصيد المادة المتاح حتى تاريخ العملية' : '');
+            select.setCustomValidity(form.hasAttribute('data-transformation') && select.value && [...form.querySelectorAll('.material-select')].filter(x => x.value === select.value).length > 1 ? 'المادة مكررة؛ اجمع كمياتها في سطر واحد' : '');
+        });
         if (!form.hasAttribute('data-transformation')) return;
         let input = 0;
         form.querySelectorAll('#inputs > .input-row').forEach(row => {
-            const select = row.querySelector('.batch-select');
-            const option = select.selectedOptions[0];
-            const quantity = row.querySelector('.input-quantity');
-            input += number(quantity);
-            const available = Number(option?.dataset.available || 0);
-            row.querySelector('.batch-availability').textContent = option?.value ? `متاح ${DecimalFormatting.display(available)} كجم · تاريخ الدفعة ${option.dataset.date}` : '';
-            quantity.setCustomValidity(option?.value && number(quantity) > available ? 'الكمية أكبر من المتاح في الدفعة' : '');
+            input += number(row.querySelector('.input-quantity'));
         });
         const good = [...form.querySelectorAll('#lines .quantity')].reduce((sum, element) => sum + number(element), 0);
         const sellable = [...form.querySelectorAll('#waste-lines .quantity')].reduce((sum, element) => sum + number(element), 0);
@@ -56,7 +61,7 @@
         show('manufacturing-total', input * number(form.querySelector('[name="CostPerKg"]')) + number(form.querySelector('[name="OtherDirectCost"]')), 2);
         document.getElementById('mass-difference-card').classList.toggle('unbalanced', difference !== 0);
         const message = document.getElementById('mass-message');
-        message.textContent = input <= 0 ? 'اختر الدفعة والكمية الداخلة.' : difference === 0 ? '✓ الأوزان متوازنة وجاهزة للمراجعة.' : difference > 0 ? 'هناك كمية غير موزعة. أكمل الناتج أو سجل الهالك.' : 'الناتج والهالك أكبر من الداخل. راجع الأوزان.';
+        message.textContent = input <= 0 ? 'اختر المادة والكمية الداخلة.' : difference === 0 ? '✓ الأوزان متوازنة وجاهزة للمراجعة.' : difference > 0 ? 'هناك كمية غير موزعة. أكمل الناتج أو سجل الهالك.' : 'الناتج والهالك أكبر من الداخل. راجع الأوزان.';
         message.className = difference !== 0 ? 'text-danger' : 'text-success';
         const waste = form.querySelector('[name="WasteKg"]');
         waste.setCustomValidity(difference !== 0 ? 'يجب أن يساوي الداخل مجموع الناتج والهالك' : '');
@@ -76,7 +81,6 @@
         const row = first.cloneNode(true);
         row.querySelectorAll('input').forEach(input => { input.value = ''; if (input.hasAttribute('data-decimal-input')) { input.dataset.preciseValue = ''; input.dataset.displayValue = ''; } input.setCustomValidity(''); });
         row.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
-        row.querySelectorAll('.allocation-rows').forEach(list => list.replaceChildren());
         row.querySelectorAll('details').forEach(details => details.open = false);
         root.append(row); renumber();
     }
@@ -86,28 +90,42 @@
     form.addEventListener('click', event => {
         const remove = event.target.closest('.remove-row');
         if (remove) {
-            const row = remove.closest('.allocation-row,.line-row,.input-row');
-            if (row.matches('.allocation-row') || (row.matches('.line-row') ? rows().length > 1 : row.parentElement.children.length > 1)) row.remove();
+            const row = remove.closest('.line-row,.input-row');
+            if (row.matches('.line-row') ? rows().length > 1 : row.parentElement.children.length > 1) row.remove();
             renumber();
-        }
-        if (event.target.closest('.add-allocation')) {
-            const list = event.target.closest('details').querySelector('.allocation-rows');
-            const row = document.createElement('div');
-            row.className = 'input-row allocation-row';
-            row.innerHTML = '<div><label>الدفعة</label><select name="Lines[0].Allocations[0].BatchId" class="form-select">' + document.getElementById('batch-options').innerHTML + '</select></div><div><label>كجم</label><input name="Lines[0].Allocations[0].Quantity" type="number" step=".001" min=".001" class="form-control"></div><button type="button" class="btn btn-outline-danger remove-row">حذف</button>';
-            list.append(row); renumber();
         }
     });
     form.addEventListener('input', calculate);
     form.addEventListener('change', calculate);
-    form.addEventListener('submit', () => {
-        // Empty optional allocations use FIFO. Do not post an empty decimal to MVC.
-        form.querySelectorAll('.allocation-row').forEach(row => {
-            const quantity = row.querySelector('input[type="number"]');
-            if (quantity && quantity.value === '') row.remove();
-        });
-        renumber();
-    });
+    let refreshVersion = 0;
+    async function refreshStock() {
+        if (!form.dataset.stockUrl) return;
+        const date = form.querySelector('[name="Date"]');
+        if (!date?.value) return;
+        const version = ++refreshVersion;
+        date.setCustomValidity('جارٍ تحديث رصيد المواد');
+        try {
+            const response = await fetch(`${form.dataset.stockUrl}?date=${encodeURIComponent(date.value)}`, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('stock unavailable');
+            const stock = new Map((await response.json()).map(x => [String(x.itemId), x.quantity]));
+            if (version !== refreshVersion) return;
+            form.querySelectorAll('.material-select option[value]').forEach(option => {
+                if (!option.value) return;
+                const available = stock.get(option.value) || 0;
+                option.dataset.available = available;
+                option.dataset.stockLabel ??= option.textContent.split(' — ')[0];
+                option.textContent = `${option.dataset.stockLabel} — ${DecimalFormatting.display(available)} كجم متاح`;
+            });
+            date.setCustomValidity('');
+        } catch {
+            if (version !== refreshVersion) return;
+            date.setCustomValidity('تعذر تحديث رصيد المواد؛ غيّر التاريخ لإعادة المحاولة أو أعد تحميل الصفحة');
+        }
+        calculate();
+    }
+    form.querySelector('[name="Date"]')?.addEventListener('change', refreshStock);
+    form.addEventListener('submit', renumber);
+    refreshStock();
     // Renumber separate normal/waste sections before MVC binding.
     renumber();
 })();

@@ -8,4 +8,6 @@ public class WorkerAdvance : AuditedEntity
     public decimal Amount { get; set; }
     public decimal DeductedAmount { get; set; }
     public string Notes { get; set; } = "";
+    public int? PaidFromAccountId { get; set; }
+    public CashAccount? PaidFromAccount { get; set; }
 }

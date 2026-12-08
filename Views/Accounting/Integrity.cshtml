@@ -1,0 +1,12 @@
+@model IntegrityViewModel
+@{ViewData["Title"]="مطابقة الأرصدة";}
+<section class="ledger-page ledger-register" data-screen="Accounting/Integrity">
+<div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>مطابقة الأستاذ العام مع السجلات التشغيلية</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"المطابقة","الفروق تُعرض فقط ولا تُصحح تلقائياً. راجع القيود والعمليات المرتبطة لمعرفة السبب."})'/>
+<partial name="_AccountingNav"/>
+@if(Model.ActivatedOn==null){<div class="panel"><p class="empty-state">المحاسبة غير مفعلة؛ المطابقة مع السجلات التشغيلية تبدأ بعد التفعيل.</p></div>}
+<div class="panel"><p><strong>@(Model.Ok?"كل المطابقات سليمة.":"توجد فروق تحتاج مراجعة.")</strong></p><div class="table-responsive"><table class="table"><thead><tr><th>المطابقة</th><th>الأستاذ العام</th><th>السجل التشغيلي</th><th>الفرق</th></tr></thead><tbody>
+@foreach(var c in Model.Checks){<tr class="@(c.Difference==0?"":"table-danger")"><td>@if(c.Url!=null){<a href="@c.Url">@c.Name</a>}else{@c.Name}</td><td>@c.Ledger.ToString("#,0.00####")</td><td>@c.Operational.ToString("#,0.00####")</td><td>@(c.Difference==0?"✓ صفر":c.Difference.ToString("#,0.00####"))</td></tr>}
+</tbody></table></div>
+@if(Model.UnbalancedEntries.Count>0){<p class="text-danger">قيود غير متوازنة: @string.Join("، ", Model.UnbalancedEntries)</p>}</div>
+</section>

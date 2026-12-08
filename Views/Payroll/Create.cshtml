@@ -1,12 +1,18 @@
 @model CreatePayrollViewModel
 @{ViewData["Title"]="أجور فترة";}
+<section class="ledger-page ledger-payroll" data-screen="Payroll/Create">
 <div class="page-heading"><div><h1>حساب أجور فترة</h1></div></div>
-<form method="post" class="panel compact-form">
+<partial name="_ScreenContext" model='@(new string[]{"مراجعة أجور الفترة","راجع الحضور والخصومات والصافي في المسودة، ثم الاعتماد، ثم تأكيد الدفع كخطوة مستقلة."})'/>
+
+<form method="post" class="panel compact-form ledger-entry-form">
 <div asp-validation-summary="All"></div>
-<label asp-for="Date">من تاريخ</label>
-<input asp-for="Date" type="date" class="form-control" />
-<label asp-for="EndDate">إلى تاريخ (شامل)</label>
-<input asp-for="EndDate" type="date" class="form-control" />
+<h2 class="ledger-group-title">الفترة الشاملة لحساب الأجور</h2>
+<div class="ledger-field"><label asp-for="Date">من تاريخ</label>
+<input asp-for="Date" type="date" class="form-control" /></div>
+<div class="ledger-field"><label asp-for="EndDate">إلى تاريخ (شامل)</label>
+<input asp-for="EndDate" type="date" class="form-control" /></div>
 <input asp-for="WorkingDays" type="hidden" />
 <p class="notice mt-3">أجر اليوم = الأجر الأسبوعي ÷ ٦. يُحسب الأجر على الحضور الفعلي واليوم الجزئي، مع إضافة الإضافي وخصم السلف. كل يوم غير مسجل داخل الفترة يُحسب غياباً، بما فيه أيام الراحة؛ الأيام قبل بداية عمل العامل مستبعدة. راجع المسودة قبل الاعتماد.</p><button class="btn btn-primary mt-4">عرض أجور كل العمال للمراجعة</button>
 </form>
+
+</section>

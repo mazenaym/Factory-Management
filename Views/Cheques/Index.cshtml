@@ -1,4 +1,8 @@
 @model ReportPageViewModel
 @{ViewData["Title"]=Model.Title;ViewBag.Page=Model.Page;}
-<div class="page-heading"><div><h1>@Model.Title</h1></div></div><div class="toolbar"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a><a href="/Reports?type=@Model.Type" class="btn btn-light">التقرير والفلاتر</a></div>
+<section class="ledger-page ledger-register" data-screen="Cheques/Index">
+<div class="page-heading"><div><h1>@Model.Title</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"متابعة الاستحقاق","الشيك المعلق لا يغير رصيد الطرف. الصرف يسجل السداد؛ الحالات النهائية للعرض فقط."})'/>
+<div class="toolbar"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a><a href="/Reports?type=@Model.Type" class="btn btn-light">التقرير والفلاتر</a></div>
 <partial name="_ChequeManagement"/><partial name="_ReportTable" model="Model"/><partial name="_Pagination"/>
+</section>

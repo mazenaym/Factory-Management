@@ -19,7 +19,7 @@ public class WorkbenchReadService(ApplicationDbContext db, DashboardService dash
         {
             From = from, To = to, Metrics = await dashboard.Dashboard(from, to),
             Recent = await RecentActivity(from, to),
-            Stock = await db.Batches.Where(x => x.AvailableKg > 0).GroupBy(x => new { x.ItemId, x.Item.Name }).Select(g => new StockSummaryViewModel { ItemId = g.Key.ItemId, Name = g.Key.Name, Quantity = g.Sum(x => x.AvailableKg) }).OrderByDescending(x => x.Quantity).Take(5).ToListAsync(),
+            Stock = await MaterialStockQuery.Balances(db).Where(x => x.Quantity > 0).Select(x => new StockSummaryViewModel { ItemId = x.ItemId, Name = x.Name, Quantity = x.Quantity }).OrderByDescending(x => x.Quantity).Take(5).ToListAsync(),
             Debts = await PartyBalances().Where(x => x.Balance > 0).OrderByDescending(x => x.Balance).Take(5).ToListAsync(),
             Cheques = await db.Set<Cheque>().Include(x => x.Party).Where(x => x.Status == ChequeStatus.Pending && x.DueDate <= today.AddDays(7)).OrderBy(x => x.DueDate).Take(8).ToListAsync(),
             Installments = await db.Set<AssociationInstallment>().Include(x => x.SavingAssociation).Include(x => x.Payments).Where(x => x.DueDate <= today.AddDays(7) && x.Payments.Where(p => p.Correction == null).Sum(p => p.Amount) < x.Amount).OrderBy(x => x.DueDate).Take(8).ToListAsync()
@@ -52,6 +52,7 @@ public class WorkbenchReadService(ApplicationDbContext db, DashboardService dash
         return new AccountsViewModel
         {
             Tab = tab == "suppliers" ? tab : "customers", Query = q, Page = Math.Max(1, page),
+            ExpenseCategories = await ExpenseSummaryQuery.Categories(db, month, today),
             Receivables = await balances.Where(x => x.Kind == PartyKind.Customer && x.Balance > 0).SumAsync(x => x.Balance),
             Payables = await balances.Where(x => x.Kind == PartyKind.Supplier && x.Balance > 0).SumAsync(x => x.Balance),
             MonthExpenses = await db.Set<Expense>().Where(x => x.Date >= month && x.Date <= today).SumAsync(x => x.Amount)
@@ -61,27 +62,22 @@ public class WorkbenchReadService(ApplicationDbContext db, DashboardService dash
         };
     }
 
-    public async Task<BatchWorkbenchViewModel> Batches(int? batchId, string? q, int page)
+    public async Task<MaterialWorkbenchViewModel> Materials(int? itemId, string? q, int page)
     {
-        var batches = db.Batches.AsNoTracking().Include(x => x.Item).Include(x => x.DocumentLine).ThenInclude(x => x.Document).ThenInclude(x => x.Party);
-        var model = new BatchWorkbenchViewModel
+        var stock = MaterialStockQuery.Balances(db);
+        var model = new MaterialWorkbenchViewModel
         {
             Query = q, Page = Math.Max(1, page),
-            Batches = await batches.Where(x => x.AvailableKg > 0 && (q == null || x.Number.Contains(q) || x.Item.Name.Contains(q) || db.Set<BatchOrigin>().Any(o => o.BatchId == x.Id && o.SourceBatch.DocumentLine.Document.Party!.Name.Contains(q))))
-                .OrderBy(x => x.Date).ThenBy(x => x.Id).Skip((Math.Max(1, page) - 1) * 30).Take(30).ToListAsync(),
-            Selected = batchId.HasValue ? await batches.SingleOrDefaultAsync(x => x.Id == batchId) : null
+            Materials = await stock.Where(x => x.IsActive && x.Quantity > 0 && (q == null || x.Name.Contains(q) || x.Code.Contains(q)))
+                .OrderBy(x => x.Name).ThenBy(x => x.ItemId).Skip((Math.Max(1, page) - 1) * 30).Take(30).ToListAsync(),
+            Selected = itemId.HasValue ? await stock.SingleOrDefaultAsync(x => x.ItemId == itemId) : null
         };
-        if (model.Selected != null)
-        {
-            model.Origins = await db.Set<BatchOrigin>().Include(x => x.SourceBatch).ThenInclude(x => x.DocumentLine).ThenInclude(x => x.Document).ThenInclude(x => x.Party).Where(x => x.BatchId == batchId).ToListAsync();
-            model.Children = await db.Set<BatchLineage>().Include(x => x.ChildBatch).ThenInclude(x => x.Item).Where(x => x.ParentBatchId == batchId).ToListAsync();
-            // Stage names are configurable. This is a suggestion only; the form always permits another stage.
-            if (model.Selected.Item.Stage == MaterialStage.SortedRaw)
-                model.SuggestedStageId = await db.Set<ProductionStage>().Where(x => x.IsActive && x.Name.Contains("كسارة")).OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
-            if (model.Selected.Item.Stage == MaterialStage.Crushed)
-                model.SuggestedStageId = await db.Set<ProductionStage>().Where(x => x.IsActive && (x.Name.Contains("خرازة") || x.Name.Contains("تحبيب"))).OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
-        }
+        if (model.Selected?.Stage == MaterialStage.SortedRaw)
+            model.SuggestedStageId = await db.Set<ProductionStage>().Where(x => x.IsActive && x.Name.Contains("كسارة"))
+                .OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
+        if (model.Selected?.Stage == MaterialStage.Crushed)
+            model.SuggestedStageId = await db.Set<ProductionStage>().Where(x => x.IsActive && (x.Name.Contains("خرازة") || x.Name.Contains("تحبيب")))
+                .OrderBy(x => x.Id).Select(x => (int?)x.Id).FirstOrDefaultAsync();
         return model;
     }
 }
-

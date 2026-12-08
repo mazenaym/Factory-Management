@@ -4,7 +4,7 @@ using PlasticFactoryManagement.Models;
 using PlasticFactoryManagement.ViewModels;
 
 namespace PlasticFactoryManagement.Services;
-public class PayrollService(ApplicationDbContext db, PostingService posting)
+public class PayrollService(ApplicationDbContext db, PostingService posting, TreasuryService treasury, JournalPostingService journal, PeriodGuard periods)
 {
     public Task<int> GeneratePeriod(DateOnly start, DateOnly end, int weeklyWorkingDays = 6) => posting.Atomic(async () =>
     {
@@ -133,11 +133,12 @@ public class PayrollService(ApplicationDbContext db, PostingService posting)
         return l.PayrollId;
     });
     public Task<int> FinalizePayroll(int id) => ChangeState(id, PayrollStatus.Draft);
-    public Task<int> MarkPaid(int id) => ChangeState(id, PayrollStatus.Finalized);
-    private Task<int> ChangeState(int id, PayrollStatus expected) => posting.Atomic(async () =>
+    public Task<int> MarkPaid(int id, int? cashAccountId = null) => ChangeState(id, PayrollStatus.Finalized, cashAccountId);
+    private Task<int> ChangeState(int id, PayrollStatus expected, int? cashAccountId = null) => posting.Atomic(async () =>
     {
         var p = await db.Set<Payroll>().Include(x => x.Lines).SingleAsync(x => x.Id == id);
         Rules.Require(p.Status == expected, "تغيرت حالة كشف الأجور؛ أعد فتحه قبل تنفيذ الإجراء");
+        await periods.Require(BusinessClock.Today); // TASK-052: finalizing (accrual) and paying post at today's date
         if (p.Status == PayrollStatus.Draft)
         {
             foreach (var l in p.Lines)
@@ -158,9 +159,20 @@ public class PayrollService(ApplicationDbContext db, PostingService posting)
             }
 
             p.Status = PayrollStatus.Finalized;
+            await journal.PostPayrollAccrual(p, BusinessClock.Today);
         }
         else
+        {
+            // One salary movement for the whole sheet from the chosen paying account.
+            var account = await treasury.ResolveAny(cashAccountId);
+            var net = p.Lines.Sum(x => x.Net);
+            p.PaidDate = BusinessClock.Today;
+            p.PaidFromAccountId = account.Id;
+            if (net != 0)
+                treasury.Post(account, new CashTransaction { Date = p.PaidDate.Value, Amount = -net, Kind = CashTransactionKind.SalaryPayment, Payroll = p, Description = "صرف أجور " + p.Number });
+            await journal.PostPayrollPayment(p, account, p.PaidDate.Value);
             p.Status = PayrollStatus.Paid;
+        }
         return id;
     });
 }

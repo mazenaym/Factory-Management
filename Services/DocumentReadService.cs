@@ -17,7 +17,7 @@ public class DocumentReadService(ApplicationDbContext db)
         return await query.OrderByDescending(x => x.Id).Skip((Math.Max(1, page) - 1) * 50).Take(50).ToListAsync();
     }
 
-    public Task<MaterialDocument?> Details(int id, DocumentKind kind) => db.Documents.AsNoTracking().AsSplitQuery().Include(x => x.Party).Include(x => x.ProductionStage).Include(x => x.Lines).ThenInclude(x => x.Item).Include(x => x.Lines).ThenInclude(x => x.Allocations).ThenInclude(x => x.Batch).Include(x => x.Inputs).ThenInclude(x => x.Batch).SingleOrDefaultAsync(x => x.Id == id && x.Kind == kind);
+    public Task<MaterialDocument?> Details(int id, DocumentKind kind) => db.Documents.AsNoTracking().AsSplitQuery().Include(x => x.Party).Include(x => x.ProductionStage).Include(x => x.Lines).ThenInclude(x => x.Item).Include(x => x.Lines).ThenInclude(x => x.Allocations).ThenInclude(x => x.Batch).Include(x => x.Inputs).ThenInclude(x => x.Batch).ThenInclude(x => x.Item).SingleOrDefaultAsync(x => x.Id == id && x.Kind == kind);
     public Task<List<InventoryBatch>> Batches(int id) => db.Batches.Include(x => x.Item).Where(x => x.DocumentLine.DocumentId == id).ToListAsync();
     public Task<List<PartyPayment>> Payments(int id) => db.Set<PartyPayment>().Where(x => x.DocumentId == id).ToListAsync();
 }

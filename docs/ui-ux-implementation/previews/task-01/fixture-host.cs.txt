@@ -1,0 +1,44 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Routing;
+using PlasticFactoryManagement.Controllers;
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args=args, ContentRootPath="E:/Projects/inventory", ApplicationName=typeof(MoreController).Assembly.GetName().Name });
+builder.Services.AddControllersWithViews().AddApplicationPart(typeof(MoreController).Assembly);
+var app=builder.Build();
+// This standalone local fixture host has NO EF/Identity/database services.
+app.Use(async (ctx,next) => { if (!ctx.Request.Path.StartsWithSegments("/preview") && !ctx.Request.Path.StartsWithSegments("/css") && !ctx.Request.Path.StartsWithSegments("/js") && !ctx.Request.Path.StartsWithSegments("/lib")) {ctx.Response.StatusCode=404;return;} await next(); });
+app.UseStaticFiles();
+app.MapGet("/preview/{role}", async (HttpContext ctx,string role) => {
+    if (!new[]{"Owner","Admin","Employee","Anonymous"}.Contains(role)) {ctx.Response.StatusCode=404;return;}
+    if(role!="Anonymous")ctx.User=new ClaimsPrincipal(new ClaimsIdentity(new[]{new Claim(ClaimTypes.Name,"معاينة محلية"),new Claim(ClaimTypes.Role,role)},"Fixture"));
+    var route=new RouteData();route.Values["controller"]=role=="Employee"?"Inventory":"More";route.Values["action"]="Index";
+    var ac=new ActionContext(ctx,route,new ControllerActionDescriptor { ControllerName=route.Values["controller"]!.ToString()!,ActionName="Index" });
+    var data=new ViewDataDictionary(new EmptyModelMetadataProvider(),new ModelStateDictionary());
+    var screen=ctx.Request.Query["screen"].ToString();
+    if(role=="Employee")screen="Inventory";
+    string view="/Views/More/Index.cshtml";
+    switch(screen) {
+        case "Inventory":view="/Views/Inventory/Index.cshtml";route.Values["controller"]="Inventory";data.Model=new List<PlasticFactoryManagement.Models.Inventory.InventoryBatch>();break;
+        case "Purchase":view="/Views/Purchases/Create.cshtml";route.Values["controller"]="Purchases";route.Values["action"]="Create";data.Model=new PlasticFactoryManagement.ViewModels.Purchases.CreatePurchaseViewModel();break;
+        case "Production":view="/Views/Production/Create.cshtml";route.Values["controller"]="Production";route.Values["action"]="Create";data.Model=new PlasticFactoryManagement.ViewModels.Production.CreateProductionViewModel();break;
+        case "Attendance":view="/Views/Attendance/Day.cshtml";route.Values["controller"]="Attendance";route.Values["action"]="Day";data.Model=new PlasticFactoryManagement.ViewModels.Workers.DailyAttendanceViewModel();break;
+        case "Reports":view="/Views/Reports/Index.cshtml";route.Values["controller"]="Reports";data.Model=new PlasticFactoryManagement.ViewModels.Reports.ReportPageViewModel {Type="Expense",Title="المصروفات"};break;
+        case "Dashboard":view="/Views/Home/Index.cshtml";route.Values["controller"]="Home";
+            var dash=new PlasticFactoryManagement.ViewModels.Dashboard.DailyDashboardViewModel();
+            var html=File.ReadAllText("E:/Projects/inventory/Views/Home/Index.cshtml");
+            foreach(System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(html,@"(?=""([^""\r\n]+)"")"))dash.Metrics[m.Groups[1].Value]=0;
+            data.Model=dash;break;
+        case "Login":view="/Views/Account/Login.cshtml";route.Values["controller"]="Account";route.Values["action"]="Login";data.Model=new PlasticFactoryManagement.ViewModels.Account.LoginViewModel();break;
+    }
+    data["Items"]=new List<PlasticFactoryManagement.Models.Catalog.Item>();data["Parties"]=new List<PlasticFactoryManagement.Models.Parties.Party>();
+    data["Workers"]=new List<PlasticFactoryManagement.Models.Workers.Worker>();data["Categories"]=new List<PlasticFactoryManagement.Models.Finance.ExpenseCategory>();
+    data["Batches"]=new List<PlasticFactoryManagement.Models.Inventory.InventoryBatch>();data["Stages"]=new List<PlasticFactoryManagement.Models.Catalog.ProductionStage>();
+    data["Recorded"]=new List<PlasticFactoryManagement.Models.Workers.Attendance>();data["Locked"]=new List<PlasticFactoryManagement.Models.Workers.PayrollLine>();
+    var vr=new ViewResult {ViewName=view,ViewData=data,TempData=ctx.RequestServices.GetRequiredService<ITempDataDictionaryFactory>().GetTempData(ctx)};
+    await vr.ExecuteResultAsync(ac);
+});
+app.MapControllerRoute("default","{controller=Home}/{action=Index}/{id?}");
+app.Run();

@@ -1,0 +1,48 @@
+PASS HTTP: finance user authenticates
+PASS HTTP: incoming form renders optional expenses
+PASS HTTP: invalid expense precision rejects the whole purchase
+PASS HTTP: validation redisplays all expense entries at their original precision
+PASS HTTP: purchase and accounting expenses save together
+PASS HTTP: two separate accounting expenses are persisted
+PASS HTTP: invoice total excludes additional expenses
+PASS HTTP: HTTP replay cannot duplicate expenses
+PASS HTTP: renders saved expenses at /Purchases/Details/6
+PASS HTTP: renders saved expenses at /Accounts
+PASS HTTP: renders saved expenses at /Expenses
+PASS HTTP: renders saved expenses at /Expenses?categoryId=1
+PASS HTTP: expense details link back to incoming receipt
+PASS HTTP: additional expense form retains receipt context
+PASS HTTP: accounts remain authenticated
+PASS BROWSER: renders /Account/Login
+PASS BROWSER: renders /Purchases/Create
+PASS BROWSER: separate expense total 1366
+PASS BROWSER: invoice and remaining debt exclude expenses 1366
+PASS BROWSER: deleting a row renumbers the remaining expense 1366
+PASS BROWSER: deletion updates separate expense total 1366
+PASS BROWSER: all optional expenses can be removed 1366
+PASS BROWSER: only actual expense rows submit precise amounts 1366
+PASS BROWSER: incoming expense layout has no page overflow 1366
+PASS BROWSER: browser posting shows linked saved expense 1366
+PASS BROWSER: renders /Accounts
+PASS BROWSER: accounts show category breakdown 1366
+PASS BROWSER: accounts category layout has no page overflow 1366
+PASS BROWSER: renders /Expenses?categoryId=1
+PASS BROWSER: category filter stays selected 1366
+PASS BROWSER: renders /Purchases/Create
+PASS BROWSER: separate expense total 390
+PASS BROWSER: invoice and remaining debt exclude expenses 390
+PASS BROWSER: deleting a row renumbers the remaining expense 390
+PASS BROWSER: deletion updates separate expense total 390
+PASS BROWSER: all optional expenses can be removed 390
+PASS BROWSER: only actual expense rows submit precise amounts 390
+PASS BROWSER: incoming expense layout has no page overflow 390
+PASS BROWSER: browser posting shows linked saved expense 390
+PASS BROWSER: renders /Accounts
+PASS BROWSER: accounts show category breakdown 390
+PASS BROWSER: accounts category layout has no page overflow 390
+PASS BROWSER: renders /Expenses?categoryId=1
+PASS BROWSER: category filter stays selected 390
+PASS BROWSER: no browser JavaScript errors: 
+30 purchase expense browser checks passed.
+15 purchase expense HTTP checks passed.
+Disposable purchase expense database cleanup: OK

@@ -1,4 +1,8 @@
 # B00 — visual direction and handoff index
+
+## Full application implementation update — 2026-10-10
+
+The attached master request approved application-wide implementation and superseded Task 01’s stop before Dashboard and the historical approval gates below. All 64 audited endpoints and 20 report modes now have presentation implementation; the 13 cross-cutting rows have explicit dispositions (X13 remains inactive). Source preservation and compiled browser fixtures passed; authenticated/database transaction outcomes remain unverified. See [delivery report](../ui-ux-implementation/full-redesign.md), [97-row coverage](../ui-ux-implementation/full-redesign-coverage.md) and [41 POST register](../ui-ux-implementation/full-redesign-post-register.md). Historical specifications and functional requirements below remain authoritative; no business invariant is marked runtime-pass.
 Status: design specifications and generation prompts only. No rendered prototype has been generated or visually approved. Industrial Olive is a starting exploration, not an approved palette. No application files, routes, behavior or database are changed.
 
 ## Deliverables and authority

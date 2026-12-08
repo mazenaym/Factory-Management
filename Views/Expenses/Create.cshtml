@@ -1,10 +1,18 @@
 @model CreateExpenseViewModel
 @{ViewData["Title"]="تسجيل مصروف";}
+<section class="ledger-page ledger-entry" data-screen="Expenses/Create">
 <div class="page-heading"><div><span class="eyebrow">مصروفات اليوم</span><h1>تسجيل مصروف</h1></div><a href="/">الرئيسية ←</a></div>
-<form method="post" class="panel compact-form"><input asp-for="RequestKey" type="hidden"/><div asp-validation-summary="All"></div>
-<label asp-for="CategoryId">فئة المصروف</label><select asp-for="CategoryId" class="form-select" required><option value="">اختر النوع</option>@foreach(ExpenseCategory choice in ViewBag.Categories){<option value="@choice.Id">@choice.Name</option>}</select>
-<div class="form-grid"><div><label asp-for="Amount">المبلغ ج.م</label><input asp-for="Amount" type="number" class="form-control" min=".01" step=".01" required/></div><div><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div></div>
-<label asp-for="Notes">ملاحظات (اختياري)</label><textarea asp-for="Notes" class="form-control" rows="2"></textarea>
-<label asp-for="Name">وصف المصروف</label><input asp-for="Name" class="form-control" required maxlength="500"/><partial name="_TreatmentFields" model="Model"/><details class="advanced"><summary>تفاصيل الدفع</summary><label asp-for="Method">طريقة الدفع</label><select asp-for="Method" class="form-select">@foreach(var m in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@m">@Labels.Name(m)</option>}</select></details>
+<partial name="_ScreenContext" model='@(new string[]{"دفتر المصروفات","راجع التصنيف ودليل التكلفة المباشرة؛ المراجعة تحفظ الأصل، والعكس يسجل حركة مالية منفصلة."})'/>
+
+<form method="post" class="panel compact-form ledger-entry-form"><input asp-for="RequestKey" type="hidden"/><div asp-validation-summary="All"></div>
+@if(Model.PurchaseDocumentId.HasValue){<input asp-for="PurchaseDocumentId" type="hidden"/><p class="notice">مصروف إضافي للوارد <a href="/Purchases/Details/@Model.PurchaseDocumentId">رقم @Model.PurchaseDocumentId</a>؛ يُسجل كمصروف فترة مستقل عن الفاتورة وسعر الكيلو.</p>}
+<h2 class="ledger-group-title">نوع المصروف وقيمته</h2>
+<div class="ledger-field"><label asp-for="CategoryId">فئة المصروف</label><select asp-for="CategoryId" class="form-select" required><option value="">اختر النوع</option>@foreach(ExpenseCategory choice in ViewBag.Categories){<option value="@choice.Id">@choice.Name</option>}</select></div>
+<div class="form-grid"><div><div class="ledger-field"><label asp-for="Amount">المبلغ ج.م</label><input asp-for="Amount" type="number" class="form-control" min=".01" step=".01" required/></div></div><div><div class="ledger-field"><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div></div></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات (اختياري)</label><textarea asp-for="Notes" class="form-control" rows="2"></textarea></div>
+<h2 class="ledger-group-title">الوصف ودليل المعالجة</h2>
+<div class="ledger-field"><label asp-for="Name">وصف المصروف</label><input asp-for="Name" class="form-control" required maxlength="500"/></div>@if(Model.PurchaseDocumentId.HasValue){<input asp-for="AccountingTreatment" type="hidden"/>}else{<partial name="_TreatmentFields" model="Model"/>}<details class="advanced"><summary>تفاصيل الدفع</summary><div class="ledger-field"><label asp-for="Method">طريقة الدفع</label><select asp-for="Method" class="form-select">@foreach(var m in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@m">@Labels.Name(m)</option>}</select></div><partial name="~/Views/Treasury/_CashAccountSelect.cshtml" model='(nameof(Model.PaidFromAccountId), Model.PaidFromAccountId, "Method")'/></details>
 <div class="form-footer"><button class="btn btn-primary btn-lg">حفظ المصروف</button><a href="/Accounts">رجوع</a></div></form>
 
+
+</section>

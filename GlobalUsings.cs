@@ -1,3 +1,4 @@
+global using PlasticFactoryManagement.Models.Accounting;
 global using PlasticFactoryManagement.Models.Associations;
 global using PlasticFactoryManagement.Models.Catalog;
 global using PlasticFactoryManagement.Models.Common;
@@ -22,3 +23,5 @@ global using PlasticFactoryManagement.ViewModels.Parties;
 global using PlasticFactoryManagement.ViewModels.Associations;
 global using PlasticFactoryManagement.ViewModels.Account;
 global using PlasticFactoryManagement.ViewModels.Reports;
+global using PlasticFactoryManagement.ViewModels.Treasury;
+global using PlasticFactoryManagement.ViewModels.Accounting;

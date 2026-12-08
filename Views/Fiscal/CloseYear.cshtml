@@ -1,0 +1,19 @@
+@model YearClosePreviewViewModel
+@{
+    ViewData["Title"] = "إقفال السنة " + Model.Year.Name;
+    string N(decimal v) => v.ToString("#,0.00;(#,0.00);0.00");
+}
+<section class="ledger-page ledger-entry" data-screen="Fiscal/CloseYear">
+<div class="page-heading"><div><span class="eyebrow">السنوات والفترات المالية</span><h1>معالج إقفال السنة @Model.Year.Name</h1><p class="muted">@Model.Year.StartDate.ToString("yyyy/MM/dd") – @Model.Year.EndDate.ToString("yyyy/MM/dd")</p></div><div class="actions d-print-none"><a class="btn btn-light" href="/Fiscal?yearId=@Model.Year.Id">رجوع</a></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"إقفال نهاية السنة","يُرحَّل قيد واحد بتاريخ نهاية السنة يُصفّر أرصدة الإيرادات والمصروفات في الأرباح المحتجزة، ثم تُقفل كل فترات السنة نهائياً. أرصدة الأصول والخصوم وحقوق الملكية تنتقل تلقائياً للسنة التالية. إعادة الفتح (للمدير فقط) تُرحّل قيداً عكسياً ولا تحذف شيئاً."})'/>
+<div class="panel"><h2>١. الفحوصات</h2><ul class="list-unstyled">@foreach(var c in Model.Checks){<li class="@(c.Ok?"text-success":"text-danger")">@(c.Ok?"✓":"✗") @c.Text</li>}</ul></div>
+<div class="panel"><h2>٢. قيد الإقفال المقترح (بتاريخ @Model.Year.EndDate.ToString("yyyy/MM/dd"))</h2><div class="table-responsive"><table class="table table-sm"><thead><tr><th>الحساب</th><th>الرصيد قبل الإقفال</th><th>مدين</th><th>دائن</th></tr></thead><tbody>
+@foreach(var l in Model.Lines){<tr><td><a href="/Accounting/Ledger?accountId=@l.AccountId&amp;from=@Model.Year.StartDate.ToString("yyyy-MM-dd")&amp;to=@Model.Year.EndDate.ToString("yyyy-MM-dd")">@l.Code — @l.Name</a> <small class="muted">@Labels.Accounting(l.Type)</small></td><td>@(l.Balance>0?N(l.Balance)+" مدين":N(-l.Balance)+" دائن")</td><td>@(l.Balance<0?N(-l.Balance):"")</td><td>@(l.Balance>0?N(l.Balance):"")</td></tr>}
+<tr class="fw-bold"><td>@Model.RetainedEarnings</td><td></td><td>@(Model.NetProfit<0?N(-Model.NetProfit):"")</td><td>@(Model.NetProfit>0?N(Model.NetProfit):"")</td></tr>
+</tbody></table></div>@if(Model.Lines.Count==0){<p class="empty-state">لا توجد أرصدة إيرادات أو مصروفات؛ ستُقفل السنة بدون قيد.</p>}
+<p>صافي نتيجة السنة: <strong class="@(Model.NetProfit>=0?"text-success":"text-danger")">@(Model.NetProfit>=0?"ربح":"خسارة") @N(Math.Abs(Model.NetProfit))</strong></p></div>
+<form method="post" class="panel ledger-entry-form"><h2>٣. التأكيد</h2><div asp-validation-summary="All" class="text-danger"></div>
+<input type="hidden" name="Id" value="@Model.Year.Id"/><input type="hidden" name="RequestKey" value="@Model.RequestKey"/>
+<div class="form-check"><input id="confirm" type="checkbox" name="Confirm" value="true" class="form-check-input"/><label for="confirm" class="form-check-label">راجعت الفحوصات وقيد الإقفال وأوافق على إقفال السنة @Model.Year.Name</label></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg" disabled="@(!Model.CanClose)">ترحيل قيد الإقفال وإقفال السنة</button></div></form>
+</section>

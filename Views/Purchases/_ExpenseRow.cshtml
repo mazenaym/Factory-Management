@@ -1,0 +1,8 @@
+@model PurchaseExpenseViewModel
+<div class="purchase-expense-row form-grid" data-expense-row>
+<div class="ledger-field"><label asp-for="CategoryId">نوع المصروف</label><select asp-for="CategoryId" class="form-select" required><option value="">اختر النوع</option>@foreach(ExpenseCategory category in ViewBag.Categories){<option value="@category.Id">@category.Name</option>}</select></div>
+<div class="ledger-field"><label asp-for="Description">الوصف</label><input asp-for="Description" class="form-control" maxlength="500" required/></div>
+<div class="ledger-field"><label asp-for="Amount">المبلغ ج.م</label><input asp-for="Amount" type="number" min=".01" max="999999999" step=".01" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="Method">طريقة الدفع</label><select asp-for="Method" class="form-select">@foreach(var method in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@method">@Labels.Name(method)</option>}</select></div>
+<div><button type="button" class="btn btn-outline-danger" data-remove-expense>حذف المصروف</button></div>
+</div>

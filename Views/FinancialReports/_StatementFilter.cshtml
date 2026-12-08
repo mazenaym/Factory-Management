@@ -1,0 +1,12 @@
+@model StatementViewModel
+@* Shared range filter: a fiscal period, a fiscal year, or a free date range. Extra fields are passed in ViewData["Extra"]. *@
+<form method="get" class="panel toolbar d-print-none">
+<div class="ledger-field"><label for="periodId">فترة مالية</label><select id="periodId" name="periodId" class="form-select"><option value="">—</option>@foreach(var p in Model.Periods){<option value="@p.Id" selected="@(Model.PeriodId==p.Id)">@p.Name · @Labels.Fiscal(p.Status)</option>}</select></div>
+<div class="ledger-field"><label for="yearId">سنة مالية</label><select id="yearId" name="yearId" class="form-select"><option value="">—</option>@foreach(var y in Model.Years){<option value="@y.Id" selected="@(Model.YearId==y.Id)">@y.Name · @Labels.Fiscal(y.Status)</option>}</select></div>
+<div class="ledger-field"><label for="from">من</label><input id="from" type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/></div>
+<div class="ledger-field"><label for="to">إلى</label><input id="to" type="date" name="to" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/></div>
+@if(ViewData["Extra"] is Microsoft.AspNetCore.Html.IHtmlContent extra){@extra}
+<button class="btn btn-primary">عرض</button><button type="button" class="btn btn-light" onclick="window.print()">طباعة</button>
+</form>
+<p class="muted d-print-none">اختيار فترة أو سنة مالية يتقدم على التواريخ. @if(Model.ActivatedOn==null){<strong>المحاسبة العامة غير مفعلة بعد؛ لا توجد قيود.</strong>}else{<span>المحاسبة مفعلة من @Model.ActivatedOn.Value.ToString("yyyy/MM/dd").</span>}</p>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>

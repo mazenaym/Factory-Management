@@ -13,5 +13,6 @@ public class CreatePurchaseViewModel
     public decimal Paid { get; set; }
     public PaymentMethod PaymentMethod { get; set; }
     public List<PurchaseLineViewModel> Lines { get; set; } = [new()];
+    public List<PurchaseExpenseViewModel> Expenses { get; set; } = [];
 }
 

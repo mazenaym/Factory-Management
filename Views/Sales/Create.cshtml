@@ -1,33 +1,35 @@
 @model CreateSaleViewModel
 @{ViewData["Title"]="إضافة صادر";}
+<section class="ledger-page ledger-entry" data-screen="Sales/Create">
 <div class="page-heading"><div><h1>إضافة صادر</h1><p>سجّل الأصناف والكميات والسداد في خطوة واحدة</p></div><a href="/Sales" class="btn btn-outline-secondary">رجوع للسجل ←</a></div>
-<form id="workflow" method="post" class="panel">
+<partial name="_ScreenContext" model='@(new string[]{"سجل الصادر","الصادر يسحب من رصيد المادة تلقائيًا. تكلفة البيع التاريخية تبقى محفوظة."})'/>
+
+<form id="workflow" method="post" class="panel" data-stock-url="@Url.Action("Availability", "Inventory")">
 <div asp-validation-summary="All"></div>
 <input asp-for="RequestKey" type="hidden"/>
-<div class="form-grid document-context"><div><label asp-for="Date">التاريخ</label>
-<input asp-for="Date" type="date" class="form-control" />
+<section class="ledger-workflow-section"><h2><span class="ledger-step">١</span> بيانات المستند</h2><div class="form-grid document-context"><div><div class="ledger-field"><label asp-for="Date">التاريخ</label>
+<input asp-for="Date" type="date" class="form-control" /></div>
 </div><div><div class="section-heading"><label for="CustomerId">العميل</label><button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#new-party">+ عميل جديد</button></div>
 <input type="search" class="form-control mb-2" data-filter-select="CustomerId" placeholder="ابحث عن العميل" aria-label="ابحث عن العميل"/>
 <select asp-for="CustomerId" class="form-select" required><option value="">اختر</option>@foreach(Party choice in ViewBag.Parties){<option value="@choice.Id">@choice.Name</option>}</select>
 </div></div>
-<h2>الأصناف</h2><div id="lines">
+</section><section class="ledger-workflow-section"><h2><span class="ledger-step">٢</span> الأصناف والكميات</h2><div id="lines">
 @for(int i=0;i<Model.Lines.Count;i++){
 <div class="line-row">
-<div><label>المادة</label><select asp-for="Lines[i].ItemId" class="form-select">@foreach(Item item in ViewBag.Items){<option value="@item.Id">@item.Name</option>}</select></div>
-<div><label>الكمية كجم</label><input asp-for="Lines[i].Quantity" type="number" step=".001" min=".001" class="form-control quantity" required/></div>
-<div><label>سعر الكيلو</label><input asp-for="Lines[i].UnitPrice" type="number" step=".0001" min="0" class="form-control price" required/></div>
+<div><div class="ledger-field"><label>المادة</label><select asp-for="Lines[i].ItemId" class="form-select material-select" required><option value="">اختر المادة</option>@foreach(var stock in (List<PlasticFactoryManagement.ViewModels.Inventory.MaterialStockViewModel>)ViewBag.Stock){<option value="@stock.ItemId" data-available="@stock.Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture)">@stock.Name · @Labels.Name(stock.Stage) · @stock.Code — @stock.Quantity.ToDisplayNumber() كجم متاح</option>}</select><small class="material-availability muted"></small></div></div>
+<div><div class="ledger-field"><label>الكمية كجم</label><input asp-for="Lines[i].Quantity" type="number" step=".001" min=".001" class="form-control quantity" required/></div></div>
+<div><div class="ledger-field"><label>سعر الكيلو</label><input asp-for="Lines[i].UnitPrice" type="number" step=".0001" min="0" class="form-control price" required/></div></div>
 <div><label>الإجمالي</label><output class="line-total">0</output></div>
 <button type="button" class="btn btn-outline-danger remove-row">حذف</button>
-<div class="allocations"><details open="@(Model.Lines[i].Allocations.Count>0)"><summary>اختيار الدفعات يدويًا (اختياري)</summary><div class="allocation-rows">
-@for(int j=0;j<Model.Lines[i].Allocations.Count;j++){
-<div class="input-row allocation-row"><div><label>الدفعة</label><select asp-for="Lines[i].Allocations[j].BatchId" class="form-select">@foreach(InventoryBatch b in ViewBag.Batches){<option value="@b.Id">@b.Number — @b.Item.Name — @b.AvailableKg.ToDisplayNumber() كجم</option>}</select></div><div><label>كجم</label><input asp-for="Lines[i].Allocations[j].Quantity" type="number" step=".001" min=".001" class="form-control"/></div><button type="button" class="btn btn-outline-danger remove-row">حذف</button></div>
-}</div><button type="button" class="btn btn-sm btn-outline-secondary add-allocation mt-2">إضافة تخصيص</button><p class="muted">اترك الاختيار اليدوي فارغاً لاستخدام الدفعات تلقائياً. صف التخصيص بدون كمية لن يُحفظ.</p></details></div>
+
 </div>}
 </div><button type="button" id="add-line" class="btn btn-outline-secondary mt-3">+ إضافة صنف</button>
-<div class="invoice-summary"><div>إجمالي الفاتورة<strong><output id="document-total">0</output> <small>ج.م</small></strong></div><div><label asp-for="Paid">المحصل الآن</label><input asp-for="Paid" type="number" class="form-control" min="0" step=".01"/></div><div>المتبقي<strong><output id="remaining-total">0</output> <small>ج.م</small></strong></div></div>
-<details class="advanced"><summary>طريقة الدفع وملاحظات</summary><label>طريقة الدفع</label><select asp-for="PaymentMethod" class="form-select">@foreach(var m in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@m">@Labels.Name(m)</option>}</select><p class="muted">الشيك يُسجل من الحسابات، ويُحسب السداد عند صرفه.</p><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></details>
-<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ الصادر</button><a href="/Sales">رجوع</a><span class="muted">يحفظ الفاتورة والكميات والسداد معاً</span></div>
+</section><section class="ledger-workflow-section"><h2><span class="ledger-step">٣</span> الإجمالي والسداد</h2><div class="invoice-summary"><div>إجمالي الفاتورة<strong><output id="document-total">0</output> <small>ج.م</small></strong></div><div><div class="ledger-field"><label asp-for="Paid">المحصل الآن</label><input asp-for="Paid" type="number" class="form-control" min="0" step=".01"/></div></div><div>المتبقي<strong><output id="remaining-total">0</output> <small>ج.م</small></strong></div></div>
+<details class="advanced"><summary>طريقة الدفع وملاحظات</summary><div class="ledger-field"><label>طريقة الدفع</label><select asp-for="PaymentMethod" class="form-select">@foreach(var m in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.Other}){<option value="@m">@Labels.Name(m)</option>}</select></div><p class="muted">الشيك يُسجل من الحسابات، ويُحسب السداد عند صرفه.</p><div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div></details>
+</section><div class="form-footer"><button class="btn btn-primary btn-lg">حفظ الصادر</button><a href="/Sales">رجوع</a><span class="muted">يحفظ الفاتورة والكميات والسداد معاً</span></div>
 </form>
-<template id="batch-options">@foreach(InventoryBatch b in ViewBag.Batches){<option value="@b.Id">@b.Number — @b.Item.Name — @b.AvailableKg.ToDisplayNumber() كجم</option>}</template>
-<div class="modal fade" id="new-party" tabindex="-1" aria-labelledby="new-party-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="new-party-title">عميل جديد</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button></div><form action="/Customers/CreateInline" method="post" data-inline-party data-target-select="CustomerId">@Html.AntiForgeryToken()<div class="modal-body"><div class="alert alert-danger d-none" data-inline-error role="alert"></div><label for="new-party-name">الاسم</label><input id="new-party-name" name="Name" class="form-control" maxlength="160" required/><label for="new-party-phone">التليفون (اختياري)</label><input id="new-party-phone" name="Phone" class="form-control" maxlength="50"/></div><div class="modal-footer"><button class="btn btn-primary">حفظ واختيار العميل</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">رجوع للفاتورة</button></div></form></div></div></div>
+
+<div class="modal fade" id="new-party" tabindex="-1" aria-labelledby="new-party-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="new-party-title">عميل جديد</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button></div><form action="/Customers/CreateInline" method="post" data-inline-party data-target-select="CustomerId">@Html.AntiForgeryToken()<div class="modal-body"><div class="alert alert-danger d-none" data-inline-error role="alert"></div><div class="ledger-field"><label for="new-party-name">الاسم</label><input id="new-party-name" name="Name" class="form-control" maxlength="160" required/></div><div class="ledger-field"><label for="new-party-phone">التليفون (اختياري)</label><input id="new-party-phone" name="Phone" class="form-control" maxlength="50"/></div></div><div class="modal-footer"><button class="btn btn-primary">حفظ واختيار العميل</button><button type="button" class="btn btn-light" data-bs-dismiss="modal">رجوع للفاتورة</button></div></form></div></div></div>
+
+</section>
 @section Scripts{<script src="~/js/workflow.js" asp-append-version="true"></script>}

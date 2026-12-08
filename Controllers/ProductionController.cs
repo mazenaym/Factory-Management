@@ -14,15 +14,20 @@ public class ProductionController(ApplicationDbContext db, ProductionService ser
         return View(await documents.List(DocumentKind.Production, from, to, q, page));
     }
 
-    public async Task<IActionResult> Create(int? batchId, int? stageId)
+    public async Task<IActionResult> Create(int? itemId, int? batchId, int? stageId)
     {
         await Choices();
         var input = new CreateProductionViewModel();
-        if (batchId.HasValue)
+        if (!itemId.HasValue && batchId.HasValue)
         {
-            var batch = await db.Batches.SingleOrDefaultAsync(x => x.Id == batchId && x.AvailableKg > 0);
-            if (batch == null) return NotFound();
-            input.Inputs = [new() { BatchId = batch.Id, Quantity = batch.AvailableKg }];
+            itemId = await db.Batches.Where(x => x.Id == batchId).Select(x => (int?)x.ItemId).SingleOrDefaultAsync();
+            if (!itemId.HasValue) return NotFound();
+        }
+        if (itemId.HasValue)
+        {
+            var stock = await MaterialStockQuery.Balances(db, input.Date).SingleOrDefaultAsync(x => x.ItemId == itemId && x.IsActive);
+            if (stock == null) return NotFound();
+            input.Inputs = [new() { ItemId = stock.ItemId, Quantity = stock.Quantity }];
         }
         if (stageId.HasValue && await db.Set<ProductionStage>().AnyAsync(x => x.Id == stageId && x.IsActive)) input.ProductionStageId = stageId;
         return View(input);
@@ -62,7 +67,7 @@ public class ProductionController(ApplicationDbContext db, ProductionService ser
     private async Task Choices()
     {
         ViewBag.Items = await db.Items.Where(x => x.IsActive).OrderBy(x => x.Name).ToListAsync();
-        ViewBag.Batches = await db.Batches.Include(x => x.Item).Where(x => x.AvailableKg > 0).OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
+        ViewBag.Stock = await MaterialStockQuery.Balances(db).Where(x => x.IsActive).OrderBy(x => x.Name).ThenBy(x => x.ItemId).ToListAsync();
         ViewBag.Stages = await db.Set<ProductionStage>().Where(x => x.IsActive).ToListAsync();
     }
 }

@@ -1,16 +1,22 @@
 @model RecordAttendanceViewModel
 @{ViewData["Title"]="تسجيل الحضور والغياب";}
+<section class="ledger-page ledger-attendance" data-screen="Attendance/Create">
 <div class="page-heading"><div><h1>تسجيل الحضور والغياب</h1></div></div>
-<form method="post" class="panel">
+<partial name="_ScreenContext" model='@(new string[]{"الحضور والأجور","السجل المعتمد بالأجور مقفل. التصحيح المسموح يحفظ القيم السابقة وسبب التعديل."})'/>
+
+<form method="post" class="panel ledger-entry-form">
 <div asp-validation-summary="All"></div>
-<label asp-for="Date">التاريخ</label>
-<input asp-for="Date" type="date" class="form-control" />
-<label asp-for="WorkerId">العامل</label>
-<select asp-for="WorkerId" class="form-select" required><option value="">اختر</option>@foreach(Worker choice in ViewBag.Workers){<option value="@choice.Id">@choice.Name</option>}</select>
-<label>الحالة</label><select asp-for="AttendanceStatus" class="form-select">@foreach(var s in Enum.GetValues<AttendanceStatus>()){<option value="@s">@Labels.Name(s)</option>}</select><label asp-for="DayFraction">نسبة اليوم للدوام الجزئي (مثال 0.5)</label>
-<input asp-for="DayFraction" type="number" class="form-control" min="0" max="1" step=".001"/>
-<label asp-for="OvertimeHours">ساعات إضافية</label>
-<input asp-for="OvertimeHours" type="number" class="form-control" min="0" max="24" step=".001"/>
-<label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea>
+<h2 class="ledger-group-title">العامل واليوم</h2>
+<div class="ledger-field"><label asp-for="Date">التاريخ</label>
+<input asp-for="Date" type="date" class="form-control" /></div>
+<div class="ledger-field"><label asp-for="WorkerId">العامل</label>
+<select asp-for="WorkerId" class="form-select" required><option value="">اختر</option>@foreach(Worker choice in ViewBag.Workers){<option value="@choice.Id">@choice.Name</option>}</select></div>
+<h2 class="ledger-group-title">الحضور والإضافي</h2><div class="ledger-field"><label>الحالة</label><select asp-for="AttendanceStatus" class="form-select">@foreach(var s in Enum.GetValues<AttendanceStatus>()){<option value="@s">@Labels.Name(s)</option>}</select></div><div class="ledger-field"><label asp-for="DayFraction">نسبة اليوم للدوام الجزئي (مثال 0.5)</label>
+<input asp-for="DayFraction" type="number" class="form-control" min="0" max="1" step=".001"/></div>
+<div class="ledger-field"><label asp-for="OvertimeHours">ساعات إضافية</label>
+<input asp-for="OvertimeHours" type="number" class="form-control" min="0" max="24" step=".001"/></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div>
 <button class="btn btn-primary mt-4">حفظ</button>
 </form>
+
+</section>

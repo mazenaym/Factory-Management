@@ -4,14 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] · دفتر المصنع</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="icon" type="image/webp" href="~/images/logo.webp"/>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/figma.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true"/>
 </head>
-<body class="login-page">
+<body class="login-page ledger-shell ledger-auth">
     <main id="main-content" class="login-main">@RenderBody()</main>
+    <footer class="dev-signature">برمجة وتطوير: <strong>Mazen Ayman</strong> <span aria-hidden="true">·</span> <a href="tel:01284628961" dir="ltr">01284628961</a></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/ledger.js" asp-append-version="true"></script>
 </body>
 </html>

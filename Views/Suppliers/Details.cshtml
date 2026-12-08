@@ -1,2 +1,6 @@
 @model Party
+@{ ViewData["Title"] = "حساب المورد: " + Model.Name; }
+<section class="ledger-page ledger-record" data-screen="Suppliers/Details">
+<partial name="_ScreenContext" model='@(new string[]{"حساب المورد","راجع الوارد والسداد في كشف الحساب؛ الرصيد الافتتاحي متاح عند الإنشاء فقط."})'/>
 <partial name="_PartyAccount" model="Model"/>
+</section>

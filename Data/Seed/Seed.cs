@@ -109,12 +109,9 @@ public static class Seed
         await db.SaveChangesAsync();
         var today = BusinessClock.Today;
         var purchase = await sp.GetRequiredService<PurchaseService>().Create(new CreatePurchaseViewModel { Date = today, SupplierId = supplier.Id, Paid = 4000, Lines = [new() { ItemId = mixed.Id, Quantity = 1000, UnitPrice = 7 }] });
-        var source = await db.Batches.SingleAsync(x => x.DocumentLine.DocumentId == purchase);
-        var sort = await sp.GetRequiredService<SortingService>().Create(new CreateSortingViewModel { Date = today, Inputs = [new() { BatchId = source.Id, Quantity = 1000 }], Lines = [new() { ItemId = raw.Id, Quantity = 850 }, new() { ItemId = waste.Id, Quantity = 100 }], WasteKg = 50, WasteReason = "شوائب الفرز" });
-        var sorted = await db.Batches.SingleAsync(x => x.DocumentLine.DocumentId == sort && x.ItemId == raw.Id);
-        var crush = await sp.GetRequiredService<ProductionService>().Create(new CreateProductionViewModel { Date = today, ProductionStageId = crusher.Id, Inputs = [new() { BatchId = sorted.Id, Quantity = 500 }], Lines = [new() { ItemId = crushed.Id, Quantity = 450 }], WasteKg = 50, WasteReason = "فاقد الطحن", CostPerKg = .5m });
-        var cb = await db.Batches.SingleAsync(x => x.DocumentLine.DocumentId == crush);
-        var gran = await sp.GetRequiredService<ProductionService>().Create(new CreateProductionViewModel { Date = today, ProductionStageId = granulator.Id, Inputs = [new() { BatchId = cb.Id, Quantity = 450 }], Lines = [new() { ItemId = granules.Id, Quantity = 420 }], WasteKg = 30, WasteReason = "فاقد التحبيب", CostPerKg = .6m });
+        var sort = await sp.GetRequiredService<SortingService>().Create(new CreateSortingViewModel { Date = today, Inputs = [new() { ItemId = mixed.Id, Quantity = 1000 }], Lines = [new() { ItemId = raw.Id, Quantity = 850 }, new() { ItemId = waste.Id, Quantity = 100 }], WasteKg = 50, WasteReason = "شوائب الفرز" });
+        var crush = await sp.GetRequiredService<ProductionService>().Create(new CreateProductionViewModel { Date = today, ProductionStageId = crusher.Id, Inputs = [new() { ItemId = raw.Id, Quantity = 500 }], Lines = [new() { ItemId = crushed.Id, Quantity = 450 }], WasteKg = 50, WasteReason = "فاقد الطحن", CostPerKg = .5m });
+        var gran = await sp.GetRequiredService<ProductionService>().Create(new CreateProductionViewModel { Date = today, ProductionStageId = granulator.Id, Inputs = [new() { ItemId = crushed.Id, Quantity = 450 }], Lines = [new() { ItemId = granules.Id, Quantity = 420 }], WasteKg = 30, WasteReason = "فاقد التحبيب", CostPerKg = .6m });
         await sp.GetRequiredService<SalesService>().Create(new CreateSaleViewModel { Date = today, CustomerId = customer.Id, Paid = 2000, Lines = [new() { ItemId = granules.Id, Quantity = 300, UnitPrice = 12 }, new() { ItemId = waste.Id, Quantity = 20, UnitPrice = 2 }] });
         Console.WriteLine("Development seed complete: admin@factory.local / Factory-Dev!2026");
     }

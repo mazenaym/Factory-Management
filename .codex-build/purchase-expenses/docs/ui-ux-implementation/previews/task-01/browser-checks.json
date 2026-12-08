@@ -1,0 +1,43 @@
+{
+  "host": "isolated Razor fixture, no database services; not authenticated application",
+  "checks": [
+    "Owner/1366: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Owner/360: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Owner/768: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Owner/1024: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Admin/1366: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Admin/360: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Admin/768: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Admin/1024: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Employee/1366: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Employee/360: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Employee/768: RTL, overflow, role nav, logout form/token, drawer/focus",
+    "Employee/1024: RTL, overflow, role nav, logout form/token, drawer/focus"
+  ],
+  "smoke": [
+    "Dashboard/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Dashboard/360: actual compiled view, empty fixture, business styles unchanged",
+    "Inventory/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Inventory/360: actual compiled view, empty fixture, business styles unchanged",
+    "Purchase/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Purchase/360: actual compiled view, empty fixture, business styles unchanged",
+    "Production/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Production/360: actual compiled view, empty fixture, business styles unchanged",
+    "Attendance/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Attendance/360: actual compiled view, empty fixture, business styles unchanged",
+    "Reports/1366: actual compiled view, empty fixture, business styles unchanged",
+    "Reports/360: actual compiled view, empty fixture, business styles unchanged"
+  ],
+  "errors": [],
+  "extra": [
+    "breakpoint reset",
+    "skip-link keyboard",
+    "anonymous compiled login form"
+  ],
+  "unverified": [
+    "real login/logout",
+    "controller authorization integration",
+    "populated business pages",
+    "200% zoom"
+  ]
+}

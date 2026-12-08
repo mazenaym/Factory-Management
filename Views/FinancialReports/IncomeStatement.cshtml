@@ -1,0 +1,46 @@
+@model IncomeStatementViewModel
+@{
+    ViewData["Title"] = "قائمة الدخل";
+    string N(decimal v) => v.ToString("#,0.00;(#,0.00);0.00");
+    string P(decimal v, decimal basis) => basis == 0 ? "—" : (v / basis * 100).ToString("0.0") + "%";
+    string from = Model.From.ToString("yyyy-MM-dd"), to = Model.To.ToString("yyyy-MM-dd");
+    string cfrom = Model.CompareFrom?.ToString("yyyy-MM-dd") ?? "", cto = Model.CompareTo?.ToString("yyyy-MM-dd") ?? "";
+    ViewData["Extra"] = new Microsoft.AspNetCore.Html.HtmlString("<div class=\"ledger-field\"><label for=\"compare\">المقارنة</label><select id=\"compare\" name=\"compare\" class=\"form-select\">"
+        + $"<option value=\"previous\" {(Model.Compare == "previous" ? "selected" : "")}>الفترة السابقة</option>"
+        + $"<option value=\"lastYear\" {(Model.Compare == "lastYear" ? "selected" : "")}>نفس الفترة العام الماضي</option>"
+        + $"<option value=\"none\" {(Model.Compare == "none" ? "selected" : "")}>بدون مقارنة</option></select></div>");
+    var cols = Model.HasCompare ? 5 : 3;
+}
+<section class="ledger-page ledger-report" data-screen="FinancialReports/IncomeStatement" data-export="income-statement">
+<div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>قائمة الدخل</h1><p class="muted">@Model.RangeLabel@if(Model.HasCompare){<span> · مقارنة بـ @Model.CompareFrom!.Value.ToString("yyyy/MM/dd") – @Model.CompareTo!.Value.ToString("yyyy/MM/dd")</span>}</p></div></div>
+<partial name="_StatementNav"/>
+<partial name="_StatementFilter" model="Model"/>
+<div class="panel"><div class="table-responsive"><table class="table table-sm" data-export-table="income-statement">
+<thead><tr><th>البند</th><th>المبلغ</th><th>% من صافي المبيعات</th>@if(Model.HasCompare){<th>المقارنة</th><th>% من صافي المبيعات</th>}</tr></thead><tbody>
+@{
+    void Section(StatementSection s, bool showTotal)
+    {
+        if (s.Rows.Count == 0) return;
+        <tr class="table-light fw-bold"><td colspan="@cols">@s.Title</td></tr>
+        foreach (var r in s.Rows)
+        {
+            <tr><td style="padding-inline-start:1.2rem"><a href="/Accounting/Ledger?accountId=@r.AccountId&amp;from=@from&amp;to=@to">@r.Code — @r.Name</a></td><td>@N(r.Amount)</td><td>@P(r.Amount, Model.NetSales)</td>
+            @if(Model.HasCompare){<td><a href="/Accounting/Ledger?accountId=@r.AccountId&amp;from=@cfrom&amp;to=@cto">@N(r.Compare ?? 0)</a></td><td>@P(r.Compare ?? 0, Model.CompareNetSales)</td>}</tr>
+        }
+        if (showTotal)
+        {
+            <tr class="fw-bold"><td>إجمالي @s.Title</td><td>@N(s.Total)</td><td>@P(s.Total, Model.NetSales)</td>@if(Model.HasCompare){<td>@N(s.CompareTotal)</td><td>@P(s.CompareTotal, Model.CompareNetSales)</td>}</tr>
+        }
+    }
+    void Total(string label, decimal v, decimal c, string css)
+    {
+        <tr class="@css"><td><strong>@label</strong></td><td><strong>@N(v)</strong></td><td>@P(v, Model.NetSales)</td>@if(Model.HasCompare){<td><strong>@N(c)</strong></td><td>@P(c, Model.CompareNetSales)</td>}</tr>
+    }
+}
+@{ Section(Model.Sales, false); Section(Model.SalesDeductions, true); Total("صافي المبيعات", Model.NetSales, Model.CompareNetSales, "border-top");
+   Section(Model.CostOfSales, true); Total("مجمل الربح", Model.GrossProfit, Model.CompareGrossProfit, "table-info");
+   Section(Model.OtherRevenue, true); Section(Model.Operating, true);
+   Total(Model.NetProfit >= 0 ? "صافي الربح" : "صافي الخسارة", Model.NetProfit, Model.CompareNetProfit, Model.NetProfit >= 0 ? "table-success" : "table-danger"); }
+</tbody></table></div></div>
+<p class="muted">المبالغ من قيود دفتر الأستاذ بتاريخ القيد، باستثناء قيود إقفال السنة وعكسها. القيم بين قوسين سالبة. تكلفة المبيعات تشمل حسابات المجموعة الرئيسية لحساب تكلفة البضاعة المباعة (منها التصنيع العام غير الموزع وخسائر الجرد). اضغط أي رقم لكشف الحساب.</p>
+</section>

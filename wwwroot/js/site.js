@@ -165,3 +165,19 @@ document.querySelectorAll('details').forEach(details => {
         serverError.scrollIntoView({ block: 'center' });
     }
 })();
+// Treasury: show only the accounts that match the chosen payment method (cash -> cash accounts, bank transfer -> bank accounts).
+document.querySelectorAll('[data-cash-account-select]').forEach(select => {
+    const method = select.dataset.cashAccountSelect && document.getElementById(select.dataset.cashAccountSelect);
+    if (!method) return;
+    const sync = () => {
+        const type = method.value === 'Cash' ? 'Cash' : method.value === 'BankTransfer' ? 'Bank' : '';
+        Array.from(select.options).forEach(option => {
+            const hidden = !!type && !!option.dataset.accountType && option.dataset.accountType !== type;
+            option.hidden = hidden;
+            option.disabled = hidden;
+            if (hidden && option.selected) select.value = '';
+        });
+    };
+    method.addEventListener('change', sync);
+    sync();
+});

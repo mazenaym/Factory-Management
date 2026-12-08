@@ -20,8 +20,8 @@ public class DashboardService(ApplicationDbContext db)
             ["المصروفات"] = await db.Set<Expense>().Where(x => x.Date >= from && x.Date <= to).SumAsync(x => x.Amount)
                 + await db.Set<FinancialCorrection>().Where(x => x.ExpenseId != null && x.Date >= from && x.Date <= to).SumAsync(x => x.Amount),
             ["تكاليف التشغيل"] = await production.SumAsync(x => x.DirectCost),
-            ["المخزون الحالي كجم"] = await db.Batches.SumAsync(x => x.AvailableKg),
-            ["هالك قابل للبيع كجم"] = await db.Batches.Where(x => x.Item.Stage == MaterialStage.SellableWaste).SumAsync(x => x.AvailableKg),
+            ["المخزون الحالي كجم"] = await MaterialStockQuery.Balances(db).SumAsync(x => x.Quantity),
+            ["هالك قابل للبيع كجم"] = await MaterialStockQuery.Balances(db).Where(x => x.Stage == MaterialStage.SellableWaste).SumAsync(x => x.Quantity),
             ["مستحق على العملاء"] = await db.Set<LedgerEntry>().Where(x => x.Party.Kind == PartyKind.Customer).SumAsync(x => x.Amount),
             ["مستحق للموردين"] = await db.Set<LedgerEntry>().Where(x => x.Party.Kind == PartyKind.Supplier).SumAsync(x => x.Amount),
             ["مدخلات التصنيع والفرز كجم"] = input,

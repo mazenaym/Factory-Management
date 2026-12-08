@@ -1,0 +1,10 @@
+@model DailyCashSummaryViewModel
+@{ViewData["Title"]="ملخص الخزنة اليومي";}
+<section class="ledger-page ledger-register" data-screen="Treasury/Daily">
+<div class="page-heading"><div><span class="eyebrow">الخزنة والبنوك</span><h1>ملخص يوم @Model.Date.ToString("yyyy/MM/dd")</h1></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<partial name="_TreasuryNav"/>
+<form method="get" class="toolbar d-print-none"><input type="date" name="date" aria-label="التاريخ" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control"/><button class="btn btn-primary">عرض</button></form>
+<div class="metrics"><div class="metric">إجمالي الوارد<strong>@Model.TotalIn.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">إجمالي المنصرف<strong>@Model.TotalOut.ToDisplayNumber() <small>ج.م</small></strong></div><div class="metric">الصافي<strong>@((Model.TotalIn-Model.TotalOut).ToDisplayNumber()) <small>ج.م</small></strong></div></div>
+<div class="panel"><h2>حسب نوع الحركة</h2><div class="table-responsive"><table class="table"><thead><tr><th>النوع</th><th>عدد</th><th>وارد</th><th>منصرف</th></tr></thead><tbody>@foreach(var k in Model.Kinds){<tr><td>@Labels.Treasury(k.Kind)</td><td>@k.Count</td><td>@k.In.ToDisplayNumber()</td><td>@k.Out.ToDisplayNumber()</td></tr>}</tbody></table></div>@if(Model.Kinds.Count==0){<p class="empty-state">لا توجد حركات في هذا اليوم.</p>}</div>
+<div class="panel"><h2>حسب الحساب</h2><div class="table-responsive"><table class="table"><thead><tr><th>الحساب</th><th>وارد</th><th>منصرف</th></tr></thead><tbody>@foreach(var a in Model.Accounts){<tr><td>@a.Account</td><td>@a.In.ToDisplayNumber()</td><td>@a.Out.ToDisplayNumber()</td></tr>}</tbody></table></div></div>
+</section>

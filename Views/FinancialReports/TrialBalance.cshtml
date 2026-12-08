@@ -1,0 +1,26 @@
+@model TrialBalanceViewModel
+@{
+    ViewData["Title"] = "ميزان المراجعة";
+    string N(decimal v) => v == 0 ? "" : v.ToString("#,0.00");
+    string from = Model.From.ToString("yyyy-MM-dd"), to = Model.To.ToString("yyyy-MM-dd");
+    ViewData["Extra"] = new Microsoft.AspNetCore.Html.HtmlString(
+        $"<input type=\"hidden\" name=\"hideZero\" value=\"false\"/><label class=\"form-check\"><input type=\"checkbox\" class=\"form-check-input\" name=\"hideZero\" value=\"true\" {(Model.HideZero ? "checked" : "")}/> إخفاء الأرصدة الصفرية</label>" +
+        $"<label class=\"form-check\"><input type=\"checkbox\" class=\"form-check-input\" name=\"leafOnly\" value=\"true\" {(Model.LeafOnly ? "checked" : "")}/> حسابات الترحيل فقط</label>" +
+        $"<label class=\"form-check\"><input type=\"checkbox\" class=\"form-check-input\" name=\"excludeClosing\" value=\"true\" {(Model.ExcludeClosing ? "checked" : "")}/> قبل قيد إقفال السنة</label>");
+}
+<section class="ledger-page ledger-report" data-screen="FinancialReports/TrialBalance" data-export="trial-balance">
+<div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>ميزان المراجعة</h1><p class="muted">@Model.RangeLabel</p></div></div>
+<partial name="_StatementNav"/>
+<partial name="_StatementFilter" model="Model"/>
+@if(!Model.Balanced){<div class="alert alert-danger" role="alert">تحذير: الميزان غير متوازن. راجع <a href="/Accounting/Integrity">مطابقة الأرصدة</a>.</div>}
+<div class="panel"><div class="table-responsive"><table class="table table-sm" data-export-table="trial-balance">
+<thead><tr><th rowspan="2">الكود</th><th rowspan="2">الحساب</th><th colspan="2">رصيد أول المدة</th><th colspan="2">حركة الفترة</th><th colspan="2">رصيد آخر المدة</th></tr>
+<tr><th>مدين</th><th>دائن</th><th>مدين</th><th>دائن</th><th>مدين</th><th>دائن</th></tr></thead><tbody>
+@foreach(var r in Model.Rows){
+var link = r.IsPosting ? $"/Accounting/Ledger?accountId={r.AccountId}&from={from}&to={to}" : $"/FinancialReports/GeneralLedger?prefix={r.Code}&from={from}&to={to}";
+<tr class="@(r.IsPosting?"":"fw-bold table-light")"><td>@r.Code</td><td style="padding-inline-start:@(r.Depth*1.1)rem"><a href="@link">@r.Name</a></td>
+<td>@N(r.OpeningDebit)</td><td>@N(r.OpeningCredit)</td><td>@N(r.MovementDebit)</td><td>@N(r.MovementCredit)</td><td>@N(r.ClosingDebit)</td><td>@N(r.ClosingCredit)</td></tr>}
+</tbody><tfoot><tr class="fw-bold"><td colspan="2">الإجمالي (حسابات الترحيل)</td><td>@Model.OpeningDebit.ToString("#,0.00")</td><td>@Model.OpeningCredit.ToString("#,0.00")</td><td>@Model.MovementDebit.ToString("#,0.00")</td><td>@Model.MovementCredit.ToString("#,0.00")</td><td>@Model.ClosingDebit.ToString("#,0.00")</td><td>@Model.ClosingCredit.ToString("#,0.00")</td></tr></tfoot>
+</table></div>@if(Model.Rows.Count==0){<p class="empty-state">لا توجد أرصدة أو حركات في هذه الفترة.</p>}</div>
+<p class="muted">الحسابات التجميعية تجمع أرصدة الحسابات الفرعية؛ الإجماليات من حسابات الترحيل فقط. اضغط اسم الحساب لكشف الحساب.</p>
+</section>

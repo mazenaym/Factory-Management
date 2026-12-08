@@ -1,0 +1,15 @@
+@model StartReconciliationViewModel
+@{ViewData["Title"]="التسوية البنكية"; var history=(List<BankReconciliation>)ViewBag.History;}
+<section class="ledger-page ledger-register" data-screen="Reconciliations/Index">
+<div class="page-heading"><div><span class="eyebrow">الخزنة والبنوك</span><h1>التسوية البنكية</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"مطابقة كشف البنك","أدخل رصيد كشف البنك وتاريخه، ثم علّم الحركات التي ظهرت في الكشف. الفرق يجب أن يكون صفراً للاعتماد، أو اعتمد بسبب مكتوب."})'/>
+<form method="post" class="panel ledger-entry-form"><h2>تسوية جديدة</h2><div asp-validation-summary="All"></div>
+<div class="form-grid"><div class="ledger-field"><label asp-for="CashAccountId">الحساب البنكي</label><select asp-for="CashAccountId" class="form-select" required><option value="">اختر</option>@foreach(CashAccount a in ViewBag.BankAccounts){<option value="@a.Id">@a.Name @a.BankName</option>}</select></div>
+<div class="ledger-field"><label asp-for="StatementDate">تاريخ الكشف</label><input asp-for="StatementDate" type="date" class="form-control"/></div>
+<div class="ledger-field"><label asp-for="StatementEndingBalance">رصيد آخر الكشف ج.م</label><input asp-for="StatementEndingBalance" type="number" step=".01" class="form-control" required/></div></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><input asp-for="Notes" class="form-control" maxlength="2000"/></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">بدء التسوية</button></div></form>
+<div class="panel"><h2>سجل التسويات</h2><div class="table-responsive"><table class="table"><thead><tr><th>الحساب</th><th>تاريخ الكشف</th><th>رصيد الكشف</th><th>الحالة</th><th>الفرق عند الاعتماد</th><th>اعتمدها</th></tr></thead><tbody>
+@foreach(var r in history){<tr><td><a href="/Reconciliations/Details/@r.Id">@r.CashAccount.Name</a></td><td>@r.StatementDate.ToString("yyyy/MM/dd")</td><td>@r.StatementEndingBalance.ToDisplayNumber()</td><td>@Labels.Treasury(r.Status)</td><td>@(r.Status==ReconciliationStatus.Finalized?r.FinalDifference.ToDisplayNumber():"")</td><td>@r.FinalizedBy @r.FinalizedAt?.ToString("yyyy/MM/dd")</td></tr>}
+</tbody></table></div>@if(history.Count==0){<p class="empty-state">لا توجد تسويات بعد.</p>}</div>
+</section>

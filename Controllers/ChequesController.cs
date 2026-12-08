@@ -6,7 +6,7 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class ChequesController(ApplicationDbContext db, ChequeService service, ReportService reports) : FactoryController
+public class ChequesController(ApplicationDbContext db, ChequeService service, ReportService reports, TreasuryService treasury) : FactoryController
 {
     public async Task<IActionResult> Index(DateOnly? from, DateOnly? to, int page = 1, int? focusId = null)
     {
@@ -17,6 +17,7 @@ public class ChequesController(ApplicationDbContext db, ChequeService service, R
             if (focused != null) rows.Insert(0, focused);
         }
         ViewBag.Cheques = rows;
+        ViewBag.CashAccounts = await treasury.ActiveAccounts();
         return View(await reports.Get("Cheque", from, to, page));
     }
 
@@ -47,9 +48,9 @@ public class ChequesController(ApplicationDbContext db, ChequeService service, R
     }
 
     [HttpPost]
-    public async Task<IActionResult> ChangeStatus(int id, ChequeStatus status)
+    public async Task<IActionResult> ChangeStatus(int id, ChequeStatus status, int? cashAccountId)
     {
-        await Feedback(() => service.ChangeStatus(id, status));
+        await Feedback(() => service.ChangeStatus(id, status, cashAccountId));
         return RedirectToAction(nameof(Index));
     }
 

@@ -6,7 +6,7 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class CustomersController(ApplicationDbContext db, CustomerService service) : FactoryController
+public class CustomersController(ApplicationDbContext db, CustomerService service, CommercialService commercial) : FactoryController
 {
     [HttpPost]
     public async Task<IActionResult> CreateInline(CreatePartyInlineViewModel input)
@@ -65,6 +65,7 @@ public class CustomersController(ApplicationDbContext db, CustomerService servic
         ViewBag.Entries = await db.Set<LedgerEntry>().Include(x => x.Document).Where(x => x.PartyId == id).OrderBy(x => x.Date).ThenBy(x => x.Id).ToListAsync();
         ViewBag.Documents = await db.Documents.Where(x => x.PartyId == id).OrderByDescending(x => x.Id).ToListAsync();
         ViewBag.Payments = await db.Set<PartyPayment>().Where(x => x.PartyId == id).OrderByDescending(x => x.Id).ToListAsync();
+        ViewBag.Credit = await commercial.Credit(id, BusinessClock.Today); // TASK-054 customer card
         return View(party);
     }
 }

@@ -37,6 +37,9 @@ public class JournalPostingService(ApplicationDbContext db, PostingService posti
         DocumentKind.Purchase => JournalSourceType.Purchase,
         DocumentKind.Sorting => JournalSourceType.Sorting,
         DocumentKind.Production => JournalSourceType.Production,
+        DocumentKind.StockCount or DocumentKind.InventoryAdjustment => JournalSourceType.InventoryAdjustment,
+        DocumentKind.SaleReturn => JournalSourceType.SalesReturn,
+        DocumentKind.PurchaseReturn => JournalSourceType.PurchaseReturn,
         _ => JournalSourceType.OpeningInventory
     };
 
@@ -120,15 +123,52 @@ public class JournalPostingService(ApplicationDbContext db, PostingService posti
     {
         if (account.LinkedAccountId is { } linked) return linked;
         var s = await Settings();
-        var parent = await db.Set<Account>().AsNoTracking().SingleAsync(x => x.Id == (account.Type == CashAccountType.Cash ? s.CashParentAccountId : s.BankParentAccountId));
-        var codes = await db.Set<Account>().Where(x => x.Code.StartsWith(parent.Code) && x.Code.Length == parent.Code.Length + 3).Select(x => x.Code).ToListAsync();
-        var next = codes.Select(x => int.TryParse(x[parent.Code.Length..], out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1;
-        var gl = new Account { Code = parent.Code + next.ToString("D3"), NameAr = Trim(account.Name, 200), Type = AccountType.Asset, ParentId = parent.Id, IsPosting = true, IsSystem = true };
+        var (parent, code) = await NextChildCode(s, account.Type);
+        var gl = new Account { Code = code, NameAr = Trim(account.Name, 200), Type = AccountType.Asset, ParentId = parent.Id, IsPosting = true, IsSystem = true };
         db.Add(gl);
         await db.SaveChangesAsync();
         account.LinkedAccountId = gl.Id;
         await db.SaveChangesAsync();
         return gl.Id;
+    }
+
+    // TASK-059: each channel has its own GL parent (cash, bank, mobile wallets, InstaPay); children get parent code + 3 digits.
+    private static int ParentIdFor(AccountingSettings s, CashAccountType type) => type switch
+    {
+        CashAccountType.Cash => s.CashParentAccountId,
+        CashAccountType.Bank => s.BankParentAccountId,
+        CashAccountType.VodafoneCash => s.MobileWalletsParentAccountId,
+        _ => s.InstaPayParentAccountId
+    };
+
+    private async Task<(Account Parent, string Code)> NextChildCode(AccountingSettings s, CashAccountType type)
+    {
+        var parentId = ParentIdFor(s, type);
+        var parent = await db.Set<Account>().AsNoTracking().SingleAsync(x => x.Id == parentId);
+        var codes = await db.Set<Account>().Where(x => x.Code.StartsWith(parent.Code) && x.Code.Length == parent.Code.Length + 3).Select(x => x.Code).ToListAsync();
+        var next = codes.Select(x => int.TryParse(x[parent.Code.Length..], out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1;
+        return (parent, parent.Code + next.ToString("D3"));
+    }
+
+    // "تغيير نوع حساب" for an account with no movements: its (still empty) GL account moves under the new type's parent.
+    internal async Task MoveCashGl(CashAccount account)
+    {
+        if (account.LinkedAccountId is not { } linked) { await CashGl(account); return; }
+        Rules.Require(!await db.Set<JournalLine>().AnyAsync(x => x.AccountId == linked), "حساب الأستاذ المرتبط له قيود؛ لا يمكن تغيير نوع الحساب");
+        var s = await Settings();
+        var (parent, code) = await NextChildCode(s, account.Type);
+        var gl = await db.Set<Account>().SingleAsync(x => x.Id == linked);
+        gl.ParentId = parent.Id;
+        gl.Code = code;
+    }
+
+    // Creates and links the GL account of every treasury account that has none, without posting any entry (migration/startup step).
+    public async Task<int> LinkMissingCashGl()
+    {
+        var missing = await db.Set<CashAccount>().Where(x => x.LinkedAccountId == null).OrderBy(x => x.Id).ToListAsync();
+        foreach (var account in missing)
+            await CashGl(account);
+        return missing.Count;
     }
 
     private async Task<int> CashGl(int cashAccountId)
@@ -160,8 +200,48 @@ public class JournalPostingService(ApplicationDbContext db, PostingService posti
                 break;
             case DocumentKind.Sale:
                 var cogs = await db.Set<SalesBatchAllocation>().Where(x => x.DocumentLine.DocumentId == documentId).SumAsync(x => x.Cost);
-                lines.Add(s.ReceivablesAccountId, d.Total, d.PartyId, "عميل " + d.Number).Add(s.SalesRevenueAccountId, -d.Total, null, "مبيعات " + d.Number)
+                // TASK-054: gross method. Revenue is credited at the gross value and the sale discount is debited to the
+                // sales-discounts account; receivables carry the NET total (= ledger). Pre-TASK-054 sales have no discount row.
+                var discount = await db.Set<DocumentCommercialTerms>().Where(x => x.DocumentId == documentId).Select(x => (decimal?)x.DiscountTotal).SingleOrDefaultAsync() ?? 0;
+                lines.Add(s.ReceivablesAccountId, d.Total, d.PartyId, "عميل " + d.Number).Add(s.SalesDiscountsAccountId, discount, null, "خصم مبيعات " + d.Number)
+                    .Add(s.SalesRevenueAccountId, -(d.Total + discount), null, "مبيعات " + d.Number)
                     .Add(s.CogsAccountId, cogs, null, "تكلفة مبيعات " + d.Number).Add(s.InventoryAccountId, -cogs, null, "صرف مخزون " + d.Number);
+                break;
+            case DocumentKind.StockCount:
+            case DocumentKind.InventoryAdjustment:
+                // TASK-053: losses at batch cost to the inventory-loss account, gains to the inventory-gain account.
+                // Only the original movements count; the rebuild for a reversal must not net out the cancellation itself.
+                var moves = await db.Set<InventoryTransaction>().Where(x => x.DocumentId == documentId && !x.IsReversal).Select(x => x.Cost).ToListAsync();
+                var loss = -moves.Where(x => x < 0).Sum();
+                var gain = moves.Where(x => x > 0).Sum();
+                lines.Add(s.InventoryLossAccountId, loss, null, "عجز مخزون " + d.Number).Add(s.InventoryAccountId, -loss, null, "عجز مخزون " + d.Number)
+                    .Add(s.InventoryAccountId, gain, null, "زيادة مخزون " + d.Number).Add(s.InventoryGainAccountId, -gain, null, "زيادة مخزون " + d.Number);
+                break;
+            case DocumentKind.SaleReturn:
+            case DocumentKind.PurchaseReturn:
+                // TASK-055. Sales return: Dr sales returns / Cr AR at the credited NET value; good goods Dr inventory / Cr COGS
+                // at the saved allocation cost; damaged goods Dr inventory loss / Cr COGS (their cost leaves COGS as a loss).
+                // Purchase return: Dr AP at the debited NET value / Cr inventory at the batch cost removed; any difference
+                // goes to the purchase-returns account. An optional refund is part of the same entry (AR or AP vs cash/bank).
+                var header = await db.Set<DocumentReturn>().AsNoTracking().SingleAsync(x => x.DocumentId == documentId);
+                var refundGl = header.RefundAmount > 0 ? await MoneyAccount(s, header.RefundCashAccountId, header.RefundTransactionId != null) : 0;
+                if (d.Kind == DocumentKind.SaleReturn)
+                {
+                    var costs = await db.Set<DocumentReturnLine>().Where(x => x.DocumentLine.DocumentId == documentId).Select(x => new { x.Condition, x.Cost }).ToListAsync();
+                    var good = costs.Where(x => x.Condition == ReturnCondition.Good).Sum(x => x.Cost);
+                    var damaged = costs.Where(x => x.Condition == ReturnCondition.Damaged).Sum(x => x.Cost);
+                    lines.Add(s.SalesReturnsAccountId, d.Total, null, "مرتجع مبيعات " + d.Number).Add(s.ReceivablesAccountId, -d.Total, d.PartyId, "عميل " + d.Number)
+                        .Add(s.InventoryAccountId, good, null, "إرجاع للمخزون " + d.Number).Add(s.CogsAccountId, -good, null, "تكلفة مرتجع " + d.Number)
+                        .Add(s.InventoryLossAccountId, damaged, null, "مرتجع تالف " + d.Number).Add(s.CogsAccountId, -damaged, null, "تكلفة مرتجع تالف " + d.Number)
+                        .Add(s.ReceivablesAccountId, header.RefundAmount, d.PartyId, "رد نقدية " + d.Number).Add(refundGl, -header.RefundAmount, null, "رد نقدية " + d.Number);
+                }
+                else
+                {
+                    var removed = -await db.Set<InventoryTransaction>().Where(x => x.DocumentId == documentId && !x.IsReversal).SumAsync(x => x.Cost);
+                    lines.Add(s.PayablesAccountId, d.Total, d.PartyId, "مورد " + d.Number).Add(s.InventoryAccountId, -removed, null, "مرتجع مشتريات " + d.Number)
+                        .Add(s.PurchaseReturnsAccountId, removed - d.Total, null, "فرق تكلفة مرتجع " + d.Number)
+                        .Add(refundGl, header.RefundAmount, null, "استرداد " + d.Number).Add(s.PayablesAccountId, -header.RefundAmount, d.PartyId, "استرداد " + d.Number);
+                }
                 break;
             default:
                 // Sorting / production: value moves between batches; discarded waste carries zero value, so the inventory
@@ -283,6 +363,23 @@ public class JournalPostingService(ApplicationDbContext db, PostingService posti
     }
 
     // ---------------------------------------------------------------- treasury
+
+    // TASK-059 service fee: Dr bank-fees expense / Cr the account's GL account.
+    private async Task<Lines> FeeLines(AccountingSettings s, CashTransaction fee)
+    {
+        var amount = Math.Abs(fee.Amount);
+        return new Lines().Add(s.BankFeesAccountId, amount, null, "رسوم خدمة").Add(await CashGl(fee.CashAccountId), -amount, null, "رسوم خدمة");
+    }
+
+    public async Task PostFee(CashTransaction fee, CashAccount account)
+    {
+        var gate = await Gate(JournalSourceType.TreasuryFee, fee.Date);
+        if (gate == null) return;
+        await db.SaveChangesAsync();
+        await Post(JournalSourceType.TreasuryFee, fee.Id, gate.Value.Date, "رسوم خدمة " + account.Name, await FeeLines(gate.Value.Settings, fee));
+    }
+
+    public Task ReverseFee(CashTransaction fee, DateOnly date, string reason) => Reverse(JournalSourceType.TreasuryFee, fee.Id, date, "عكس رسوم خدمة: " + reason, s => FeeLines(s, fee));
 
     private async Task<Lines> TransferLines(CashTransfer t) => new Lines()
         .Add(await CashGl(t.ToAccountId), t.Amount, null, "تحويل " + t.Number).Add(await CashGl(t.FromAccountId), -t.Amount, null, "تحويل " + t.Number);

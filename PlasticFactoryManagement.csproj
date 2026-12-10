@@ -7,12 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.8">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.8" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- TASK-058: Cairo is embedded so PDF generation never depends on fonts installed on the server. -->
+    <EmbeddedResource Include="wwwroot/fonts/cairo/cairo-400.ttf" LogicalName="Fonts.cairo-400.ttf" />
+    <EmbeddedResource Include="wwwroot/fonts/cairo/cairo-700.ttf" LogicalName="Fonts.cairo-700.ttf" />
   </ItemGroup>
   <ItemGroup>
     <None Update="Data/Seed/master-data.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

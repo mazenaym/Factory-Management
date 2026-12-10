@@ -1,0 +1,17 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model ShrinkageReportViewModel
+@{ViewData["Title"]="تقرير الفاقد وتسويات المخزون";}
+<section class="ledger-page ledger-register" data-screen="InventoryAdjustments/Shrinkage">
+<div class="page-heading"><div><span class="eyebrow">تقارير المخزون</span><h1>تقرير الفاقد وتسويات المخزون</h1><p class="muted">من @Model.From.ToString("yyyy/MM/dd") إلى @Model.To.ToString("yyyy/MM/dd"). القيمة بتكلفة الدفعة؛ السالب = عجز. الملغى مستبعد.</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<partial name="_ExportButton" model='@("Shrinkage")'/>
+<form method="get" class="panel toolbar d-print-none"><div class="ledger-field"><label for="from">من</label><input id="from" type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/></div><div class="ledger-field"><label for="to">إلى</label><input id="to" type="date" name="to" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/></div>
+<div class="ledger-field"><label for="reason">السبب</label><select id="reason" name="reason" class="form-select"><option value="">كل الأسباب</option>@foreach(var r in Enum.GetValues<AdjustmentReason>()){<option value="@r" selected="@(Model.Reason==r)">@Labels.Stock(r)</option>}</select></div><button class="btn btn-primary">عرض</button></form>
+<section class="panel"><h2>الإجمالي حسب السبب</h2><div class="table-responsive"><table class="table mb-0"><thead><tr><th>السبب</th><th>عدد</th><th>كجم</th><th>القيمة ج.م</th></tr></thead><tbody>
+@foreach(var t in Model.Totals){<tr><td>@t.Label</td><td>@t.Count</td><td>@t.Kg.ToDisplayNumber()</td><td>@t.Value.ToDisplayNumber()</td></tr>}
+@if(Model.Totals.Count==0){<tr><td colspan="4" class="empty-state">لا توجد تسويات في الفترة.</td></tr>}else{<tr><th>الإجمالي</th><th>@Model.Totals.Sum(x=>x.Count)</th><th>@Model.Totals.Sum(x=>x.Kg).ToDisplayNumber()</th><th>@Model.Totals.Sum(x=>x.Value).ToDisplayNumber()</th></tr>}
+</tbody></table></div></section>
+<h2>التفاصيل (التسويات اليدوية)</h2>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الرقم</th><th>التاريخ</th><th>المادة</th><th>الدفعة</th><th>كجم</th><th>القيمة ج.م</th><th>السبب</th></tr></thead><tbody>
+@foreach(var r in Model.Rows){<tr><td><a href="/InventoryAdjustments/Details/@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.ItemName</td><td>@r.BatchNumber</td><td>@r.Kg.ToDisplayNumber()</td><td>@r.Cost.ToDisplayNumber()</td><td>@Labels.Stock(r.Reason) — @r.ReasonText</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

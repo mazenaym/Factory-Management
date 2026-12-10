@@ -1,0 +1,12 @@
+{
+  "name": "factory-ui-smoke",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "audit:before": "set SHOT_DIR=../docs/ui-audit/before&& node ui-smoke/capture.cjs",
+    "audit:after": "set SHOT_DIR=../docs/ui-audit/after&& node ui-smoke/capture.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0"
+  }
+}

@@ -1,44 +1,121 @@
+@using PlasticFactoryManagement.Helpers
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var authenticated = User.Identity?.IsAuthenticated == true;
     var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
-    var area = controller switch {
-        "Purchases" => "incoming", "Sales" => "outgoing",
-        "Operations" or "Sorting" or "Production" or "Inventory" => "operations",
-        "Accounts" or "Suppliers" or "Customers" or "Payments" or "Expenses" or "Cheques" or "Associations" or "FinancialCorrections" or "Treasury" or "Reconciliations" or "Accounting" or "Fiscal" => "accounts",
-        "Workers" or "Attendance" or "WorkerAdvances" or "Payroll" => "workers",
-        "More" or "Items" or "ProductionStages" or "ExpenseCategories" => "more", "Reports" or "FinancialReports" => "reports", _ => "home"
+    var groups = AppNavigation.For(finance);
+    var active = AppNavigation.Active(groups, Context.Request.Path.Value ?? "/");
+    var activeGroup = AppNavigation.GroupOf(groups, active);
+    var name = User.Identity?.Name ?? "";
+    var role = User.IsInRole("Owner") ? "صاحب المصنع" : User.IsInRole("Admin") ? "مسؤول النظام" : "المخزون";
+    // Command palette index: every screen + quick-create actions + keyword search targets (existing ?q= filters).
+    var palette = new {
+        screens = groups.SelectMany(g => g.Links.Select(l => new { href = l.Href, label = l.Label, group = g.Label, keywords = l.Keywords ?? [] }))
+            .Prepend(new { href = "/", label = "لوحة التحكم", group = "الرئيسية", keywords = new[] { "الرئيسية", "داشبورد" } }),
+        actions = finance ? AppNavigation.QuickCreate.Select(l => new { href = l.Href, label = "إنشاء " + l.Label, group = "جديد", keywords = l.Keywords ?? [] }) : [],
+        search = finance ? AppNavigation.SearchTargets.Select(t => new { href = t.Href, label = t.Label }) : AppNavigation.SearchTargets.Where(t => t.Href == "/Inventory").Select(t => new { href = t.Href, label = t.Label })
     };
-    ViewData["NavigationArea"] = area;
+    var paletteJson = System.Text.Json.JsonSerializer.Serialize(palette, new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
 }
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>@ViewData["Title"] · دفتر المصنع</title>
-<link rel="icon" type="image/webp" href="~/images/logo.webp"/>
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/><link rel="stylesheet" href="~/css/figma.css" asp-append-version="true"/>
-<link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true"/></head>
-<body class="factory-ui ledger-shell" data-page="@controller">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B1F3A" />
+    <title>@ViewData["Title"] · دفتر المصنع</title>
+    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/logo-mark.svg" />
+    <link rel="apple-touch-icon" href="~/images/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="~/site.webmanifest" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cairo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/figma.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+    <script>try{if(localStorage.getItem('app.sidebar')==='collapsed')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}</script>
+</head>
+<body class="ledger-shell app-shell" data-page="@controller">
 <a href="#main-content" class="skip-link">انتقل إلى المحتوى</a>
-@if(User.Identity?.IsAuthenticated == true){<partial name="_Sidebar"/>}
-<div class="factory-main">
-<header class="factory-topbar">
-<div class="factory-crumb"><button type="button" class="icon-button nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><partial name="_Icon" model='@("menu")'/></button><nav class="ledger-breadcrumb" aria-label="مسار الصفحة"><a href="/">دفتر المصنع</a><span aria-hidden="true">/</span><b aria-current="page">@ViewData["Title"]</b></nav></div>
-<div class="top-actions"><span class="today"><partial name="_Icon" model='@("calendar")'/>@BusinessClock.Today.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("ar-EG"))</span>
-@if(User.Identity?.IsAuthenticated == true){<form asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-sm btn-outline-secondary">تسجيل الخروج</button></form>}</div>
-</header>
-<main id="main-content" tabindex="-1">
-
-@if(finance && area=="accounts" && controller!="Accounts") {<partial name="_AccountsNav"/>}
-@if(finance && area=="workers" && controller!="Workers") {<div class="section-nav"><a href="/Workers">العمال</a><a href="/Attendance/Day">حضور اليوم</a><a href="/Payroll">الأجور</a><a href="/WorkerAdvances">السلف</a></div>}
-@if(finance && area=="operations") {<nav class="section-nav" aria-label="التشغيل"><a href="/Operations">تشغيل المخزون</a><a href="/Inventory">المخزون</a><a href="/Sorting">سجل الفرز</a><a href="/Production">سجل التشغيل</a></nav>}
-<partial name="_Notifications"/>
-<div class="ledger-content">@RenderBody()</div>
-<footer class="dev-signature">برمجة وتطوير: <strong>Mazen Ayman</strong> <span aria-hidden="true">·</span> <a href="tel:01284628961" dir="ltr">01284628961</a></footer>
-</main></div>
-<script src="~/lib/jquery/dist/jquery.min.js"></script><script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="~/js/decimal-format.js" asp-append-version="true"></script><script src="~/js/site.js" asp-append-version="true"></script>
-<script src="~/js/figma.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts",required:false)
+@if (authenticated) {<partial name="_Sidebar" />}
+<div class="app-main">
+    <header class="app-topbar">
+        <div class="app-topbar-start">
+            @if (authenticated) {<button type="button" class="app-icon-btn app-nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><partial name="_Icon" model='@("menu")'/></button>}
+            <nav class="app-breadcrumb" aria-label="مسار الصفحة">
+                <a href="/">الرئيسية</a>
+                @if (activeGroup != null) {<span class="app-breadcrumb-sep" aria-hidden="true">/</span><span class="app-breadcrumb-group">@activeGroup.Label</span>}
+                <span class="app-breadcrumb-sep" aria-hidden="true">/</span><b aria-current="page">@ViewData["Title"]</b>
+            </nav>
+        </div>
+        @if (authenticated)
+        {
+            <div class="app-topbar-end">
+                <button type="button" class="app-search-trigger" data-palette-open aria-haspopup="dialog" aria-label="بحث سريع (Ctrl+K)">
+                    <partial name="_Icon" model='@("search")'/><span class="app-search-label">ابحث عن شاشة، عميل، صنف، فاتورة…</span><kbd dir="ltr">Ctrl K</kbd>
+                </button>
+                @if (finance)
+                {
+                    <div class="app-menu" data-menu>
+                        <button type="button" class="btn btn-primary app-new-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-create"><partial name="_Icon" model='@("plus")'/><span>جديد</span></button>
+                        <div class="app-menu-panel" id="quick-create" role="menu" hidden>
+                            @foreach (var item in AppNavigation.QuickCreate)
+                            {<a role="menuitem" href="@item.Href"><partial name="_Icon" model="item.Icon"/><span>@item.Label</span></a>}
+                        </div>
+                    </div>
+                }
+                <div class="app-menu" data-menu>
+                    <button type="button" class="app-user-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu" aria-label="حساب المستخدم: @name">
+                        <span class="app-avatar" aria-hidden="true">@(name.Length > 0 ? name[..1].ToUpperInvariant() : "م")</span>
+                        <span class="app-user-text"><strong dir="auto">@name</strong><small>@role</small></span>
+                    </button>
+                    <div class="app-menu-panel app-menu-panel-end" id="user-menu" role="menu" hidden>
+                        <div class="app-menu-meta"><strong dir="auto">@name</strong><small>@role · @BusinessClock.Today.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("ar-EG"))</small></div>
+                        @if (finance) {<a role="menuitem" href="/CompanySettings"><partial name="_Icon" model='@("settings")'/><span>بيانات الشركة</span></a>}
+                        <form asp-controller="Account" asp-action="Logout" method="post"><button role="menuitem" type="submit"><partial name="_Icon" model='@("logout")'/><span>تسجيل الخروج</span></button></form>
+                    </div>
+                </div>
+            </div>
+        }
+    </header>
+    <div class="print-header" aria-hidden="true">
+        <img src="~/images/brand/logo-print.png" alt="" width="150" />
+        <div><strong>دفتر المصنع</strong><span>@ViewData["Title"]</span></div>
+        <small dir="ltr">@BusinessClock.Today.ToString("yyyy-MM-dd")</small>
+    </div>
+    <main id="main-content" tabindex="-1">
+        <div class="ledger-content">@RenderBody()</div>
+        <footer class="dev-signature">برمجة وتطوير: <strong>Mazen Ayman</strong> <span aria-hidden="true">·</span> <a href="tel:01284628961" dir="ltr">01284628961</a></footer>
+    </main>
+</div>
+<partial name="_Notifications" />
+@if (authenticated)
+{
+    <dialog class="app-palette" aria-label="بحث سريع" data-palette>
+        <div class="app-palette-box">
+            <div class="app-palette-input"><partial name="_Icon" model='@("search")'/><input type="search" placeholder="اكتب اسم شاشة أو عميل أو صنف أو رقم فاتورة…" aria-label="بحث" aria-controls="palette-results" aria-autocomplete="list" autocomplete="off" spellcheck="false" /><kbd>Esc</kbd></div>
+            <ul class="app-palette-results" id="palette-results" role="listbox" aria-label="النتائج"></ul>
+            <p class="app-palette-hint"><kbd>↑</kbd><kbd>↓</kbd> للتنقل · <kbd>Enter</kbd> للفتح · <kbd>Ctrl K</kbd> للفتح من أي شاشة</p>
+        </div>
+        <script type="application/json" data-palette-index>@Html.Raw(paletteJson)</script>
+    </dialog>
+}
+<dialog class="app-confirm" data-confirm-dialog aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form method="dialog">
+        <div class="app-confirm-icon" aria-hidden="true"><partial name="_Icon" model='@("alert")'/></div>
+        <h2 id="confirm-title">تأكيد الإجراء</h2>
+        <p id="confirm-text"></p>
+        <div class="app-confirm-actions"><button value="cancel" class="btn btn-light" autofocus>إلغاء</button><button value="ok" class="btn btn-danger" data-confirm-ok>تأكيد</button></div>
+    </form>
+</dialog>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/decimal-format.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
 <script src="~/js/ledger.js" asp-append-version="true"></script>
-</body></html>
-
+<script src="~/js/app-shell.js" asp-append-version="true"></script>
+</body>
+</html>

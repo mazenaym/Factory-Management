@@ -13,7 +13,7 @@
 <input asp-for="Amount" type="number" class="form-control" step=".01" min=".01" required/></div>
 <div class="ledger-field"><label asp-for="WorkerId">العامل</label>
 <select asp-for="WorkerId" class="form-select" required><option value="">اختر</option>@foreach(Worker choice in ViewBag.Workers){<option value="@choice.Id">@choice.Name</option>}</select></div>
-<partial name="~/Views/Treasury/_CashAccountSelect.cshtml" model='(nameof(Model.PaidFromAccountId), Model.PaidFromAccountId, (string?)null)'/>
+<partial name="~/Views/Treasury/_CashAccountSelect.cshtml" model='(nameof(Model.PaidFromAccountId), Model.PaidFromAccountId, (string?)null)'/><partial name="~/Views/Treasury/_ApplyFee.cshtml" model='"ApplyFee"'/>
 <div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div>
 <button class="btn btn-primary mt-4">حفظ</button>
 </form>

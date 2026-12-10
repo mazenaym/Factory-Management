@@ -220,16 +220,23 @@ public class FinancialReportService(ApplicationDbContext db, JournalPostingServi
         await Resolve(m, f);
         var s = await journal.Settings();
         var gl = await Lines(includeClosing: false)
-            .Where(x => x.JournalEntry.Date >= m.From && x.JournalEntry.Date <= m.To && (x.AccountId == s.SalesRevenueAccountId || x.AccountId == s.CogsAccountId))
+            .Where(x => x.JournalEntry.Date >= m.From && x.JournalEntry.Date <= m.To && (x.AccountId == s.SalesRevenueAccountId || x.AccountId == s.SalesDiscountsAccountId || x.AccountId == s.CogsAccountId))
             .Select(x => new { x.AccountId, Net = x.Debit - x.Credit, x.JournalEntry.SourceType, x.JournalEntry.OriginalSourceType, x.JournalEntry.SourceId }).ToListAsync();
-        m.GlRevenue = -gl.Where(x => x.AccountId == s.SalesRevenueAccountId).Sum(x => x.Net);
+        // TASK-054 sales are posted gross with the discount in its own account; operational revenue is NET, so the GL side
+        // compares revenue net of sales discounts.
+        m.GlRevenue = -gl.Where(x => x.AccountId == s.SalesRevenueAccountId || x.AccountId == s.SalesDiscountsAccountId).Sum(x => x.Net);
         m.GlCogs = gl.Where(x => x.AccountId == s.CogsAccountId).Sum(x => x.Net);
 
         var sales = await db.Set<MaterialDocumentLine>().AsNoTracking()
             .Where(x => x.Document.Kind == DocumentKind.Sale && x.Document.Status == DocumentStatus.Finalized && x.Document.Date >= m.From && x.Document.Date <= m.To)
             .Select(x => new { x.Document.Date, x.Total, Cost = x.Allocations.Sum(a => a.Cost) }).ToListAsync();
         m.OperationalRevenue = sales.Sum(x => x.Total);
-        m.OperationalCogs = sales.Sum(x => x.Cost);
+        // TASK-055: returned cost (good and damaged) leaves COGS on the return date; returned revenue is booked to the
+        // sales-returns account, not the revenue account, so only the cost side enters this comparison.
+        var returnCosts = await db.Set<DocumentReturnLine>().AsNoTracking()
+            .Where(x => x.DocumentLine.Document.Kind == DocumentKind.SaleReturn && x.DocumentLine.Document.Status == DocumentStatus.Finalized && x.DocumentLine.Document.Date >= m.From && x.DocumentLine.Document.Date <= m.To)
+            .Select(x => new { x.DocumentLine.Document.Date, x.Cost }).ToListAsync();
+        m.OperationalCogs = sales.Sum(x => x.Cost) - returnCosts.Sum(x => x.Cost);
 
         // GL gross profit per line: revenue credit and COGS debit both reduce/increase (credit − debit).
         decimal GrossOf(Func<JournalSourceType, JournalSourceType?, bool> match) => -gl.Where(x => match(x.SourceType, x.OriginalSourceType)).Sum(x => x.Net);
@@ -237,10 +244,15 @@ public class FinancialReportService(ApplicationDbContext db, JournalPostingServi
         var cancelled = (await db.Documents.Where(x => saleEntryIds.Contains(x.Id) && x.Status == DocumentStatus.Cancelled).Select(x => x.Id).ToListAsync()).ToHashSet();
         var cancelledGross = -gl.Where(x => x.SourceType == JournalSourceType.Sale && x.SourceId != null && cancelled.Contains(x.SourceId.Value)).Sum(x => x.Net);
         var reversals = GrossOf((t, o) => t == JournalSourceType.Reversal && o == JournalSourceType.Sale);
-        var other = GrossOf((t, o) => t != JournalSourceType.Sale && !(t == JournalSourceType.Reversal && o == JournalSourceType.Sale));
-        var preCutover = s.ActivatedOn is { } activated ? sales.Where(x => x.Date < activated).Sum(x => x.Total - x.Cost) : m.OperationalGross;
+        var returnEntryIds = gl.Where(x => x.SourceType == JournalSourceType.SalesReturn && x.SourceId != null).Select(x => x.SourceId!.Value).Distinct().ToList();
+        var cancelledReturns = (await db.Documents.Where(x => returnEntryIds.Contains(x.Id) && x.Status == DocumentStatus.Cancelled).Select(x => x.Id).ToListAsync()).ToHashSet();
+        var cancelledReturnGross = -gl.Where(x => x.SourceType == JournalSourceType.SalesReturn && x.SourceId != null && cancelledReturns.Contains(x.SourceId.Value)).Sum(x => x.Net)
+            + GrossOf((t, o) => t == JournalSourceType.Reversal && o == JournalSourceType.SalesReturn);
+        var other = GrossOf((t, o) => t != JournalSourceType.Sale && t != JournalSourceType.SalesReturn && !(t == JournalSourceType.Reversal && (o == JournalSourceType.Sale || o == JournalSourceType.SalesReturn)));
+        var preCutover = s.ActivatedOn is { } activated ? sales.Where(x => x.Date < activated).Sum(x => x.Total - x.Cost) + returnCosts.Where(x => x.Date < activated).Sum(x => x.Cost) : m.OperationalGross;
         m.Items.Add(new("قيود بيع لفواتير أُلغيت لاحقاً (التقرير التشغيلي يستبعد الملغى حسب حالته الحالية)", -cancelledGross));
         m.Items.Add(new("قيود عكس إلغاء المبيعات بتاريخ الإلغاء داخل الفترة (التقرير التشغيلي لا يسجل عكساً)", -reversals));
+        m.Items.Add(new("قيود مرتجعات مبيعات أُلغيت وعكسها داخل الفترة (التقرير التشغيلي يستبعد المرتجع الملغى)", -cancelledReturnGross));
         m.Items.Add(new("قيود يدوية أو أخرى على حسابي المبيعات وتكلفة المبيعات", -other));
         m.Items.Add(new(s.ActivatedOn == null ? "المحاسبة غير مفعلة: كل مبيعات الفترة خارج دفتر الأستاذ" : $"مبيعات قبل تفعيل المحاسبة ({s.ActivatedOn:yyyy/MM/dd}) — أرصدتها داخل القيد الافتتاحي", preCutover));
 

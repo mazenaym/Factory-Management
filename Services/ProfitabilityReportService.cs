@@ -20,7 +20,7 @@ public class ProfitabilityReportService(ApplicationDbContext db)
         MaterialStage.Mixed or MaterialStage.SortedRaw => "خامات", MaterialStage.Crushed => "تحت التشغيل",
         MaterialStage.Granulated => "منتج تام", MaterialStage.SellableWaste => "هالك قابل للبيع", _ => "أخرى — غير مصنف"
     };
-    sealed record Portion(int SourceId, int ItemId, DateOnly Date, int CustomerId, decimal Kg, decimal Revenue, decimal Cost);
+    sealed record Portion(int SourceId, int ItemId, DateOnly Date, int CustomerId, decimal Kg, decimal Revenue, decimal Cost, bool Return = false, decimal DamagedCost = 0);
     sealed record StockPortion(int SourceId, int BatchId, int ItemId, decimal Kg, decimal Cost, DateOnly Date);
 
     public async Task<ProfitabilityReportViewModel> Get(ProfitabilityFilter f)
@@ -50,6 +50,7 @@ public class ProfitabilityReportService(ApplicationDbContext db)
         var r = new ProfitabilityReportViewModel { Filter = f, Title = Sections[f.Section], Items = items,
             Suppliers = parties.Where(x => x.Kind == PartyKind.Supplier).ToList(), Customers = parties.Where(x => x.Kind == PartyKind.Customer).ToList(), SourceBatches = roots };
         r.Notices.Add("المبيعات بتاريخ المستند المعتمد؛ الملغى مستبعد حسب حالته الحالية حتى لو أُلغي لاحقاً. لا يمثل هذا إقفالاً تاريخياً أو إعادة بناء أرصدة مخزون نهاية شهر سابق.");
+        r.Notices.Add("مرتجعات المبيعات المعتمدة تُطرح بتاريخ المرتجع: إيرادها بالسعر الصافي الأصلي وتكلفتها بتكلفة البيع المحفوظة (السليم والتالف؛ التالف يظهر خسارة منفصلة). الإيراد والتكلفة والكميات صافية بعد المرتجعات.");
         r.Notices.Add("الإجماليات لكل النتائج المطابقة، وليست الصفحة فقط. التكلفة تاريخية محفوظة وليست مشتريات الشهر أو سعر السوق.");
         var origins = (await db.Set<BatchOrigin>().AsNoTracking().OrderBy(x => x.SourceBatchId).ToListAsync()).ToLookup(x => x.BatchId);
         var rootIds = roots.Select(x => x.Id).ToHashSet();
@@ -92,6 +93,35 @@ public class ProfitabilityReportService(ApplicationDbContext db)
                         sale.Document.PartyId!.Value, kg[s], revenue[s], cost[s]));
             }
         }
+        // TASK-055: finalized sales returns are negative portions on the RETURN date: revenue at the credited NET value and
+        // cost at the saved allocation cost (good and damaged goods both leave COGS; the damaged cost is shown as a loss).
+        var returnLines = await db.Set<DocumentReturnLine>().AsNoTracking().Include(x => x.DocumentLine).ThenInclude(x => x.Document).Include(x => x.Allocations)
+            .Where(x => x.DocumentLine.Document.Kind == DocumentKind.SaleReturn && x.DocumentLine.Document.Status == DocumentStatus.Finalized && x.DocumentLine.Document.Date <= f.To).ToListAsync();
+        foreach (var ret in returnLines.Where(x => ItemMatches(x.DocumentLine.ItemId) && (!f.CustomerId.HasValue || x.DocumentLine.Document.PartyId == f.CustomerId)))
+        {
+            var line = ret.DocumentLine;
+            var damaged = ret.Condition == ReturnCondition.Damaged;
+            var allocations = ret.Allocations.OrderBy(x => x.Id).ToList();
+            Rules.Require(allocations.Count > 0 && allocations.Sum(x => x.Quantity) == line.Quantity, "تخصيصات المرتجع غير مكتملة؛ لا يمكن حساب ربحية موثوقة");
+            if (!needsAncestry)
+            {
+                portions.Add(new(0, line.ItemId, line.Document.Date, line.Document.PartyId!.Value, -line.Quantity, -line.Total, -ret.Cost, true, damaged ? ret.Cost : 0));
+                continue;
+            }
+            var revenues = Rules.Allocate(line.Total, allocations.Select(x => x.Quantity).ToArray());
+            for (var a = 0; a < allocations.Count; a++)
+            {
+                var allocation = allocations[a];
+                var evidence = Evidence(allocation.BatchId);
+                var weights = evidence.Select(x => x.Quantity).ToArray();
+                var kg = Rules.Allocate(allocation.Quantity, weights);
+                var revenue = Rules.Allocate(revenues[a], weights);
+                var cost = Rules.Allocate(allocation.Cost, weights);
+                for (var s = 0; s < evidence.Count; s++)
+                    if (selectedRoots.Contains(evidence[s].SourceBatchId)) portions.Add(new(evidence[s].SourceBatchId, line.ItemId, line.Document.Date,
+                        line.Document.PartyId!.Value, -kg[s], -revenue[s], -cost[s], true, damaged ? cost[s] : 0));
+            }
+        }
         var stock = new List<StockPortion>();
         foreach (var batch in batches.Where(x => x.AvailableKg > 0 && ItemMatches(x.ItemId)))
         {
@@ -108,10 +138,24 @@ public class ProfitabilityReportService(ApplicationDbContext db)
                 if (selectedRoots.Contains(evidence[s].SourceBatchId)) stock.Add(new(evidence[s].SourceBatchId, batch.Id, batch.ItemId, kg[s], cost[s], batch.Date));
         }
         var current = portions.Where(x => x.Date >= f.From).ToList();
+        // TASK-054: revenue is NET of discounts (line totals are net). Gross and discount are shown beside it when the
+        // report is not split by source batch (discounts are not attributed to sources).
+        decimal? saleDiscount = null;
+        if (!needsAncestry)
+            saleDiscount = (await db.Set<DocumentLineCommercial>().AsNoTracking()
+                .Where(x => x.DocumentLine.Document.Kind == DocumentKind.Sale && x.DocumentLine.Document.Status == DocumentStatus.Finalized && x.DocumentLine.Document.Date >= f.From && x.DocumentLine.Document.Date <= f.To
+                    && (!f.CustomerId.HasValue || x.DocumentLine.Document.PartyId == f.CustomerId))
+                .Select(x => new { x.DocumentLine.ItemId, Discount = x.DiscountAmount + x.DocumentDiscountShare }).ToListAsync())
+                .Where(x => ItemMatches(x.ItemId)).Sum(x => x.Discount);
         var rows = new List<string[]>();
         void SaleTotals()
         {
             var kg = current.Sum(x => x.Kg); var revenue = current.Sum(x => x.Revenue); var cost = current.Sum(x => x.Cost);
+            var returned = current.Where(x => x.Return).ToList();
+            if (returned.Count > 0)
+                r.Totals.AddRange([new("إيراد المبيعات قبل المرتجعات", revenue - returned.Sum(x => x.Revenue)), new("مرتجعات المبيعات", -returned.Sum(x => x.Revenue)),
+                    new("تكلفة المرتجعات المخصومة من COGS", -returned.Sum(x => x.Cost)), new("منها تكلفة مرتجعات تالفة (خسارة)", returned.Sum(x => x.DamagedCost))]);
+            if (saleDiscount.HasValue) r.Totals.AddRange([new("إيراد قبل الخصم", revenue + saleDiscount.Value), new("خصم مبيعات", saleDiscount.Value)]);
             r.Totals.AddRange([new("بيع كجم", kg, "N6"), new("إيراد البيع", revenue), new("تكلفة البضاعة المباعة", cost), new("مجمل الربح", revenue - cost),
                 new("متوسط بيع / كجم", kg == 0 ? null : revenue / kg), new("متوسط تكلفة مباعة / كجم", kg == 0 ? null : cost / kg),
                 new("هامش مجمل الربح %", revenue == 0 ? null : (revenue - cost) / revenue * 100, "N2")]);
@@ -181,7 +225,7 @@ public class ProfitabilityReportService(ApplicationDbContext db)
                 break;
         }
         r.RowCount = rows.Count;
-        r.Rows = rows.Skip((f.Page - 1) * 50).Take(50).ToList();
+        r.Rows = rows.Skip((f.Page - 1) * f.PageSize).Take(f.PageSize).ToList();
         await transaction.CommitAsync();
         return r;
 

@@ -19,5 +19,9 @@ public enum JournalSourceType
     CashOpening = 15,     // CashTransaction id
     Manual = 16,          // SourceId null
     Reversal = 17,        // OriginalSourceType + SourceId name the reversed source
-    YearClosing = 18      // TASK-052 year-end closing (SourceId null; FiscalYear.ClosingEntryId links it)
+    YearClosing = 18,     // TASK-052 year-end closing (SourceId null; FiscalYear.ClosingEntryId links it)
+    InventoryAdjustment = 19,// TASK-053 stock count / manual adjustment (MaterialDocument id)
+    SalesReturn = 20,     // TASK-055 sales return (MaterialDocument id)
+    PurchaseReturn = 21,  // TASK-055 purchase return (MaterialDocument id)
+    TreasuryFee = 22      // TASK-059 service fee (fee CashTransaction id)
 }

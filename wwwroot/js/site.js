@@ -1,6 +1,7 @@
 document.addEventListener('click', event => {
-    const confirmButton = event.target.closest('[data-confirm]');
-    if (confirmButton && !confirm(confirmButton.dataset.confirm)) event.preventDefault();
+    // [data-confirm] is handled by app-shell.js (styled dialog); fall back to the native prompt if the shell is absent.
+    const confirmButton = event.target.closest('[data-confirm]:not(form)');
+    if (confirmButton && !window.appConfirm && !confirm(confirmButton.dataset.confirm)) event.preventDefault();
     const toggle = event.target.closest('.nav-toggle');
     if (toggle && !document.body.classList.contains("factory-ui")) {
         const collapsed = document.body.classList.toggle('nav-collapsed');
@@ -165,19 +166,36 @@ document.querySelectorAll('details').forEach(details => {
         serverError.scrollIntoView({ block: 'center' });
     }
 })();
-// Treasury: show only the accounts that match the chosen payment method (cash -> cash accounts, bank transfer -> bank accounts).
+// Treasury (TASK-059): show only the accounts that match the chosen payment method and preselect the default account of that type.
+// Mapping (same rule as TreasuryService.AccountTypesFor): Cash -> Cash, BankTransfer -> Bank, VodafoneCash -> VodafoneCash, InstaPay -> InstaPay,
+// Cheque -> Cash or Bank (cheque module only), Other / empty -> every account.
 document.querySelectorAll('[data-cash-account-select]').forEach(select => {
     const method = select.dataset.cashAccountSelect && document.getElementById(select.dataset.cashAccountSelect);
     if (!method) return;
-    const sync = () => {
-        const type = method.value === 'Cash' ? 'Cash' : method.value === 'BankTransfer' ? 'Bank' : '';
+    const types = { Cash: ['Cash'], BankTransfer: ['Bank'], VodafoneCash: ['VodafoneCash'], InstaPay: ['InstaPay'], Cheque: ['Cash', 'Bank'] };
+    const sync = (userChange) => {
+        const allowed = types[method.value] || null;
         Array.from(select.options).forEach(option => {
-            const hidden = !!type && !!option.dataset.accountType && option.dataset.accountType !== type;
+            const hidden = !!allowed && !!option.dataset.accountType && !allowed.includes(option.dataset.accountType);
             option.hidden = hidden;
             option.disabled = hidden;
             if (hidden && option.selected) select.value = '';
         });
+        if (allowed && (userChange || !select.value)) {
+            const preferred = Array.from(select.options).find(o => !o.disabled && o.dataset.default === 'true' && allowed.includes(o.dataset.accountType));
+            if (preferred && (userChange || !select.value)) select.value = preferred.value;
+        }
     };
-    method.addEventListener('change', sync);
+    method.addEventListener('change', () => sync(true));
+    sync(false);
+});
+// TASK-059: sections of the treasury account form that apply only to some account types.
+document.querySelectorAll('[data-account-form]').forEach(form => {
+    const type = form.querySelector('[name="Type"]');
+    if (!type) return;
+    const sync = () => form.querySelectorAll('[data-for-types]').forEach(section => {
+        section.hidden = !section.dataset.forTypes.split(',').includes(type.value);
+    });
+    type.addEventListener('change', sync);
     sync();
 });

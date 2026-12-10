@@ -1,0 +1,40 @@
+@model OrderFormViewModel
+@{
+    OrderKind kind = ViewBag.Kind; var one = Labels.OrderOne(kind); var route = Labels.OrderRoute(kind); var edit = Model.Id.HasValue;
+    var purchase = kind == OrderKind.PurchaseOrder;
+    ViewData["Title"] = (edit ? "تعديل " : "إضافة ") + one;
+}
+<section class="ledger-page ledger-entry" data-screen="@route/Form">
+<div class="page-heading"><div><h1>@(edit ? "تعديل" : "إضافة") @one</h1><p>لا يؤثر على المخزون أو الحسابات أو الخزنة أو القيود. التعديل الحر متاح وهو مسودة فقط.</p></div><a href="/@route" class="btn btn-outline-secondary">رجوع للسجل ←</a></div>
+<form id="workflow" method="post" class="panel" data-quote-url="/PriceLists/Quote" data-price-kind="@(purchase ? "Purchase" : "Sales")" data-party-field="PartyId" data-defaults-url="/CommercialTerms/PartyDefaults">
+<div asp-validation-summary="All"></div>
+<input asp-for="RequestKey" type="hidden"/><input asp-for="Version" type="hidden"/>
+<section class="ledger-workflow-section"><h2><span class="ledger-step">١</span> بيانات المستند</h2><div class="form-grid document-context">
+<div><div class="ledger-field"><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control"/></div></div>
+<div><div class="ledger-field"><label for="PartyId">@(purchase ? "المورد" : "العميل")</label><input type="search" class="form-control mb-2" data-filter-select="PartyId" placeholder="ابحث" aria-label="بحث"/><select asp-for="PartyId" class="form-select" required><option value="">اختر</option>@foreach (Party p in ViewBag.Parties) { <option value="@p.Id">@p.Name</option> }</select></div></div>
+@if (kind == OrderKind.Quotation) { <div><div class="ledger-field"><label asp-for="ValidUntil">صالح حتى</label><input asp-for="ValidUntil" type="date" class="form-control" required/><small class="muted">بعد هذا التاريخ ينتهي العرض تلقائياً</small></div></div> }
+else { <div><div class="ledger-field"><label asp-for="ExpectedDate">@(purchase ? "تاريخ الاستلام المتوقع" : "تاريخ التسليم المتوقع")</label><input asp-for="ExpectedDate" type="date" class="form-control"/></div></div> }
+<div><div class="ledger-field"><label asp-for="PaymentTermId">شرط السداد</label><select asp-for="PaymentTermId" class="form-select"><option value="">الافتراضي للطرف / نقدي</option>@foreach (PaymentTerm t in ViewBag.Terms) { <option value="@t.Id">@t.Name</option> }</select></div></div>
+<div><div class="ledger-field"><label asp-for="PriceListId">قائمة الأسعار (مصدر الأسعار)</label><select asp-for="PriceListId" class="form-select"><option value="">تلقائي حسب الطرف</option>@foreach (PriceList l in ViewBag.Lists) { <option value="@l.Id">@l.Name</option> }</select></div></div>
+</div></section>
+<section class="ledger-workflow-section"><h2><span class="ledger-step">٢</span> الأصناف والكميات</h2><div id="lines">
+@for (int i = 0; i < Model.Lines.Count; i++)
+{
+<div class="line-row">
+<input asp-for="Lines[i].Id" type="hidden"/>
+<div><div class="ledger-field"><label>المادة</label><select asp-for="Lines[i].ItemId" class="form-select" required><option value="">اختر المادة</option>@foreach (Item item in ViewBag.Items) { <option value="@item.Id">@item.Name · @item.Code</option> }</select></div></div>
+<div><div class="ledger-field"><label>الكمية كجم</label><input asp-for="Lines[i].OrderedKg" type="number" step=".001" min=".001" class="form-control quantity" required/></div></div>
+<div><div class="ledger-field"><label>سعر الكيلو</label><input asp-for="Lines[i].UnitPrice" type="number" step=".0001" min="0" class="form-control price"/><small class="price-source muted">فارغ = من قائمة الأسعار</small></div></div>
+<div><div class="ledger-field"><label>خصم %</label><input asp-for="Lines[i].DiscountPercent" type="number" step=".01" min="0" max="100" class="form-control discount-percent"/></div></div>
+<div><div class="ledger-field"><label>أو خصم ج.م</label><input asp-for="Lines[i].DiscountAmount" type="number" step=".01" min="0" class="form-control discount-amount"/></div></div>
+<div><label>الصافي</label><output class="line-total">0</output></div>
+<button type="button" class="btn btn-outline-danger remove-row">حذف</button>
+</div>
+}
+</div><button type="button" id="add-line" class="btn btn-outline-secondary mt-3">+ إضافة صنف</button></section>
+<section class="ledger-workflow-section"><h2><span class="ledger-step">٣</span> الإجمالي</h2><div class="invoice-summary"><div>الإجمالي قبل الخصم<strong><output id="gross-total">0</output> <small>ج.م</small></strong></div><div><div class="ledger-field"><label asp-for="DocumentDiscountAmount">خصم على المستند ج.م</label><input asp-for="DocumentDiscountAmount" type="number" class="form-control" min="0" step=".01"/></div></div><div>إجمالي الخصم<strong><output id="discount-total">0</output> <small>ج.م</small></strong></div><div>الصافي<strong><output id="document-total">0</output> <small>ج.م</small></strong></div></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control" maxlength="2000"></textarea></div></section>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ كمسودة</button><a href="/@route">رجوع</a><span class="muted">التأكيد أو الإرسال من صفحة التفاصيل</span></div>
+</form>
+</section>
+@section Scripts{<script src="~/js/workflow.js" asp-append-version="true"></script><script src="~/js/commercial.js" asp-append-version="true"></script>}

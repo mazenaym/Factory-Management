@@ -232,8 +232,14 @@ public static class FactoryFlowTests
             await MaterialStockTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             await PlasticFactoryManagement.Tests.Finance.PurchaseExpenseTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             await PlasticFactoryManagement.Tests.Finance.TreasuryTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Finance.TreasuryTypesTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             await PlasticFactoryManagement.Tests.Accounting.AccountingTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
             await PlasticFactoryManagement.Tests.Accounting.FiscalPeriodTests.RunIsolated(provider, cs.ConnectionString, Check, Reject);
+            await PlasticFactoryManagement.Tests.Inventory.StockControlTests.RunIsolated(provider, cs.ConnectionString, Check, Reject); // TASK-053
+            await PlasticFactoryManagement.Tests.Commercial.CommercialTermsTests.RunIsolated(provider, cs.ConnectionString, Check, Reject); // TASK-054
+            await PlasticFactoryManagement.Tests.Returns.ReturnTests.RunIsolated(provider, cs.ConnectionString, Check, Reject); // TASK-055
+            await PlasticFactoryManagement.Tests.Orders.OrderTests.RunIsolated(provider, cs.ConnectionString, Check, Reject); // TASK-056
+            await PlasticFactoryManagement.Tests.Export.ExportTests.RunIsolated(provider, cs.ConnectionString, Check, Reject); // TASK-058
             var batches = await db.Batches.ToListAsync();
             foreach (var batch in batches)
             {

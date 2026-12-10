@@ -8,4 +8,7 @@ public class Attendance : AuditedEntity
     public decimal DayFraction { get; set; }
     public decimal OvertimeHours { get; set; }
     public string Notes { get; set; } = "";
+    public int LateMinutes { get; set; }
+    public decimal Deduction { get; set; }
+    public string Shift { get; set; } = "";
 }

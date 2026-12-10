@@ -1,0 +1,20 @@
+@model CommercialSettingsViewModel
+@{ViewData["Title"]="الشروط التجارية";var terms=(List<PaymentTerm>)ViewBag.Terms;}
+<section class="ledger-page ledger-entry" data-screen="CommercialTerms/Index">
+<div class="page-heading"><div><h1>الشروط التجارية</h1><p class="muted">حدود الخصم وشروط السداد وقوائم الأسعار</p></div><div class="actions"><a href="/PriceLists" class="btn btn-outline-primary">قوائم الأسعار</a><a href="/CommercialTerms/Aging" class="btn btn-primary">أعمار الديون</a></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"الشروط التجارية","الخصم يُحسب في الخادم فقط. تعديل الحدود والشروط لا يغير المستندات المرحّلة."})'/>
+@if(TempData["Error"] is string error && error.Length>0){<div class="alert alert-danger" role="alert">@error</div>}
+<form method="post" asp-action="SaveSettings" class="panel ledger-entry-form">
+<h2 class="ledger-group-title">الحد الأقصى للخصم</h2>
+<div class="form-grid"><div class="ledger-field"><label asp-for="MaxLineDiscountPercent">أقصى خصم للبند %</label><input asp-for="MaxLineDiscountPercent" type="number" step=".01" min="0" max="100" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="MaxDocumentDiscountPercent">أقصى إجمالي خصم للفاتورة %</label><input asp-for="MaxDocumentDiscountPercent" type="number" step=".01" min="0" max="100" class="form-control" required/></div></div>
+<p class="muted">إجمالي خصم الفاتورة = خصومات البنود + خصم الفاتورة، كنسبة من الإجمالي قبل الخصم. التجاوز يُرفض برسالة واضحة.</p>
+<button class="btn btn-primary">حفظ الحدود</button></form>
+<section class="panel"><h2>شروط السداد</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>الشرط</th><th>أيام الاستحقاق</th><th>الحالة</th><th>تعديل</th></tr></thead><tbody>
+@foreach(var t in terms){<tr><td>@t.Name</td><td>@(t.DaysNet==0?"نقدي (0)":t.DaysNet+" يوم")</td><td>@(t.IsActive?"نشط":"موقوف")</td><td><details><summary>تعديل</summary><form method="post" asp-action="SaveTerm" class="toolbar"><input type="hidden" name="Id" value="@t.Id"/><input name="Name" value="@t.Name" class="form-control" maxlength="80" required aria-label="اسم الشرط"/><input name="DaysNet" value="@t.DaysNet" type="number" min="0" max="3650" class="form-control" required aria-label="أيام الاستحقاق"/><label><input type="checkbox" name="IsActive" value="true" checked="@t.IsActive"/> نشط</label><input type="hidden" name="IsActive" value="false"/><button class="btn btn-sm btn-primary">حفظ</button></form></details></td></tr>}
+</tbody></table></div>
+<form method="post" asp-action="SaveTerm" class="toolbar"><input name="Name" class="form-control" maxlength="80" placeholder="اسم الشرط الجديد" required aria-label="اسم الشرط الجديد"/><input name="DaysNet" type="number" min="0" max="3650" class="form-control" placeholder="الأيام" required aria-label="الأيام"/><input type="hidden" name="IsActive" value="true"/><button class="btn btn-outline-primary">+ إضافة شرط</button></form>
+<p class="muted">المستند يحفظ أيام الشرط وتاريخ الاستحقاق وقت الترحيل؛ تعديل الشرط لاحقاً لا يغير المستندات السابقة.</p>
+</section>
+</section>

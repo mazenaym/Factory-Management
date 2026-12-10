@@ -8,4 +8,7 @@ public class Worker : AuditedEntity
     public DateOnly StartDate { get; set; }
     public bool IsActive { get; set; } = true;
     public string Notes { get; set; } = "";
+    public string JobTitle { get; set; } = "";
+    public string Shift { get; set; } = "";
+    public string Code => "EMP-" + Id.ToString("D5");
 }

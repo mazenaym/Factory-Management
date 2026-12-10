@@ -3,5 +3,8 @@ public enum AttendanceStatus
 {
     Present,
     Absent,
-    PartialDay
+    PartialDay,
+    PaidLeave,
+    UnpaidLeave,
+    Holiday
 }

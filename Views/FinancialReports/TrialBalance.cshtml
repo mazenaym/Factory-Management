@@ -10,6 +10,7 @@
 }
 <section class="ledger-page ledger-report" data-screen="FinancialReports/TrialBalance" data-export="trial-balance">
 <div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>ميزان المراجعة</h1><p class="muted">@Model.RangeLabel</p></div></div>
+<partial name="_ExportButton" model='@("TrialBalance")'/>
 <partial name="_StatementNav"/>
 <partial name="_StatementFilter" model="Model"/>
 @if(!Model.Balanced){<div class="alert alert-danger" role="alert">تحذير: الميزان غير متوازن. راجع <a href="/Accounting/Integrity">مطابقة الأرصدة</a>.</div>}
@@ -18,7 +19,7 @@
 <tr><th>مدين</th><th>دائن</th><th>مدين</th><th>دائن</th><th>مدين</th><th>دائن</th></tr></thead><tbody>
 @foreach(var r in Model.Rows){
 var link = r.IsPosting ? $"/Accounting/Ledger?accountId={r.AccountId}&from={from}&to={to}" : $"/FinancialReports/GeneralLedger?prefix={r.Code}&from={from}&to={to}";
-<tr class="@(r.IsPosting?"":"fw-bold table-light")"><td>@r.Code</td><td style="padding-inline-start:@(r.Depth*1.1)rem"><a href="@link">@r.Name</a></td>
+<tr class="@(r.IsPosting?"":"fw-bold table-light")"><td>@r.Code</td><td data-depth="@Math.Min(r.Depth,8)"><a href="@link">@r.Name</a></td>
 <td>@N(r.OpeningDebit)</td><td>@N(r.OpeningCredit)</td><td>@N(r.MovementDebit)</td><td>@N(r.MovementCredit)</td><td>@N(r.ClosingDebit)</td><td>@N(r.ClosingCredit)</td></tr>}
 </tbody><tfoot><tr class="fw-bold"><td colspan="2">الإجمالي (حسابات الترحيل)</td><td>@Model.OpeningDebit.ToString("#,0.00")</td><td>@Model.OpeningCredit.ToString("#,0.00")</td><td>@Model.MovementDebit.ToString("#,0.00")</td><td>@Model.MovementCredit.ToString("#,0.00")</td><td>@Model.ClosingDebit.ToString("#,0.00")</td><td>@Model.ClosingCredit.ToString("#,0.00")</td></tr></tfoot>
 </table></div>@if(Model.Rows.Count==0){<p class="empty-state">لا توجد أرصدة أو حركات في هذه الفترة.</p>}</div>

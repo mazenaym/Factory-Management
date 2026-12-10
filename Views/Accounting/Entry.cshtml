@@ -17,7 +17,7 @@
 <form asp-action="Reverse" method="post" class="panel ledger-entry-form d-print-none"><h2>عكس القيد</h2><input type="hidden" name="Id" value="@e.Id"/><input type="hidden" name="RequestKey" value="@Guid.NewGuid()"/>
 <div class="form-grid"><div class="ledger-field"><label for="rev-date">تاريخ العكس</label><input id="rev-date" type="date" name="Date" value="@BusinessClock.Today.ToString("yyyy-MM-dd")" class="form-control"/></div>
 <div class="ledger-field"><label for="rev-reason">السبب</label><input id="rev-reason" name="Reason" class="form-control" maxlength="1000" required/></div></div>
-<div class="form-footer"><button class="btn btn-outline-danger">عكس القيد</button></div></form>}
+<div class="form-footer"><button class="btn btn-outline-danger" data-confirm="سيتم ترحيل قيد عكسي يلغي أثر هذا القيد. متابعة؟">عكس القيد</button></div></form>}
 else if(e.SourceType==JournalSourceType.YearClosing&&e.Status==JournalStatus.Posted){<p class="muted">قيد إقفال السنة يُعكس فقط بإعادة فتح السنة (للمدير) من <a href="/Fiscal">السنوات والفترات المالية</a>.</p>}
 else if(e.SourceType!=JournalSourceType.Manual&&e.SourceType!=JournalSourceType.Reversal&&e.Status==JournalStatus.Posted){<p class="muted">القيود الآلية تُعكس تلقائياً عند إلغاء العملية الأصلية من شاشتها.</p>}
 </section>

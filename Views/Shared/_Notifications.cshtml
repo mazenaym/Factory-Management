@@ -1,2 +1,12 @@
-@if(TempData["Success"] != null){<div class="alert alert-success" role="status"><partial name="_Icon" model='@("check")'/> @TempData["Success"]</div>}
-@if(TempData["Error"] != null){<div class="alert alert-danger" role="alert"><partial name="_Icon" model='@("alert")'/> @TempData["Error"]</div>}
+@* TASK-060: TempData messages are shown as toasts (bottom of the screen, visible without scrolling).
+   Success auto-dismisses after 6 s; errors stay until closed. Screen readers get role=status / role=alert. *@
+<div class="app-toasts" aria-live="polite">
+@if (TempData["Success"] != null)
+{
+    <div class="app-toast app-toast-success" role="status"><partial name="_Icon" model='@("check")'/><div class="app-toast-body">@TempData["Success"]</div><button type="button" class="app-toast-close" aria-label="إغلاق الإشعار"><partial name="_Icon" model='@("x")'/></button></div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="app-toast app-toast-error" role="alert"><partial name="_Icon" model='@("alert")'/><div class="app-toast-body">@TempData["Error"]</div><button type="button" class="app-toast-close" aria-label="إغلاق الإشعار"><partial name="_Icon" model='@("x")'/></button></div>
+}
+</div>

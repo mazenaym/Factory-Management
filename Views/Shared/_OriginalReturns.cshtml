@@ -1,0 +1,9 @@
+@model PlasticFactoryManagement.ViewModels.Returns.OriginalReturnsViewModel
+@{var sale=Model.ReturnKind==DocumentKind.SaleReturn; var controller=sale?"SalesReturns":"PurchaseReturns";}
+<section class="panel" aria-labelledby="returns-title"><div class="section-heading"><h2 id="returns-title">المرتجعات</h2>@if(Model.CanReturn){<a class="btn btn-primary" href="/@controller/Create?originalId=@Model.OriginalId">إنشاء مرتجع</a>}</div>
+@if(Model.Returns.Count==0){<p class="muted">لا توجد مرتجعات على هذا المستند.</p>}else{
+<p>قيمة المرتجعات المعتمدة: <strong>@Model.ReturnedValue.ToDisplayNumber() ج.م</strong></p>
+<div class="table-responsive"><table class="table"><thead><tr><th>الرقم</th><th>التاريخ</th><th>كجم</th><th>القيمة ج.م</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>
+@foreach(var r in Model.Returns){<tr><td><a href="/@controller/Details/@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.Kg.ToDisplayNumber()</td><td>@r.Total.ToDisplayNumber()</td><td>@Labels.Returns(r.Reason)</td><td>@Labels.Name(r.Status)</td></tr>}
+</tbody></table></div>}
+</section>

@@ -56,13 +56,34 @@ builder.Services.AddScoped<SupplierService>();
 builder.Services.AddScoped<WorkerAdvanceService>();
 builder.Services.AddScoped<WorkerService>();
 builder.Services.AddScoped<TreasuryService>();
+builder.Services.AddScoped<TreasuryReportService>();
 builder.Services.AddScoped<JournalPostingService>();
 builder.Services.AddScoped<AccountingService>();
 builder.Services.AddScoped<PeriodGuard>();
 builder.Services.AddScoped<FiscalService>();
 builder.Services.AddScoped<FinancialReportService>();
 builder.Services.AddScoped<BankReconciliationService>();
+builder.Services.AddScoped<StockCountService>();
+builder.Services.AddScoped<InventoryAdjustmentService>();
+builder.Services.AddScoped<AgingService>(); // TASK-054
+builder.Services.AddScoped<CommercialService>();
+builder.Services.AddScoped<PriceListService>();
+builder.Services.AddScoped<StockAlertService>();
+builder.Services.AddScoped<SalesReturnService>(); // TASK-055
+builder.Services.AddScoped<PurchaseReturnService>();
+builder.Services.AddScoped<ReturnReadService>();
+builder.Services.AddScoped<OrderService>(); // TASK-056
+builder.Services.AddScoped<OrderReadService>();
+builder.Services.AddScoped<ExportService>(); // TASK-058
+builder.Services.AddScoped<ExportQueryService>();
+builder.Services.AddScoped<CompanySettingsService>();
+builder.Services.AddScoped<DocumentPrintService>();
+builder.Services.AddScoped<PrintableDocumentService>();
+builder.Services.AddScoped<DocumentPdfService>();
 var app = builder.Build();
+if (args.Contains("--pdf-sample")) { PlasticFactoryManagement.Tests.Export.PdfSample.Run(args[Array.IndexOf(args, "--pdf-sample") + 1]); return; }
+if (args.Contains("--self-test-export")) { await PlasticFactoryManagement.Tests.Export.ExportTests.RunStandalone(app.Services); return; }
+if (args.Contains("--self-test-orders")) { await PlasticFactoryManagement.Tests.Orders.OrderTests.RunStandalone(app.Services); return; }
 if (args.Contains("--self-test")) { await PlasticFactoryManagement.Tests.Integration.FactoryFlowTests.Run(app.Services); return; }
 if (args.Contains("--create-user")) { await UserSetup.Create(app.Services, app.Configuration); return; }
 if (args.Contains("--seed-master")) { await MasterDataSeed.Run(app.Services); return; }

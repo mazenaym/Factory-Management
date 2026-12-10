@@ -2,6 +2,7 @@
 @{ViewData["Title"]=Model.Stock.Name;bool finance=User.IsInRole("Admin")||User.IsInRole("Owner");}
 <section class="ledger-page ledger-trace" data-screen="Inventory/Material">
 <div class="page-heading"><h1>@Model.Stock.Name · @Labels.Name(Model.Stock.Stage)</h1><a href="/Inventory">رجوع للمخزون</a></div>
+<partial name="_ExportButton" model='@("Batches|itemId=" + Model.Stock.ItemId)'/>
 <div class="panel"><p>إجمالي المتاح: <strong>@Model.Stock.Quantity.ToDisplayNumber() كجم</strong></p>
 @if(finance){<p>قيمة المخزون: @Model.Stock.Cost.ToDisplayNumber() ج.م</p>
 @if(Model.Stock.IsActive && Model.Stock.Quantity>0){<a class="btn btn-primary" href="/Operations?itemId=@Model.Stock.ItemId">تشغيل كمية من المادة</a><a class="btn btn-outline-primary" href="/Sales/Create?itemId=@Model.Stock.ItemId">إضافة صادر</a>}}</div>

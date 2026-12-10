@@ -1,0 +1,13 @@
+@model AgingPageViewModel
+@{var customers=Model.Kind==PartyKind.Customer;ViewData["Title"]=customers?"أعمار ديون العملاء":"أعمار مستحقات الموردين";}
+<section class="ledger-page ledger-register" data-screen="CommercialTerms/Aging">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p class="muted">الرصيد غير المسدد حسب أيام التأخير بعد تاريخ الاستحقاق، حتى @Model.AsOf</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<partial name="_ExportButton" model='@("Aging")'/>
+<form method="get" class="panel toolbar d-print-none"><select name="kind" class="form-select" aria-label="النوع"><option value="Customer" selected="@customers">العملاء</option><option value="Supplier" selected="@(!customers)">الموردين</option></select><input type="date" name="asOf" value="@Model.AsOf.ToString("yyyy-MM-dd")" class="form-control" aria-label="حتى تاريخ"/><button class="btn btn-primary">عرض</button></form>
+<div class="metrics">@for(int i=0;i<5;i++){<div class="metric">@Labels.Aging(i)<strong class="@(i>0&&Model.Totals[i]>0?"text-danger":"")">@Model.Totals[i].ToDisplayNumber()</strong></div>}<div class="metric">غير مرتبط بفاتورة<strong>@Model.Unlinked.ToDisplayNumber()</strong></div></div>
+<p class="muted">المفتوح = صافي الفاتورة − السداد المرتبط بها. الرصيد الدائن غير المرتبط يُطبَّق على أقدم استحقاق (FIFO) كاقتراح للعرض فقط ولا يغير كشف الحساب.</p>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>@(customers?"العميل":"المورد")</th><th>الرصيد</th>@for(int i=0;i<5;i++){<th>@Labels.Aging(i)</th>}<th>غير مرتبط</th><th>رصيد دائن غير مطبق</th></tr></thead><tbody>
+@foreach(var r in Model.Rows){<tr><td><a href="/CommercialTerms/AgingParty/@r.PartyId?asOf=@Model.AsOf.ToString("yyyy-MM-dd")">@r.Name</a></td><td>@r.Balance.ToDisplayNumber()</td>@for(int i=0;i<5;i++){<td class="@(i>0&&r.Buckets[i]>0?"text-danger":"")">@r.Buckets[i].ToDisplayNumber()</td>}<td>@r.Unlinked.ToDisplayNumber()</td><td>@r.UnappliedCredit.ToDisplayNumber()</td></tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="9" class="empty-state">✓ لا توجد أرصدة مفتوحة.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

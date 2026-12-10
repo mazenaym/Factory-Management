@@ -6,17 +6,18 @@ using PlasticFactoryManagement.Services;
 
 namespace PlasticFactoryManagement.Controllers;
 [Authorize(Policy = "Finance")]
-public class TreasuryController(ApplicationDbContext db, TreasuryService service) : FactoryController
+public class TreasuryController(ApplicationDbContext db, TreasuryService service, TreasuryReportService reports, ChequeService cheques) : FactoryController
 {
     public async Task<IActionResult> Index() => View(await service.Index());
 
-    public async Task<IActionResult> Edit(int? id)
+    public async Task<IActionResult> Edit(int? id, CashAccountType? type)
     {
-        if (id == null) return View(new CashAccountFormViewModel());
+        if (id == null) return View(new CashAccountFormViewModel { Type = type is { } t && Enum.IsDefined(t) ? t : CashAccountType.Cash });
         var a = await db.Set<CashAccount>().AsNoTracking().SingleOrDefaultAsync(x => x.Id == id);
         if (a == null) return NotFound();
         return View(new CashAccountFormViewModel { Id = a.Id, Name = a.Name, Type = a.Type, BankName = a.BankName, AccountReference = a.AccountReference, AllowNegative = a.AllowNegative,
-            IsDefault = a.IsDefaultForCash || a.IsDefaultForBank, Version = Convert.ToBase64String(a.Version), HasMovements = await db.Set<CashTransaction>().AnyAsync(x => x.CashAccountId == a.Id) });
+            ProviderName = a.ProviderName, DailyLimit = a.DailyLimit, MonthlyLimit = a.MonthlyLimit, FeePercent = a.FeePercent, FixedFee = a.FixedFee,
+            IsDefault = a.IsDefault, Version = Convert.ToBase64String(a.Version), HasMovements = await db.Set<CashTransaction>().AnyAsync(x => x.CashAccountId == a.Id) });
     }
 
     [HttpPost]
@@ -84,6 +85,20 @@ public class TreasuryController(ApplicationDbContext db, TreasuryService service
         await Feedback(() => service.CancelTransfer(id, reason));
         return RedirectToAction(nameof(Transfers), new { focusId = id });
     }
+
+    // "تغيير نوع حساب": only for an account with no movements; the service refuses otherwise.
+    [HttpPost]
+    public async Task<IActionResult> ChangeType(int id, CashAccountType type)
+    {
+        await Feedback(() => service.ChangeType(id, type));
+        return RedirectToAction(nameof(Index));
+    }
+
+    // حركة الخزينة: every CashTransaction with filters, totals over all matching rows and 50-row pages.
+    public async Task<IActionResult> Movements(MovementFilter filter) => View(await reports.Movements(filter));
+
+    // محفظة الشيكات.
+    public async Task<IActionResult> Cheques(ChequeFilter filter) => View(await cheques.Portfolio(filter, service));
 
     public async Task<IActionResult> Daily(DateOnly? date) => View(await service.Daily(date ?? BusinessClock.Today));
 

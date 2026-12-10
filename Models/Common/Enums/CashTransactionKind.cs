@@ -11,5 +11,7 @@ public enum CashTransactionKind
     TransferOut = 8,
     ChequeCashed = 9,
     Reversal = 10,
-    Adjustment = 11
+    Adjustment = 11,
+    ReturnRefund = 12, // TASK-055: refund paid to a customer / received from a supplier for a return
+    Fee = 13 // TASK-059: service fee of an account (wallet / InstaPay / bank), linked to its parent movement
 }

@@ -1,0 +1,12 @@
+@model List<PlasticFactoryManagement.ViewModels.Returns.ReturnRow>
+@{var sale=(DocumentKind)(ViewData["ReturnKind"] ?? DocumentKind.SaleReturn)==DocumentKind.SaleReturn; var title=sale?"مرتجعات المبيعات":"مرتجعات المشتريات"; ViewData["Title"]=title;}
+<section class="ledger-page ledger-register" data-screen="@(sale?"SalesReturns":"PurchaseReturns")/Index">
+<div class="page-heading"><div><h1>@title</h1><p class="muted">@(sale?"إشعارات دائنة على فواتير بيع معتمدة. للإنشاء افتح فاتورة البيع واضغط «إنشاء مرتجع».":"إشعارات مدينة على فواتير وارد معتمدة. للإنشاء افتح فاتورة الوارد واضغط «إنشاء مرتجع».")</p></div></div>
+<partial name="_ExportButton" model='@("Returns|kind=" + (sale ? "SaleReturn" : "PurchaseReturn"))'/>
+<div class="toolbar"><a asp-action="Report" class="btn btn-light">تقرير المرتجعات</a><a href="/@(sale?"Sales":"Purchases")" class="btn btn-light">@(sale?"فواتير البيع":"فواتير الوارد")</a>
+<form method="get" class="d-flex gap-2"><input type="date" name="from" value="@Context.Request.Query["from"]" class="form-control"/><input type="date" name="to" value="@Context.Request.Query["to"]" class="form-control"/><input name="q" value="@Context.Request.Query["q"]" class="form-control" placeholder="الرقم أو المستند الأصلي أو الطرف"/><button class="btn btn-light">بحث</button></form></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الرقم</th><th>التاريخ</th><th>@(sale?"العميل":"المورد")</th><th>المستند الأصلي</th><th>كجم</th><th>القيمة ج.م</th><th>رد نقدي</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td><a asp-action="Details" asp-route-id="@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.PartyName</td><td><a href="/@(sale?"Sales":"Purchases")/Details/@r.OriginalId">@r.OriginalNumber</a></td><td>@r.Kg.ToDisplayNumber()</td><td>@r.Total.ToDisplayNumber()</td><td>@r.RefundAmount.ToDisplayNumber()</td><td>@Labels.Returns(r.Reason)</td><td><span class="status-badge @(r.Status==DocumentStatus.Cancelled?"status-danger":"status-success")">@Labels.Name(r.Status)</span></td></tr>}
+@if(Model.Count==0){<tr><td colspan="9" class="empty-state">لا توجد مرتجعات.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

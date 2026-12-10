@@ -3,6 +3,7 @@
 @{ ViewData["Title"]="تفاصيل المصروف"; var state=ExpenseClassificationService.State(Model); }
 <section class="ledger-page ledger-record" data-screen="Expenses/Details">
 <div class="page-heading"><div><h1>مصروف رقم @Model.Id</h1></div></div>
+<partial name="_PdfButtons" model='@("expense|" + Model.Id)'/>
 <partial name="_ScreenContext" model='@(new string[]{"دفتر المصروفات","راجع التصنيف ودليل التكلفة المباشرة؛ المراجعة تحفظ الأصل، والعكس يسجل حركة مالية منفصلة."})'/>
 
 <div class="panel ledger-record-summary"><dl><dt>الفئة</dt><dd>@Model.ExpenseCategory.Name</dd><dt>الوصف</dt><dd>@Model.Description</dd><dt>التاريخ والمبلغ الأصلي</dt><dd>@Model.Date · @Model.Amount.ToDisplayNumber() ج.م</dd><dt>المرجع</dt><dd>@Model.Reference</dd><dt>الملاحظات</dt><dd>@Model.Notes</dd><dt>المعالجة</dt><dd>@ExpenseClassificationService.Label(state.Treatment)</dd><dt>حالة التوزيع</dt><dd>@ExpenseClassificationService.StatusLabel(state.Status)</dd></dl>

@@ -331,7 +331,7 @@ public static class TreasuryTests
     }
 
     // Inserts a legacy row with only the columns that existed before treasury; other NOT NULL columns get neutral defaults.
-    private static async Task<int> Insert(ApplicationDbContext db, string table, Dictionary<string, object> values)
+    internal static async Task<int> Insert(ApplicationDbContext db, string table, Dictionary<string, object> values)
     {
         var columns = await db.Database.SqlQueryRaw<ColumnInfo>(@"SELECT c.name AS Name, t.name AS TypeName, c.is_nullable AS IsNullable, c.is_identity AS IsIdentity
             FROM sys.columns c JOIN sys.types t ON t.user_type_id = c.user_type_id WHERE c.object_id = OBJECT_ID({0})", table).ToListAsync();

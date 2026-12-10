@@ -1,0 +1,8 @@
+@model decimal
+@{ViewData["Title"] = "إعدادات أوامر البيع والشراء";}
+<section class="ledger-page ledger-entry" data-screen="SalesOrders/Settings">
+<div class="page-heading"><div><h1>إعدادات الأوامر</h1><p class="muted">نسبة السماح بالتسليم أو الاستلام الزائد على الكمية المطلوبة في كل بند من أمر بيع أو شراء.</p></div><a href="/SalesOrders" class="btn btn-outline-secondary">رجوع</a></div>
+<form method="post" class="panel"><div asp-validation-summary="All"></div>
+<div class="ledger-field"><label for="tolerance">نسبة السماح بالزيادة %</label><input id="tolerance" name="tolerance" type="number" min="0" max="100" step=".01" value="@Model.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" class="form-control" required/><small class="muted">الافتراضي 0: لا يُرحَّل ما يزيد عن الكمية المطلوبة. مثال 5: بند 100 كجم يقبل حتى 105 كجم مجموع الفواتير.</small></div>
+<button class="btn btn-primary mt-3">حفظ</button></form>
+</section>

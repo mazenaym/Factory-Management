@@ -7,7 +7,7 @@
 <div class="login-shell">
     <section class="login-intro" aria-labelledby="intro-title">
         <a class="login-brand" asp-controller="Home" asp-action="Index">
-            <img class="login-brand-logo" src="~/images/logo.webp" alt="Adam" />
+            <img class="login-brand-logo" src="~/images/brand/logo-full@2x.webp" srcset="/images/brand/logo-full.webp 1x, /images/brand/logo-full@2x.webp 2x, /images/brand/logo-full@3x.webp 3x" width="240" height="146" alt="Adam Plastic Factory" />
             <span>دفتر المصنع<small>كل شغل اليوم، في مكان واحد</small></span>
         </a>
         <div class="login-intro-content">
@@ -24,10 +24,11 @@
     </section>
     <section class="login-form-section" aria-labelledby="login-title">
         <div class="login-form-content">
+            <img class="login-mobile-logo" src="~/images/brand/logo-full.webp" srcset="/images/brand/logo-full.webp 1x, /images/brand/logo-full@2x.webp 2x, /images/brand/logo-full@3x.webp 3x" width="180" height="110" alt="Adam Plastic Factory" />
             <span class="login-welcome">أهلًا بعودتك</span>
             <h1 id="login-title">تسجيل الدخول</h1>
             <p class="login-description">أدخل بيانات حسابك لمتابعة العمل اليومي.</p>
-            <form asp-controller="Account" asp-action="Login" method="post" class="login-form">
+            <form asp-controller="Account" asp-action="Login" method="post" class="login-form" data-enter-submit>
                 <div asp-validation-summary="ModelOnly" class="login-errors" role="alert"></div>
                 <div class="login-field">
                     <div class="ledger-field"><label asp-for="Email">البريد الإلكتروني</label>

@@ -7,6 +7,7 @@
 }
 <section class="ledger-page ledger-report" data-screen="FinancialReports/BalanceSheet" data-export="balance-sheet">
 <div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>الميزانية العمومية</h1><p class="muted">كما في @Model.AsOf.ToString("yyyy/MM/dd")</p></div></div>
+<partial name="_ExportButton" model='@("BalanceSheet")'/>
 <partial name="_StatementNav"/>
 <form method="get" class="panel toolbar d-print-none"><div class="ledger-field"><label for="asOf">كما في تاريخ</label><input id="asOf" type="date" name="asOf" value="@asOf" class="form-control"/></div><button class="btn btn-primary">عرض</button><button type="button" class="btn btn-light" onclick="window.print()">طباعة</button></form>
 @if(Model.ActivatedOn==null){<p class="notice">المحاسبة العامة غير مفعلة بعد؛ لا توجد قيود.</p>}
@@ -18,7 +19,7 @@
         foreach (var r in rows)
         {
             var link = r.IsPosting ? $"/Accounting/Ledger?accountId={r.AccountId}&from={start}&to={asOf}" : $"/FinancialReports/GeneralLedger?prefix={r.Code}&from={start}&to={asOf}";
-            <tr class="@(r.IsPosting?"":"fw-semibold")"><td style="padding-inline-start:@(r.Depth*1.1+.4)rem"><a href="@link">@r.Code — @r.Name</a></td><td>@N(r.Amount)</td></tr>
+            <tr class="@(r.IsPosting?"":"fw-semibold")"><td data-depth="@Math.Min(r.Depth+1,8)"><a href="@link">@r.Code — @r.Name</a></td><td>@N(r.Amount)</td></tr>
         }
         <tr class="fw-bold border-top"><td>إجمالي @title</td><td>@N(total)</td></tr>
     }

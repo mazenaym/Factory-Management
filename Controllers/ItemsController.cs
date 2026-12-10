@@ -22,6 +22,7 @@ public class ItemsController(ApplicationDbContext db, ItemService service) : Fac
             var entity = await db.Set<Item>().AsNoTracking().SingleOrDefaultAsync(x => x.Id == id);
             if (entity == null)
                 return NotFound();
+            var level = await db.Set<ItemStockLevel>().AsNoTracking().SingleOrDefaultAsync(x => x.ItemId == id);
             input = new EditItemViewModel
             {
                 Id = entity.Id,
@@ -31,7 +32,9 @@ public class ItemsController(ApplicationDbContext db, ItemService service) : Fac
                 Category = entity.Category,
                 Stage = entity.Stage,
                 IsActive = entity.IsActive,
-                Notes = entity.Notes
+                Notes = entity.Notes,
+                MinStockKg = level?.MinStockKg,
+                ReorderKg = level?.ReorderKg
             };
         }
 

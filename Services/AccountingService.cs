@@ -11,6 +11,9 @@ public class AccountingService(ApplicationDbContext db, PostingService posting, 
     [
         new(nameof(AccountingSettings.CashParentAccountId), "الحساب الأب للخزائن (تجميعي)", [AccountType.Asset], true),
         new(nameof(AccountingSettings.BankParentAccountId), "الحساب الأب للبنوك (تجميعي)", [AccountType.Asset], true),
+        new(nameof(AccountingSettings.MobileWalletsParentAccountId), "الحساب الأب للمحافظ الإلكترونية - فودافون كاش (تجميعي)", [AccountType.Asset], true),
+        new(nameof(AccountingSettings.InstaPayParentAccountId), "الحساب الأب لحسابات إنستا باي (تجميعي)", [AccountType.Asset], true),
+        new(nameof(AccountingSettings.BankFeesAccountId), "مصروفات رسوم الخدمات (بنك / محفظة / إنستا باي)", [AccountType.Expense]),
         new(nameof(AccountingSettings.ReceivablesAccountId), "مراقبة العملاء (ذمم مدينة)", [AccountType.Asset]),
         new(nameof(AccountingSettings.PayablesAccountId), "مراقبة الموردين (ذمم دائنة)", [AccountType.Liability]),
         new(nameof(AccountingSettings.InventoryAccountId), "المخزون", [AccountType.Asset]),
@@ -38,6 +41,7 @@ public class AccountingService(ApplicationDbContext db, PostingService posting, 
     private static readonly string[] LockedAfterActivation =
     [
         nameof(AccountingSettings.CashParentAccountId), nameof(AccountingSettings.BankParentAccountId), nameof(AccountingSettings.ReceivablesAccountId),
+        nameof(AccountingSettings.MobileWalletsParentAccountId), nameof(AccountingSettings.InstaPayParentAccountId),
         nameof(AccountingSettings.PayablesAccountId), nameof(AccountingSettings.InventoryAccountId), nameof(AccountingSettings.EmployeeAdvancesAccountId),
         nameof(AccountingSettings.SalariesPayableAccountId), nameof(AccountingSettings.DirectProductionClearingAccountId)
     ];
@@ -361,6 +365,9 @@ public class AccountingService(ApplicationDbContext db, PostingService posting, 
         JournalSourceType.Sorting => $"/Sorting/Details/{id}",
         JournalSourceType.Production => $"/Production/Details/{id}",
         JournalSourceType.OpeningInventory => $"/Inventory/OpeningDetails/{id}",
+        JournalSourceType.InventoryAdjustment => $"/InventoryAdjustments/Document/{id}",
+        JournalSourceType.SalesReturn => $"/SalesReturns/Details/{id}",
+        JournalSourceType.PurchaseReturn => $"/PurchaseReturns/Details/{id}",
         JournalSourceType.Cheque => $"/Cheques?focusId={id}#cheque-{id}",
         JournalSourceType.Expense => $"/Expenses/Details/{id}",
         JournalSourceType.PayrollAccrual or JournalSourceType.PayrollPayment => $"/Payroll/Details/{id}",

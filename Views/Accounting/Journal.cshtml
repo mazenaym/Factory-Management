@@ -2,6 +2,7 @@
 @{ViewData["Title"]="القيود اليومية";var f=Model.Filter;}
 <section class="ledger-page ledger-register" data-screen="Accounting/Journal">
 <div class="page-heading"><div><span class="eyebrow">المحاسبة العامة</span><h1>القيود اليومية</h1></div><div class="actions"><a class="btn btn-primary" href="/Accounting/Manual">+ قيد يدوي</a></div></div>
+<partial name="_ExportButton" model='@("Journal")'/>
 <partial name="_AccountingNav"/>
 <form method="get" class="toolbar"><input type="date" name="from" aria-label="من" value="@f.From?.ToString("yyyy-MM-dd")" class="form-control"/><input type="date" name="to" aria-label="إلى" value="@f.To?.ToString("yyyy-MM-dd")" class="form-control"/>
 <select name="source" aria-label="المصدر" class="form-select"><option value="">كل المصادر</option>@foreach(JournalSourceType t in Enum.GetValues<JournalSourceType>()){<option value="@t" selected="@(f.Source==t)">@Labels.Journal(t)</option>}</select>

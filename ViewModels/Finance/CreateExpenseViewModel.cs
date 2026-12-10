@@ -15,6 +15,8 @@ public class CreateExpenseViewModel
     public PaymentMethod Method { get; set; }
     // Account the expense is paid from now; empty = default account of the method type.
     public int? PaidFromAccountId { get; set; }
+    // TASK-059: charge the account's service fee as a separate movement.
+    public bool ApplyFee { get; set; }
     [StringLength(2000, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")] public string Reference { get; set; } = "";
     [Required(ErrorMessage = "هذا الحقل مطلوب")] public ExpenseAccountingTreatment? AccountingTreatment { get; set; }
     [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever]

@@ -15,6 +15,8 @@ public class RecordPaymentViewModel
     public PaymentMethod Method { get; set; }
     // Treasury account; empty = default account of the method type.
     public int? CashAccountId { get; set; }
+    // TASK-059: charge the account's service fee as its own movement ("تطبيق رسوم الخدمة").
+    public bool ApplyFee { get; set; }
     public string Reference { get; set; } = "";
     public string Notes { get; set; } = "";
 }

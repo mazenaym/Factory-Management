@@ -17,7 +17,7 @@
     <h2 class="ledger-group-title">تاريخ وسبب العكس</h2>
 <div class="ledger-field"><label asp-for="Date">تاريخ العكس</label><input asp-for="Date" type="date" min="@Model.OriginalDate.ToString("yyyy-MM-dd")" max="@BusinessClock.Today.ToString("yyyy-MM-dd")" class="form-control" required/></div>
     <div class="ledger-field"><label asp-for="Reason">سبب العكس</label><textarea asp-for="Reason" class="form-control" rows="3" maxlength="1000" required></textarea></div>
-    <button class="btn btn-danger mt-3">عكس الأثر المالي بالكامل</button>
+    <button class="btn btn-danger mt-3" data-confirm="سيتم عكس الأثر المالي بالكامل بقيد موثق. متابعة؟">عكس الأثر المالي بالكامل</button>
     </form>
 }
 </section>

@@ -20,6 +20,9 @@ public class CashTransaction : AuditedEntity
     public CashTransfer? Transfer { get; set; }
     public int? ChequeId { get; set; }
     public Cheque? Cheque { get; set; }
+    // TASK-059: a Fee movement points at the movement it was charged for (same source links, same account).
+    public int? ParentTransactionId { get; set; }
+    public CashTransaction? ParentTransaction { get; set; }
     public int? ReversalOfTransactionId { get; set; }
     public CashTransaction? ReversalOf { get; set; }
     public int? ReconciliationId { get; set; }

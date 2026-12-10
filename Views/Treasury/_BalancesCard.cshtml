@@ -1,5 +1,8 @@
-@* Finance-only dashboard card (Home/Index is already restricted to Admin/Owner). *@
+@* Finance-only dashboard card (Home/Index is already restricted to Admin/Owner). Balances by account type; cheques are informational only. *@
 @inject PlasticFactoryManagement.Services.TreasuryService treasury
-@{var balances=(await treasury.Index()).Accounts.Where(x=>x.IsActive).ToList();}
-<section class="panel"><div class="section-heading"><h2>الخزنة والبنوك</h2><a href="/Treasury">كل الحسابات ←</a></div><div class="stock-total">@balances.Sum(x=>x.Balance).ToDisplayNumber() <small>ج.م</small></div>
-<div class="stock-list">@foreach(var a in balances){<a href="/Treasury/Statement/@a.Id"><span>@a.Name <small>@Labels.Treasury(a.Type)</small></span><strong>@a.Balance.ToDisplayNumber() <small>ج.م</small></strong></a>}</div><a class="btn btn-sm btn-outline-primary mt-2" href="/Treasury/Daily">ملخص اليوم</a></section>
+@{var tr=await treasury.Index();var balances=tr.Accounts.Where(x=>x.IsActive).ToList();}
+<section class="panel"><div class="section-heading"><h2>الخزنة والبنوك</h2><a href="/Treasury">كل الحسابات ←</a></div><div class="stock-total">@tr.Total.ToDisplayNumber() <small>ج.م</small></div>
+<div class="stock-list" aria-label="الأرصدة حسب النوع">@foreach(var t in tr.ByType.Where(x=>x.Accounts>0||x.Type is CashAccountType.Cash or CashAccountType.Bank)){<a href="/Treasury/Movements?type=@t.Type"><span>@Labels.Channel(t.Type) <small>@Labels.Treasury(t.Type)</small></span><strong>@t.Balance.ToDisplayNumber() <small>ج.م</small></strong></a>}</div>
+<div class="stock-list" aria-label="الحسابات">@foreach(var a in balances){<a href="/Treasury/Statement/@a.Id"><span>@a.Name <small>@Labels.Treasury(a.Type)</small></span><strong>@a.Balance.ToDisplayNumber() <small>ج.م</small></strong></a>}</div>
+<div class="stock-list" aria-label="شيكات (معلومات فقط)"><a href="/Treasury/Cheques?direction=in&status=Pending"><span>شيكات تحت التحصيل <small>ليست ضمن الرصيد</small></span><strong>@tr.Cheques.UnderCollection.ToDisplayNumber() <small>ج.م</small></strong></a><a href="/Treasury/Cheques?direction=out&status=Pending"><span>شيكات مستحقة الصرف <small>ليست ضمن الرصيد</small></span><strong>@tr.Cheques.Payable.ToDisplayNumber() <small>ج.م</small></strong></a></div>
+<a class="btn btn-sm btn-outline-primary mt-2" href="/Treasury/Daily">ملخص اليوم</a> <a class="btn btn-sm btn-outline-primary mt-2" href="/Treasury/Movements">حركة الخزينة</a></section>

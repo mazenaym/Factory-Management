@@ -2,13 +2,17 @@
 @{ViewData["Title"]=Model.Number;}
 <section class="ledger-page ledger-record" data-screen="Sales/Details">
 <div class="page-heading"><div><h1>المبيعات · @Model.Number</h1></div><a asp-controller="Sales" asp-action="Index" class="btn btn-outline-primary">الرجوع لصفحة الصادر</a></div>
+<partial name="_PdfButtons" model='@("sale-invoice|" + Model.Id)'/>
 <partial name="_ScreenContext" model='@(new string[]{"سجل الصادر","الصادر يسحب من رصيد المادة تلقائيًا. تكلفة البيع التاريخية تبقى محفوظة."})'/>
 <div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
-@{var payments=(List<PartyPayment>)ViewBag.Payments;}
+@{var payments=(List<PartyPayment>)ViewBag.Payments;var returns=(PlasticFactoryManagement.ViewModels.Returns.OriginalReturnsViewModel)ViewBag.Returns;ViewData["ReturnedByLine"]=returns.ReturnedByLine;}
 @if(Model.Status==DocumentStatus.Cancelled){<p class="notice">البيع ملغى. الأرقام التالية تحفظ إيراده وتكلفته الأصلية للتدقيق؛ يُستبعد من تقرير المبيعات الحالي.</p>}
+@if(ViewBag.OrderLink is ValueTuple<OrderKind,int,string> orderLink){<p class="notice">هذا المستند منفذ من @Labels.OrderOne(orderLink.Item1) <a href="/@Labels.OrderRoute(orderLink.Item1)/Details/@orderLink.Item2">@orderLink.Item3</a>. إلغاؤه يعيد الكمية المفتوحة إلى الأمر تلقائياً.</p>}
+<partial name="_DocumentCommercial" model="(DocumentCommercialViewModel)ViewBag.Commercial"/>
 <partial name="_SaleCostSummary" model="(SaleCostSummaryViewModel)ViewBag.CostSummary"/>
-<div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p><p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
+<div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p>@if(returns.ReturnedValue>0){<p>المرتجعات المعتمدة: @returns.ReturnedValue.ToDisplayNumber()</p>}<p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total-returns.ReturnedValue)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
 <partial name="_DocumentLines" model="Model"/>
+<partial name="_OriginalReturns" model="returns"/>
 <details class="panel"><summary>تفاصيل تكلفة تخصيصات البيع التاريخية</summary>
 <p class="muted">تكلفة التخصيص المحفوظة هي المرجع النهائي؛ لا يُعاد حسابها من سعر السوق أو رصيد الدفعة الحالي أو ضرب تكلفة الكيلو المقربة. الكميات غير المباعة تبقى في المخزون.</p>
 <div class="table-responsive"><table class="table"><thead><tr><th>بند البيع</th><th>الدفعة</th><th>كجم مخصص</th><th>تكلفة الكيلو وقت البيع ج.م</th><th>التكلفة التاريخية المخصصة ج.م</th></tr></thead><tbody>

@@ -4,16 +4,20 @@ using PlasticFactoryManagement.Models;
 using PlasticFactoryManagement.ViewModels;
 
 namespace PlasticFactoryManagement.Services;
-public class SalesService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger, JournalPostingService journal, PeriodGuard periods)
+public class SalesService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger, JournalPostingService journal, PeriodGuard periods, CommercialService commercial, OrderService orders)
 {
-    public Task<int> Create(CreateSaleViewModel f) => posting.Idempotent(f.RequestKey, "Sale", new
-    { f.Date, f.CustomerId, f.Notes, f.Paid, f.PaymentMethod, f.Lines }, async () =>
+    // Sales without TASK-054 terms keep their original fingerprint (same JSON as before the new line fields existed).
+    public Task<int> Create(CreateSaleViewModel f) => posting.Idempotent(f.RequestKey, "Sale", PaymentFingerprint.With(!f.HasCommercialTerms
+        ? new { f.Date, f.CustomerId, f.Notes, f.Paid, f.PaymentMethod, Lines = f.Lines.Select(l => new { l.ItemId, l.Quantity, l.UnitPrice, l.Allocations }) }
+        : (object)new { f.Date, f.CustomerId, f.Notes, f.Paid, f.PaymentMethod, f.Lines, f.PaymentTermId, f.DocumentDiscountAmount, f.CreditOverrideReason }, f.PaymentAccountId, f.PaymentApplyFee), async () =>
     {
         await periods.Require(f.Date); // TASK-052
         Rules.Require(await db.Parties.AnyAsync(x => x.Id == f.CustomerId && x.Kind == PartyKind.Customer && x.IsActive), "اختر عميلاً نشطاً");
         Rules.Require(f.Lines.Count > 0 && f.Lines.Count <= 100, "أدخل بنود الفاتورة");
         foreach (var line in f.Lines)
             await MaterialValidation.Line(db, line.ItemId, line.Quantity, line.UnitPrice);
+        // TASK-056: lines that fulfil a sales order are checked here, inside the serialized posting transaction, against everything already posted.
+        var orderId = await orders.ValidateInvoice(OrderKind.SalesOrder, f.CustomerId!.Value, f.Lines.Select(l => new OrderService.InvoiceLine(l.SalesOrderLineId, l.ItemId, l.Quantity)).ToList());
         var d = new MaterialDocument
         {
             Kind = DocumentKind.Sale,
@@ -24,19 +28,29 @@ public class SalesService(ApplicationDbContext db, PostingService posting, Inven
             Notes = f.Notes
         };
         db.Add(d);
-        foreach (var l in f.Lines)
+        // TASK-054: discounts are calculated here only; line totals and the document total are NET.
+        var commercialLines = f.Lines.Select(l => (new MaterialDocumentLine { Document = d, ItemId = l.ItemId, Quantity = l.Quantity, UnitPrice = l.UnitPrice }, l.DiscountPercent, l.DiscountAmount)).ToList();
+        var priced = await commercial.Apply(d, PriceListKind.Sales, commercialLines, f.DocumentDiscountAmount, f.PaymentTermId);
+        d.Total = priced.Net;
+        Rules.Amount(f.Paid);
+        Rules.Require(f.Paid <= d.Total, "التحصيل أكبر من قيمة الفاتورة");
+        // Credit rule, inside the serialized posting transaction and before this sale's own ledger entry.
+        var violation = await commercial.CreditViolation(f.CustomerId!.Value, d.Total - f.Paid, f.Date);
+        if (violation != null)
         {
-            var line = new MaterialDocumentLine
-            {
-                Document = d,
-                ItemId = l.ItemId,
-                Quantity = l.Quantity,
-                UnitPrice = l.UnitPrice,
-                Total = Rules.Money(l.Quantity * l.UnitPrice)
-            };
+            Rules.Require(!string.IsNullOrWhiteSpace(f.CreditOverrideReason), "تجاوز شروط الائتمان: " + violation + ". للمتابعة يؤكد المدير/المالك بكتابة سبب التجاوز.");
+            Rules.Require(commercial.CanOverride(), "تجاوز حد الائتمان يحتاج موافقة المدير أو المالك");
+            var header = db.ChangeTracker.Entries<DocumentCommercialTerms>().Single(x => x.Entity.Document == d).Entity;
+            header.CreditOverrideReason = f.CreditOverrideReason.Trim();
+            header.CreditOverrideBy = commercial.CurrentUser() ?? "system";
+        }
+        for (var index = 0; index < f.Lines.Count; index++)
+        {
+            var l = f.Lines[index];
+            var line = commercialLines[index].Item1;
             d.Lines.Add(line);
-            d.Total += line.Total;
             d.OutputKg += l.Quantity;
+            if (l.SalesOrderLineId is { } orderLineId) db.Add(new DocumentLineOrderLink { DocumentLine = line, SalesOrderLineId = orderLineId });
             var allocations = l.Allocations.ToList();
             if (allocations.Count == 0)
             {
@@ -67,11 +81,10 @@ public class SalesService(ApplicationDbContext db, PostingService posting, Inven
 
         db.Add(new LedgerEntry { PartyId = f.CustomerId!.Value, Document = d, Date = f.Date, Amount = d.Total, Description = d.Number });
         await db.SaveChangesAsync();
+        if (orderId != null) await orders.Refresh(orderId.Value);
         await journal.PostDocument(d);
-        Rules.Amount(f.Paid);
-        Rules.Require(f.Paid <= d.Total, "التحصيل أكبر من قيمة الفاتورة");
         if (f.Paid > 0)
-            await ledger.Record(new RecordPaymentViewModel { PartyId = f.CustomerId.Value, DocumentId = d.Id, Date = f.Date, Amount = f.Paid, Method = f.PaymentMethod });
+            await ledger.Record(new RecordPaymentViewModel { PartyId = f.CustomerId.Value, DocumentId = d.Id, Date = f.Date, Amount = f.Paid, Method = f.PaymentMethod, CashAccountId = f.PaymentAccountId, ApplyFee = f.PaymentApplyFee });
         return d.Id;
     });
 }

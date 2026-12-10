@@ -6,6 +6,7 @@
         <dt>تكلفة البضاعة المباعة</dt><dd>@Model.CostOfGoodsSold.ToDisplayNumber() ج.م</dd>
         <dt>مجمل الربح</dt><dd>@Model.GrossProfit.ToDisplayNumber() ج.م</dd>
         <dt>هامش الربح من الإيراد</dt><dd>@(Model.GrossMarginPercentage?.ToDisplayNumber() ?? "—") %</dd>
+        @if(Model.HasReturns){<dt>مرتجعات المبيعات (إيراد)</dt><dd>@Model.ReturnedRevenue.ToDisplayNumber() ج.م</dd><dt>تكلفة المرتجعات</dt><dd>@Model.ReturnedCost.ToDisplayNumber() ج.م</dd><dt>صافي الإيراد</dt><dd>@Model.NetRevenue.ToDisplayNumber() ج.م</dd><dt>صافي التكلفة</dt><dd>@Model.NetCost.ToDisplayNumber() ج.م</dd><dt>صافي مجمل الربح</dt><dd>@Model.NetGrossProfit.ToDisplayNumber() ج.م</dd><dt>صافي الهامش</dt><dd>@(Model.NetMarginPercentage?.ToDisplayNumber() ?? "—") %</dd>}
     </dl>
     <p class="muted">التكلفة من تخصيصات المخزون المحفوظة وقت البيع؛ مجمل الربح = الإيراد − تكلفة البضاعة المباعة. الهامش = مجمل الربح ÷ الإيراد × 100؛ لا يُحسب عند انعدام الإيراد. لا يشمل هذا البيان مصاريف المصنع العامة أو صافي ربح المصنع.</p>
 </section>

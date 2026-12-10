@@ -1,0 +1,8 @@
+@model PlasticFactoryManagement.Services.CommercialService.CreditStatus
+@* TASK-054 customer credit card (Admin/Owner screens only). *@
+<div class="metrics" aria-label="حالة الائتمان">
+<div class="metric">حد الائتمان<strong>@(Model.Limit?.ToDisplayNumber() ?? "بلا حد")</strong></div>
+<div class="metric">المستخدم (الرصيد)<strong>@Model.Used.ToDisplayNumber()</strong></div>
+<div class="metric">المتاح<strong class="@(Model.Available<0?"text-danger":"")">@(Model.Available?.ToDisplayNumber() ?? "—")</strong></div>
+<div class="metric">متأخرات<strong class="@(Model.Overdue>0?"text-danger":"")">@Model.Overdue.ToDisplayNumber()</strong>@if(Model.OldestOverdueDays>0){<small>أقدم تأخير @Model.OldestOverdueDays يوم@(Model.MaxOverdueDays.HasValue?" · الحد "+Model.MaxOverdueDays+" يوم":"")</small>}</div>
+</div>

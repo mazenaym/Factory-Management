@@ -9,6 +9,7 @@
 }
 <section class="ledger-page ledger-report" data-screen="FinancialReports/GeneralLedger" data-export="general-ledger">
 <div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>دفتر الأستاذ العام</h1><p class="muted">@Model.RangeLabel@if(Model.Prefix!=null){<span> · الحسابات @Model.Prefix*</span>} · @Model.TotalAccounts حساب</p></div></div>
+<partial name="_ExportButton" model='@("GeneralLedger")'/>
 <partial name="_StatementNav"/>
 <partial name="_StatementFilter" model="Model"/>
 @foreach(var s in Model.Sections){

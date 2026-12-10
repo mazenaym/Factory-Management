@@ -32,7 +32,7 @@ public class LedgerService(ApplicationDbContext db, PostingService posting, Trea
         db.Add(p);
         // Customer money comes in; money paid to a supplier goes out. Exactly one movement per payment.
         var incoming = party!.Kind == PartyKind.Customer;
-        treasury.Post(account, new CashTransaction
+        var movement = treasury.Post(account, new CashTransaction
         {
             Date = p.Date, Amount = incoming ? p.Amount : -p.Amount, Payment = p, Cheque = cheque,
             Kind = cheque != null ? CashTransactionKind.ChequeCashed : incoming ? CashTransactionKind.CustomerReceipt : CashTransactionKind.SupplierPayment,
@@ -40,18 +40,24 @@ public class LedgerService(ApplicationDbContext db, PostingService posting, Trea
         });
         db.Add(new LedgerEntry { PartyId = p.PartyId, DocumentId = p.DocumentId, Payment = p, Date = p.Date, Amount = -p.Amount, Description = "سداد / تحصيل " + p.Reference });
         await journal.PostPayment(p, party, cheque);
+        await treasury.ApplyFee(account, movement, form.ApplyFee); // TASK-059: optional service fee, its own movement + GL entry
         return p;
     }
 
     // The account joins the fingerprint only when chosen, so pre-treasury requests replay unchanged.
-    public Task<int> Pay(RecordPaymentViewModel form) => posting.Idempotent(form.RequestKey, "PartyPayment", form.CashAccountId == null
-        ? new { form.PartyId, form.DocumentId, form.Date, form.Amount, form.Method, form.Reference, form.Notes }
-        : (object)new { form.PartyId, form.DocumentId, form.Date, form.Amount, form.Method, form.Reference, form.Notes, form.CashAccountId }, async () =>
+    public Task<int> Pay(RecordPaymentViewModel form)
     {
-        var p = await Record(form);
-        await db.SaveChangesAsync();
-        return p.Id;
-    });
+        object payload = form.CashAccountId == null
+            ? new { form.PartyId, form.DocumentId, form.Date, form.Amount, form.Method, form.Reference, form.Notes }
+            : new { form.PartyId, form.DocumentId, form.Date, form.Amount, form.Method, form.Reference, form.Notes, form.CashAccountId };
+        if (form.ApplyFee) payload = new { Payment = payload, form.ApplyFee };
+        return posting.Idempotent(form.RequestKey, "PartyPayment", payload, async () =>
+        {
+            var p = await Record(form);
+            await db.SaveChangesAsync();
+            return p.Id;
+        });
+    }
     public Task<int> CancelPayment(int id, string reason) => posting.Atomic(async () =>
     {
         Rules.Require(!string.IsNullOrWhiteSpace(reason), "سبب الإلغاء مطلوب");

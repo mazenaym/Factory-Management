@@ -59,16 +59,22 @@ public class AttendanceController(ApplicationDbContext db, AttendanceService ser
         return View(input);
     }
 
-    public async Task<IActionResult> Day(DateOnly? date)
+    public async Task<IActionResult> Day(DateOnly? date, string? shift)
     {
         var selected = date ?? BusinessClock.Today;
         var model = new DailyAttendanceViewModel { Date = selected };
         var workers = await db.Set<Worker>().Where(x => x.IsActive && x.StartDate <= selected).OrderBy(x => x.Name).ToListAsync();
-        var recorded = await db.Set<Attendance>().Include(x => x.Worker).Where(x => x.Date == selected).ToListAsync();
+        var recorded = await db.Set<Attendance>().Include(x => x.Worker).Where(x => x.Date == selected).OrderBy(x => x.Worker.Name).ToListAsync();
         var locked = await LockedWorkers(selected);
-        model.Rows = workers.Where(w => !recorded.Any(a => a.WorkerId == w.Id) && !locked.Any(x => x.WorkerId == w.Id)).Select(w => new DailyAttendanceRowViewModel { WorkerId = w.Id, Name = w.Name }).ToList();
-        ViewBag.Locked = locked;
-        ViewBag.Recorded = recorded;
+        var inShift = (Worker w) => string.IsNullOrEmpty(shift) || w.Shift == shift;
+        model.Rows = workers.Where(w => inShift(w) && !recorded.Any(a => a.WorkerId == w.Id) && !locked.Any(x => x.WorkerId == w.Id))
+            .Select(w => new DailyAttendanceRowViewModel { WorkerId = w.Id, Name = w.Name, JobTitle = w.JobTitle, WorkerShift = w.Shift, Shift = w.Shift }).ToList();
+        ViewBag.Locked = locked.Where(x => inShift(x.Worker)).ToList();
+        ViewBag.Recorded = recorded.Where(x => inShift(x.Worker)).ToList();
+        ViewBag.Shift = shift ?? "";
+        ViewBag.Shifts = workers.Select(w => w.Shift).Where(s => s != "").Distinct().Order().ToList();
+        ViewBag.TotalWorkers = workers.Count;
+        ViewBag.AllRecorded = recorded;
         return View(model);
     }
 
@@ -76,11 +82,18 @@ public class AttendanceController(ApplicationDbContext db, AttendanceService ser
     public async Task<IActionResult> Day(DailyAttendanceViewModel input)
     {
         if (ModelState.IsValid && await Attempt(() => service.CreateDay(input)))
-            return RedirectToAction(nameof(Day), new { date = input.Date.ToString("yyyy-MM-dd") });
-        var workers = await db.Set<Worker>().ToDictionaryAsync(x => x.Id, x => x.Name);
-        foreach (var row in input.Rows) row.Name = workers.GetValueOrDefault(row.WorkerId, "عامل غير موجود");
-        ViewBag.Recorded = await db.Set<Attendance>().Include(x => x.Worker).Where(x => x.Date == input.Date).ToListAsync();
+            return RedirectToAction(nameof(Day), new { date = input.Date.ToString("yyyy-MM-dd"), shift = Request.Form["shiftFilter"].ToString() });
+        var workers = await db.Set<Worker>().ToDictionaryAsync(x => x.Id);
+        foreach (var row in input.Rows)
+        {
+            workers.TryGetValue(row.WorkerId, out var w);
+            row.Name = w?.Name ?? "عامل غير موجود"; row.JobTitle = w?.JobTitle ?? ""; row.WorkerShift = w?.Shift ?? "";
+        }
+        var recorded = await db.Set<Attendance>().Include(x => x.Worker).Where(x => x.Date == input.Date).OrderBy(x => x.Worker.Name).ToListAsync();
+        ViewBag.Recorded = recorded; ViewBag.AllRecorded = recorded;
         ViewBag.Locked = await LockedWorkers(input.Date);
+        ViewBag.Shift = ""; ViewBag.Shifts = workers.Values.Where(x => x.IsActive && x.Shift != "").Select(x => x.Shift).Distinct().Order().ToList();
+        ViewBag.TotalWorkers = workers.Values.Count(x => x.IsActive && x.StartDate <= input.Date);
         return View(input);
     }
 

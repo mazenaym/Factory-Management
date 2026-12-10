@@ -1,0 +1,10 @@
+@model List<PriceList>
+@{ViewData["Title"]="قوائم الأسعار";var counts=(Dictionary<int,int>)ViewBag.Counts;}
+<section class="ledger-page ledger-register" data-screen="PriceLists/Index">
+<div class="page-heading"><div><h1>قوائم الأسعار</h1><p class="muted">أسعار البيع والشراء للكيلو بشرائح كمية</p></div><div class="actions"><a href="/PriceLists/Edit?kind=Sales" class="btn btn-primary">+ قائمة بيع</a><a href="/PriceLists/Edit?kind=Purchase" class="btn btn-outline-primary">+ قائمة شراء</a><a href="/PriceLists/Variance" class="btn btn-light">فرق السعر عن القائمة</a></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"قوائم الأسعار","نموذج البيع والشراء يقترح السعر من قائمة الطرف ثم القائمة الافتراضية. تعديل القائمة لا يغير المستندات المرحّلة."})'/>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>القائمة</th><th>النوع</th><th>افتراضية</th><th>السريان</th><th>الأسعار</th><th>الحالة</th></tr></thead><tbody>
+@foreach(var l in Model){<tr><td><a href="/PriceLists/Edit/@l.Id">@l.Name</a></td><td>@Labels.Commercial(l.Kind)</td><td>@(l.IsDefault?"✓":"")</td><td>@(l.ValidFrom?.ToString() ?? "…") — @(l.ValidTo?.ToString() ?? "…")</td><td>@counts.GetValueOrDefault(l.Id)</td><td>@(l.IsActive?"نشطة":"موقوفة")</td></tr>}
+@if(Model.Count==0){<tr><td colspan="6" class="empty-state">لا توجد قوائم أسعار بعد.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

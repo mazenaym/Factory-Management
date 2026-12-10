@@ -9,7 +9,7 @@
 <partial name="_StatementNav"/>
 <partial name="_StatementFilter" model="Model"/>
 <div class="metrics">
-<div class="metric">مجمل الربح في دفتر الأستاذ<strong>@N(Model.GlGross)</strong><small>مبيعات @N(Model.GlRevenue) − تكلفة @N(Model.GlCogs)</small></div>
+<div class="metric">مجمل الربح في دفتر الأستاذ<strong>@N(Model.GlGross)</strong><small>مبيعات بعد الخصم @N(Model.GlRevenue) − تكلفة @N(Model.GlCogs)</small></div>
 <div class="metric">مجمل الربح في تقرير الربحية<strong>@N(Model.OperationalGross)</strong><small>مبيعات @N(Model.OperationalRevenue) − تكلفة @N(Model.OperationalCogs)</small></div>
 <div class="metric">فرق غير مفسر<strong class="@(Model.Residual==0?"text-success":"text-danger")">@N(Model.Residual)</strong></div>
 </div>

@@ -2,6 +2,8 @@
 @{ViewData["Title"]=Model.Number;}
 <section class="ledger-page ledger-record" data-screen="Production/Details">
 <div class="page-heading"><div><h1>التصنيع · @Model.Number</h1></div></div>
+<partial name="_PdfButtons" model='@("production|" + Model.Id)'/>
+<partial name="_PdfButtons" model='@("production|" + Model.Id + "|cost=true|بالتكلفة (داخلي)")'/>
 <partial name="_ScreenContext" model='@(new string[]{"ميزان التشغيل","يمكن دمج مدخلات وتقسيم الناتج. أدخل تكلفة هذه العملية الجديدة فقط، ثم راجع تسوية الوزن."})'/>
 <div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
 <partial name="_BatchOutputs" model="Model"/>

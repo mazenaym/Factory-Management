@@ -10,6 +10,12 @@ public class CashAccountFormViewModel
     public CashAccountType Type { get; set; } = CashAccountType.Cash;
     [StringLength(150, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")] public string BankName { get; set; } = "";
     [StringLength(50, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")] public string AccountReference { get; set; } = "";
+    // TASK-059: wallet / InstaPay provider, informational limits and the optional service fee.
+    [StringLength(150, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")] public string ProviderName { get; set; } = "";
+    [Range(0.01, 999999999, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")] public decimal? DailyLimit { get; set; }
+    [Range(0.01, 999999999, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")] public decimal? MonthlyLimit { get; set; }
+    [Range(0, 100, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")] public decimal? FeePercent { get; set; }
+    [Range(0, 999999999, ErrorMessage = "القيمة يجب أن تكون بين {1} و{2}")] public decimal? FixedFee { get; set; }
     public bool AllowNegative { get; set; }
     public bool IsDefault { get; set; }
     public string Version { get; set; } = "";
@@ -36,14 +42,26 @@ public class CreateTransferViewModel
     [StringLength(2000, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")] public string Notes { get; set; } = "";
 }
 
-public record CashAccountBalance(int Id, string Name, CashAccountType Type, string BankName, string AccountReference, bool IsActive, bool AllowNegative, bool IsDefault, decimal Balance);
+public record CashAccountBalance(int Id, string Name, CashAccountType Type, string BankName, string AccountReference, bool IsActive, bool AllowNegative, bool IsDefault, decimal Balance,
+    string ProviderName = "", decimal? FeePercent = null, decimal? FixedFee = null, decimal? DailyLimit = null, decimal? MonthlyLimit = null, bool NoMovements = false, string? LimitWarning = null);
+
+public record TypeBalance(CashAccountType Type, int Accounts, decimal Balance);
+
+// Cheques are not part of any account balance; informational only (TASK-059).
+public record ChequeExposure(decimal UnderCollection, int UnderCollectionCount, decimal Payable, int PayableCount, decimal PayableDue, int PayableDueCount);
 
 public class TreasuryIndexViewModel
 {
     public List<CashAccountBalance> Accounts { get; set; } = [];
-    public decimal CashTotal => Accounts.Where(x => x.Type == CashAccountType.Cash).Sum(x => x.Balance);
-    public decimal BankTotal => Accounts.Where(x => x.Type == CashAccountType.Bank).Sum(x => x.Balance);
-    public decimal Total => CashTotal + BankTotal;
+    public ChequeExposure Cheques { get; set; } = new(0, 0, 0, 0, 0, 0);
+    public decimal TotalOf(CashAccountType type) => Accounts.Where(x => x.Type == type).Sum(x => x.Balance);
+    public decimal CashTotal => TotalOf(CashAccountType.Cash);
+    public decimal BankTotal => TotalOf(CashAccountType.Bank);
+    public decimal WalletTotal => TotalOf(CashAccountType.VodafoneCash);
+    public decimal InstaPayTotal => TotalOf(CashAccountType.InstaPay);
+    public decimal Total => Accounts.Sum(x => x.Balance);
+    // Balances by type for the dashboard card (active and inactive accounts both count: balances are real money).
+    public List<TypeBalance> ByType => Enum.GetValues<CashAccountType>().Select(t => new TypeBalance(t, Accounts.Count(x => x.Type == t), TotalOf(t))).ToList();
 }
 
 public record StatementRow(int Id, DateOnly Date, CashTransactionKind Kind, string Description, decimal In, decimal Out, decimal Balance, string? SourceUrl, string SourceLabel, bool Reversed, bool Cleared);
@@ -62,12 +80,14 @@ public class AccountStatementViewModel
 
 public record DailyKindTotal(CashTransactionKind Kind, decimal In, decimal Out, int Count);
 public record DailyAccountTotal(string Account, decimal In, decimal Out);
+public record DailyTypeTotal(CashAccountType Type, decimal In, decimal Out, int Count);
 
 public class DailyCashSummaryViewModel
 {
     public DateOnly Date { get; set; }
     public List<DailyKindTotal> Kinds { get; set; } = [];
     public List<DailyAccountTotal> Accounts { get; set; } = [];
+    public List<DailyTypeTotal> Types { get; set; } = [];
     public decimal TotalIn => Kinds.Sum(x => x.In);
     public decimal TotalOut => Kinds.Sum(x => x.Out);
 }

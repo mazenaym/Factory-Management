@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Adam Plastic Factory">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CC0FF"/><stop offset="1" stop-color="#1E6FFF"/></linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="#0B1F3A"/>
+  <path d="M6 35.5c9.5-1.6 22-4.2 36-11.5" fill="none" stroke="#fff" stroke-opacity="1" stroke-width="2.2" stroke-linecap="round"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M24 8.5 37.5 36h-7l-2.3-5.6h-8.4L17.5 36h-7zM24 18.6l-2.5 6.2h5z"/>
+  <rect x="15" y="39" width="18" height="3" rx="1.5" fill="#6CC04A"/>
+</svg>

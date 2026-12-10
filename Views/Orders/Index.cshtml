@@ -1,0 +1,35 @@
+@model OrderListViewModel
+@{
+    var kind = Model.Kind; var title = Labels.Order(kind); var route = Labels.OrderRoute(kind); var one = Labels.OrderOne(kind);
+    var statuses = kind == OrderKind.Quotation
+        ? new[] { OrderStatus.Draft, OrderStatus.Sent, OrderStatus.Accepted, OrderStatus.Rejected, OrderStatus.Expired, OrderStatus.Converted }
+        : new[] { OrderStatus.Draft, OrderStatus.Confirmed, OrderStatus.PartiallyFulfilled, OrderStatus.Fulfilled, OrderStatus.Cancelled, OrderStatus.Closed };
+    var view = Context.Request.Query["view"].ToString();
+    ViewData["Title"] = title;
+    string Chip(string label, string href, bool active) => $"<a href=\"{href}\" class=\"status-badge {(active ? "status-success" : "")}\" style=\"text-decoration:none\">{label}</a>";
+}
+<section class="ledger-page ledger-register" data-screen="@route/Index">
+<div class="page-heading"><div><h1>@title</h1><p class="muted">@(kind == OrderKind.Quotation ? "عروض أسعار للعملاء. لا تؤثر على المخزون أو الحسابات؛ العرض المقبول يتحول إلى أمر بيع." : kind == OrderKind.SalesOrder ? "أوامر البيع تحجز الاتفاق مع العميل فقط؛ المخزون والحسابات تتأثر عند ترحيل الفاتورة." : "أوامر الشراء للموردين. المخزون والحسابات تتأثر عند ترحيل فاتورة الوارد.")</p></div>
+<a asp-action="Create" class="btn btn-primary">+ @one جديد</a></div>
+<partial name="_ExportButton" model='@("Orders|kind=" + kind)'/>
+<div class="toolbar no-print">
+@if (kind == OrderKind.SalesOrder) { <a asp-action="Shortfall" class="btn btn-light">العجز عن تلبية الأوامر</a><a asp-action="Settings" class="btn btn-light">إعدادات السماح</a> }
+<a href="/Quotations" class="btn btn-light">عروض الأسعار</a><a href="/SalesOrders" class="btn btn-light">أوامر البيع</a><a href="/PurchaseOrders" class="btn btn-light">أوامر الشراء</a>
+<form method="get" class="d-flex gap-2"><input type="date" name="from" value="@Context.Request.Query["from"]" class="form-control" aria-label="من تاريخ"/><input type="date" name="to" value="@Context.Request.Query["to"]" class="form-control" aria-label="إلى تاريخ"/><input name="q" value="@Context.Request.Query["q"]" class="form-control" placeholder="الرقم أو الطرف"/>@if (Model.Status.HasValue) { <input type="hidden" name="status" value="@Model.Status"/> }@if (view != "") { <input type="hidden" name="view" value="@view"/> }<button class="btn btn-light">بحث</button></form></div>
+<div class="toolbar no-print" aria-label="تصفية بالحالة">
+@Html.Raw(Chip("الكل", $"/{route}", !Model.Status.HasValue && view == ""))
+@if (kind == OrderKind.Quotation) { @Html.Raw(Chip("تنتهي خلال ٧ أيام", $"/{route}?view=expiring", view == "expiring")) }
+else { @Html.Raw(Chip("مفتوحة", $"/{route}?view=open", view == "open")) @Html.Raw(Chip(kind == OrderKind.SalesOrder ? "متأخرة التسليم" : "متأخرة الاستلام", $"/{route}?view=late", view == "late")) }
+@foreach (var s in statuses) { @Html.Raw(Chip(Labels.Order(s), $"/{route}?status={s}", Model.Status == s)) }
+</div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الرقم</th><th>التاريخ</th><th>@(kind == OrderKind.PurchaseOrder ? "المورد" : "العميل")</th><th>@(kind == OrderKind.Quotation ? "صالح حتى" : "التسليم المتوقع")</th><th>الحالة</th>@if (kind != OrderKind.Quotation) { <th>كجم مطلوب</th><th>التنفيذ</th> }<th>القيمة ج.م</th></tr></thead><tbody>
+@foreach (var r in Model.Rows)
+{
+<tr><td><a asp-action="Details" asp-route-id="@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.PartyName</td><td>@((kind == OrderKind.Quotation ? r.ValidUntil : r.ExpectedDate)?.ToString("yyyy-MM-dd"))@if (r.IsLate) { <span class="status-badge status-danger">متأخر</span> }</td>
+<td><span class="status-badge @Labels.OrderChip(r.Status)">@Labels.Order(r.Status)</span></td>
+@if (kind != OrderKind.Quotation) { <td>@r.OrderedKg.ToDisplayNumber()</td><td><span class="stock-progress" role="img" aria-label="@r.Percent%"><i data-pct="@r.Percent.ToString("0", System.Globalization.CultureInfo.InvariantCulture)"></i></span> <small>@r.FulfilledKg.ToDisplayNumber() / @r.OrderedKg.ToDisplayNumber()</small></td> }
+<td>@r.Total.ToDisplayNumber()</td></tr>
+}
+@if (Model.Rows.Count == 0) { <tr><td colspan="8" class="empty-state">لا توجد @title.</td></tr> }
+</tbody></table></div><partial name="_Pagination"/>
+</section>

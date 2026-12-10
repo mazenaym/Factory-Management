@@ -28,4 +28,8 @@ public class AccountingSettings : AuditedEntity
     public int RetainedEarningsAccountId { get; set; }
     // Seeded for completeness; pending cheques are not posted (see docs/TASK-051.md).
     public int ChequesInHandAccountId { get; set; }
+    // TASK-059: parents of the mobile-wallet and InstaPay GL accounts and the expense account of service fees.
+    public int MobileWalletsParentAccountId { get; set; }
+    public int InstaPayParentAccountId { get; set; }
+    public int BankFeesAccountId { get; set; }
 }

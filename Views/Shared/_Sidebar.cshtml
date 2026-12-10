@@ -1,26 +1,58 @@
+@* TASK-060: grouped navigation. Desktop: collapsible to an icon rail (state kept in localStorage).
+   Below 1024px: an off-canvas drawer opened from the topbar. Every screen is one or two clicks away. *@
+@inject PlasticFactoryManagement.Services.StockAlertService StockAlerts
+@using PlasticFactoryManagement.Helpers
 @{
-    var area = ViewData["NavigationArea"]?.ToString();
     var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
-    var links = new[] {
-        ("home", "/", "الرئيسية", "home"), ("incoming", "/Purchases", "الوارد", "in"),
-        ("operations", "/Operations", "التشغيل", "factory"), ("outgoing", "/Sales", "الصادر", "out"),
-        ("accounts", "/Accounts", "الحسابات", "wallet"), ("workers", "/Workers", "العمال", "users"),
-        ("reports", "/Reports", "التقارير", "chart")
-    };
-    var name = User.Identity?.Name ?? "";
+    var groups = AppNavigation.For(finance);
+    var active = AppNavigation.Active(groups, Context.Request.Path.Value ?? "/");
+    var activeGroup = AppNavigation.GroupOf(groups, active);
+    var onHome = (Context.Request.Path.Value ?? "/").TrimEnd('/') is "" or "/Home" or "/Home/Index";
+    var lowStock = await StockAlerts.LowCount(); // TASK-053 navigation badge
 }
-<aside class="factory-sidebar" id="main-nav" aria-label="أقسام العمل">
-    <a class="factory-brand" href="/"><img class="brand-logo" src="~/images/logo.webp" alt="Adam" /><span><strong>دفتر المصنع</strong><small>السجل التشغيلي الموحد</small></span></a>
-    <button type="button" class="drawer-close icon-button" aria-label="إغلاق القائمة"><partial name="_Icon" model='@("x")'/></button>
-    <span class="ledger-nav-label">السجلات والعمليات</span>
-    <nav class="factory-nav" aria-label="التنقل الرئيسي">
-        @if(finance){
-            @foreach(var link in links){<a href="@link.Item2" class="factory-nav-item @(area == link.Item1 ? "active" : "")" aria-current="@(area == link.Item1 ? "page" : null)"><partial name="_Icon" model="link.Item4"/><span>@link.Item3</span></a>}
-        }else{<a href="/Inventory" class="factory-nav-item active" aria-current="page"><partial name="_Icon" model='@("box")'/><span>المخزون</span></a>}
+<aside class="app-sidebar" id="main-nav" aria-label="القائمة الرئيسية">
+    <div class="app-sidebar-head">
+        <a class="app-brand" href="/" aria-label="دفتر المصنع — الرئيسية">
+            <img class="app-brand-mark" src="~/images/brand/logo-mark-on-dark.svg" width="36" height="36" alt="" />
+            <span class="app-brand-text"><strong>دفتر المصنع</strong><small>Adam Plastic Factory</small></span>
+        </a>
+        <button type="button" class="app-icon-btn app-drawer-close" aria-label="إغلاق القائمة"><partial name="_Icon" model='@("x")'/></button>
+    </div>
+    <nav class="app-nav" aria-label="التنقل الرئيسي">
+        @if (finance)
+        {
+            <a href="/" class="app-nav-link app-nav-home @(onHome ? "is-active" : "")" aria-current="@(onHome ? "page" : null)" title="لوحة التحكم">
+                <partial name="_Icon" model='@("home")'/><span class="app-nav-text">لوحة التحكم</span>
+            </a>
+        }
+        @foreach (var group in groups)
+        {
+            var open = group == activeGroup;
+            var groupBadge = group.Key == "inventory" && lowStock > 0;
+            <div class="app-nav-group @(open ? "is-open" : "")" data-group="@group.Key">
+                <button type="button" class="app-nav-group-btn" aria-expanded="@(open ? "true" : "false")" aria-controls="nav-@group.Key" title="@group.Label">
+                    <partial name="_Icon" model="group.Icon"/>
+                    <span class="app-nav-text">@group.Label</span>
+                    @if (groupBadge) {<span class="app-nav-dot" aria-hidden="true"></span>}
+                    <span class="app-nav-caret" aria-hidden="true"><partial name="_Icon" model='@("chevron")'/></span>
+                </button>
+                <div class="app-nav-sub" id="nav-@group.Key" role="group" aria-label="@group.Label">
+                    @foreach (var link in group.Links)
+                    {
+                        var isActive = link == active;
+                        <a href="@link.Href" class="app-nav-link @(isActive ? "is-active" : "")" aria-current="@(isActive ? "page" : null)">
+                            <span class="app-nav-text">@link.Label</span>
+                            @if (link.Href == "/StockAlerts" && lowStock > 0) {<span class="app-badge app-badge-danger" aria-label="@lowStock مادة تحت الحد الأدنى">@lowStock</span>}
+                        </a>
+                    }
+                </div>
+            </div>
+        }
     </nav>
-    <div class="sidebar-bottom">
-        @if(finance){<a href="/More" class="factory-nav-item @(area == "more" ? "active" : "")" aria-current="@(area == "more" ? "page" : null)"><partial name="_Icon" model='@("settings")'/><span>الإعدادات والمزيد</span><partial name="_Icon" model='@("chevron")'/></a>}
-        <div class="user-card"><span class="avatar">@(name.Length > 0 ? name[..1] : "م")</span><div><strong dir="auto">@name</strong><small>@(User.IsInRole("Owner") ? "صاحب المصنع" : User.IsInRole("Admin") ? "مسؤول النظام" : "المخزون")</small></div></div>
+    <div class="app-sidebar-foot">
+        <button type="button" class="app-nav-link app-collapse-btn" aria-pressed="false" aria-label="تصغير القائمة" title="تصغير القائمة">
+            <partial name="_Icon" model='@("panel")'/><span class="app-nav-text">تصغير القائمة</span>
+        </button>
     </div>
 </aside>
-<button type="button" class="drawer-overlay" aria-label="إغلاق القائمة" hidden></button>
+<div class="app-drawer-overlay" hidden></div>

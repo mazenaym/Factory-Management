@@ -1,0 +1,26 @@
+@model CompanySettingsViewModel
+@{ViewData["Title"]="بيانات الشركة والمستندات الرسمية";}
+<section class="ledger-page ledger-entry" data-screen="CompanySettings/Index">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"ترويسة المستندات","تظهر هذه البيانات في رأس وتذييل فواتير البيع والشراء وسندات القبض والصرف وكشوف الحساب وأوامر التشغيل وكشوف المرتبات بصيغة PDF."})'/>
+@if(TempData["Success"]!=null){<p class="notice">@TempData["Success"]</p>}
+<form method="post" enctype="multipart/form-data" class="panel ledger-entry-form">
+<div asp-validation-summary="All"></div>
+<h2 class="ledger-group-title">بيانات الشركة</h2>
+<div class="ledger-field"><label asp-for="Name">اسم الشركة (بالعربية)</label><input asp-for="Name" class="form-control" required maxlength="200"/></div>
+<div class="ledger-field"><label asp-for="Activity">النشاط</label><input asp-for="Activity" class="form-control" maxlength="200"/></div>
+<div class="ledger-field"><label asp-for="Address">العنوان</label><input asp-for="Address" class="form-control" maxlength="500"/></div>
+<div class="ledger-field"><label asp-for="Phones">أرقام الهاتف</label><input asp-for="Phones" class="form-control" maxlength="200"/></div>
+<div class="ledger-field"><label asp-for="CommercialRegister">السجل التجاري</label><input asp-for="CommercialRegister" class="form-control" maxlength="60"/></div>
+<div class="ledger-field"><label asp-for="TaxNumber">الرقم الضريبي</label><input asp-for="TaxNumber" class="form-control" maxlength="60"/></div>
+<h2 class="ledger-group-title">الشعار</h2>
+@if(Model.HasLogo){<p><img src="/CompanySettings/Logo?v=@DateTime.UtcNow.Ticks" alt="الشعار الحالي" class="company-logo-preview"/></p><label><input type="checkbox" asp-for="RemoveLogo"/> حذف الشعار الحالي</label>}
+<div class="ledger-field"><label for="logo">رفع شعار جديد (PNG أو JPG، حتى 512 كيلوبايت)</label><input id="logo" name="logo" type="file" accept="image/png,image/jpeg" class="form-control"/></div>
+<h2 class="ledger-group-title">نصوص المستندات</h2>
+<div class="ledger-field"><label asp-for="FooterText">نص التذييل الافتراضي</label><input asp-for="FooterText" class="form-control" maxlength="500"/></div>
+<div class="ledger-field"><label asp-for="InvoiceTerms">الشروط والأحكام (تظهر على الفواتير وعروض الأسعار وأوامر البيع والشراء)</label><textarea asp-for="InvoiceTerms" class="form-control" rows="4" maxlength="2000"></textarea></div>
+<h2 class="ledger-group-title">إيصال حراري 80مم</h2>
+<label><input type="checkbox" asp-for="ThermalReceiptEnabled"/> تفعيل طباعة سندات القبض والصرف بمقاس 80مم (بدون تعريفات طابعة؛ تُفتح كملف PDF)</label>
+<button class="btn btn-primary mt-4">حفظ</button>
+</form>
+</section>

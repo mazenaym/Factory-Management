@@ -1,0 +1,60 @@
+@* TASK-061: below 1024px the sidebar is replaced by a bottom navigation (the four most used destinations + "المزيد"),
+   a "المزيد" bottom sheet with the remaining modules and, for Admin/Owner, a floating "+ جديد" button with its own sheet.
+   Sheets use the native popover API, so they open, close (tap outside / Esc) and stay accessible without page script. *@
+@using PlasticFactoryManagement.Helpers
+@{
+    var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
+    var modules = NavigationConfig.For(finance);
+    var here = NavigationConfig.Current(Context, Url, finance);
+    var primary = NavigationConfig.BottomNav.Where(k => k == "home" ? finance : modules.Any(m => m.Key == k)).ToArray();
+    var rest = modules.Where(m => !primary.Contains(m.Key)).ToArray();
+    var restActive = here.Module != null && rest.Any(m => m.Key == here.Module.Key);
+    var lowStock = Context.Items["nav.lowStock"] as int? ?? 0;
+}
+<nav class="app-bottom-nav" aria-label="التنقل السريع">
+    @foreach (var key in primary)
+    {
+        var module = modules.FirstOrDefault(m => m.Key == key);
+        var href = module?.Route ?? "/";
+        var label = module?.Label ?? "الرئيسية";
+        var icon = module?.Icon ?? "home";
+        var active = key == "home" ? here.IsHome : here.Module?.Key == key;
+        <a href="@href" class="app-bottom-item @(active ? "is-active" : "")" aria-current="@(active ? "page" : null)" data-module="@key">
+            <span class="app-bottom-icon"><partial name="_Icon" model="icon"/>@if (key == "inventory" && lowStock > 0) {<span class="app-bottom-dot" aria-label="@lowStock مادة تحت الحد الأدنى"></span>}</span>
+            <span>@label</span>
+        </a>
+    }
+    @if (rest.Length > 0)
+    {
+        <button type="button" class="app-bottom-item @(restActive ? "is-active" : "")" popovertarget="more-sheet" aria-haspopup="dialog" data-module="more">
+            <span class="app-bottom-icon"><partial name="_Icon" model='@("more")'/></span>
+            <span>@(restActive ? here.Module!.Label : "المزيد")</span>
+        </button>
+    }
+</nav>
+@if (rest.Length > 0)
+{
+    <div id="more-sheet" class="app-sheet" popover role="dialog" aria-labelledby="more-sheet-title">
+        <div class="app-sheet-handle" aria-hidden="true"></div>
+        <div class="app-sheet-head"><h2 id="more-sheet-title">كل الأقسام</h2><button type="button" class="app-icon-btn" popovertarget="more-sheet" popovertargetaction="hide" aria-label="إغلاق"><partial name="_Icon" model='@("x")'/></button></div>
+        <ul class="app-sheet-grid" role="list">
+            @foreach (var module in rest)
+            {
+                var active = here.Module?.Key == module.Key;
+                <li><a href="@module.Route" class="app-sheet-tile @(active ? "is-active" : "")" aria-current="@(active ? "location" : null)"><span class="app-sheet-icon"><partial name="_Icon" model="module.Icon"/></span><span>@module.Label</span></a></li>
+            }
+        </ul>
+    </div>
+}
+@if (finance)
+{
+    <button type="button" class="app-fab" popovertarget="create-sheet" aria-haspopup="dialog" aria-label="إنشاء جديد"><partial name="_Icon" model='@("plus")'/><span>جديد</span></button>
+    <div id="create-sheet" class="app-sheet" popover role="dialog" aria-labelledby="create-sheet-title">
+        <div class="app-sheet-handle" aria-hidden="true"></div>
+        <div class="app-sheet-head"><h2 id="create-sheet-title">إنشاء جديد</h2><button type="button" class="app-icon-btn" popovertarget="create-sheet" popovertargetaction="hide" aria-label="إغلاق"><partial name="_Icon" model='@("x")'/></button></div>
+        <ul class="app-sheet-grid" role="list">
+            @foreach (var item in NavigationConfig.QuickCreate)
+            {<li><a href="@item.Route" class="app-sheet-tile"><span class="app-sheet-icon"><partial name="_Icon" model="item.Icon"/></span><span>@item.Label</span></a></li>}
+        </ul>
+    </div>
+}

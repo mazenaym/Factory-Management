@@ -1,0 +1,63 @@
+@* TASK-061 module hub: header + primary action, month KPIs, one card per screen the user may open, recent activity. *@
+@model PlasticFactoryManagement.ViewModels.Navigation.ModuleHubViewModel
+@using PlasticFactoryManagement.Helpers
+@{
+    var module = Model.Module;
+    ViewData["Title"] = module.Label;
+}
+<section class="ledger-page module-hub" data-screen="Modules/Hub" data-module="@module.Key">
+    <div class="page-heading">
+        <div><span class="eyebrow">نظرة عامة</span><h1>@module.Label</h1><p>@module.Description</p></div>
+        @if (module.Primary != null)
+        {
+            <div class="actions"><a href="@module.Primary.Route" class="btn btn-primary hub-primary"><partial name="_Icon" model="module.Primary.Icon"/><span>@module.Primary.Label</span></a></div>
+        }
+    </div>
+
+    @if (Model.Kpis.Count > 0)
+    {
+        <section class="hub-kpis" aria-label="مؤشرات @module.Label هذا الشهر">
+            @foreach (var kpi in Model.Kpis)
+            {
+                <div class="hub-kpi"><span>@kpi.Label.Replace(" كجم", "").Replace(" %", "")</span><strong>@kpi.Value.ToDisplayNumber() <small>@kpi.Unit</small></strong></div>
+            }
+            <p class="hub-kpis-note">من @Model.From.ToString("yyyy/MM/dd") حتى اليوم</p>
+        </section>
+    }
+
+    <h2 class="visually-hidden">شاشات @module.Label</h2>
+    <ul class="hub-grid" role="list">
+        @foreach (var child in module.Children)
+        {
+            var badge = Model.Badge(child);
+            <li>
+                <a class="hub-card" href="@child.Route" data-route="@child.Route">
+                    <span class="hub-card-icon"><partial name="_Icon" model="child.Icon"/></span>
+                    <span class="hub-card-text"><strong>@child.Label</strong><small>@child.Description</small></span>
+                    @if (badge != null) {<span class="app-badge app-badge-danger hub-card-badge" aria-label="@badge عنصر يحتاج متابعة">@badge</span>}
+                    <span class="hub-card-go" aria-hidden="true">←</span>
+                </a>
+            </li>
+        }
+    </ul>
+
+    @if (Model.ShowRecent)
+    {
+        <section class="panel activity-panel hub-recent">
+            <div class="section-heading"><div><h2>آخر العمليات</h2><small class="muted">آخر ما سُجّل في @module.Label هذا الشهر</small></div></div>
+            @if (Model.Recent.Count == 0)
+            {
+                <p class="empty-state">لا توجد عمليات مسجلة في @module.Label هذا الشهر.</p>
+            }
+            else
+            {
+                <div class="table-responsive"><table class="table"><thead><tr><th>العملية</th><th>الطرف / المرجع</th><th>القيمة ج.م</th><th>التاريخ</th><th>التفاصيل</th></tr></thead><tbody>
+                @foreach (var a in Model.Recent)
+                {
+                    <tr><td data-label="العملية"><span class="status-badge">@a.Title</span></td><td data-label="الطرف / المرجع">@a.Detail</td><td data-label="القيمة ج.م"><strong>@a.Amount.ToDisplayNumber()</strong></td><td data-label="التاريخ">@a.Date</td><td><a href="@a.Url">عرض ←</a></td></tr>
+                }
+                </tbody></table></div>
+            }
+        </section>
+    }
+</section>

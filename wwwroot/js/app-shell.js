@@ -6,28 +6,7 @@
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const body = document.body;
 
-    /* ---------- Sidebar: drawer (< 1024px) + collapsible rail (desktop) ---------- */
-    const sidebar = $('#main-nav');
-    const toggle = $('.app-nav-toggle');
-    const overlay = $('.app-drawer-overlay');
-    const main = $('.app-main');
-    const mobile = matchMedia('(max-width: 1023px)');
-    const setDrawer = (open, restoreFocus = false) => {
-        open = Boolean(open && mobile.matches && sidebar);
-        body.classList.toggle('drawer-open', open);
-        toggle?.setAttribute('aria-expanded', String(open));
-        if (overlay) overlay.hidden = !open;
-        if (sidebar) sidebar.inert = mobile.matches && !open;
-        if (main) main.inert = open;
-        if (open) $('.app-nav-link.is-active', sidebar)?.scrollIntoView({ block: 'center' }), $('.app-drawer-close', sidebar)?.focus();
-        else if (restoreFocus) toggle?.focus();
-    };
-    toggle?.addEventListener('click', () => setDrawer(!body.classList.contains('drawer-open')));
-    $('.app-drawer-close')?.addEventListener('click', () => setDrawer(false, true));
-    overlay?.addEventListener('click', () => setDrawer(false, true));
-    mobile.addEventListener('change', () => setDrawer(false));
-    setDrawer(false);
-
+    /* ---------- Sidebar: collapsible rail (desktop only; below 1024px the bottom navigation replaces it) ---------- */
     const root = document.documentElement;
     const collapseBtn = $('.app-collapse-btn');
     const syncCollapse = () => {
@@ -46,17 +25,18 @@
     collapseBtn?.addEventListener('click', () => setCollapsed(!root.classList.contains('sidebar-collapsed')));
     syncCollapse();
 
-    $$('.app-nav-group').forEach(group => {
-        if (group.querySelector('.app-nav-link.is-active')) group.classList.add('is-current');
-        const btn = $('.app-nav-group-btn', group);
-        btn.addEventListener('click', () => {
-            // In the icon rail a group click expands the rail and opens that group.
-            if (!mobile.matches && root.classList.contains('sidebar-collapsed')) setCollapsed(false);
-            const open = !group.classList.contains('is-open');
-            group.classList.toggle('is-open', open);
-            btn.setAttribute('aria-expanded', String(open));
-        });
-    });
+    /* ---------- TASK-061 module tabs: placed under the page header, current tab scrolled into view ---------- */
+    const tabs = $('[data-module-tabs]');
+    if (tabs) {
+        const heading = $('.ledger-content .page-heading, .ledger-content .ledger-page-heading');
+        if (heading && heading.parentElement) heading.after(tabs);
+        const current = $('.module-tab.is-active', tabs);
+        // Scroll only the strip (never the page) so the active tab is centred. Uses the element's own box, so it is RTL-safe.
+        if (current && tabs.scrollWidth > tabs.clientWidth) current.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    }
+
+    /* ---------- TASK-061 bottom sheets: close after choosing a destination ---------- */
+    $$('.app-sheet[popover]').forEach(sheet => sheet.addEventListener('click', e => { if (e.target.closest('a[href]')) sheet.hidePopover?.(); }));
 
     /* ---------- Dropdown menus (+ جديد, user) ---------- */
     const closeMenus = except => $$('[data-menu]').forEach(menu => {
@@ -131,7 +111,7 @@
             input.setAttribute('aria-activedescendant', options[active].id);
         };
         const go = i => { const r = results[i]; if (r) { palette.close(); location.href = r.href; } };
-        const open = () => { if (palette.open) return; closeMenus(); setDrawer(false); input.value = ''; render(); palette.showModal(); input.focus(); };
+        const open = () => { if (palette.open) return; closeMenus(); input.value = ''; render(); palette.showModal(); input.focus(); };
         input.addEventListener('input', render);
         input.addEventListener('keydown', e => {
             if (e.key === 'ArrowDown') { e.preventDefault(); select(active + 1); }
@@ -324,7 +304,6 @@
     /* ---------- Global Escape ---------- */
     document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
-        if (body.classList.contains('drawer-open')) { e.preventDefault(); setDrawer(false, true); }
         closeMenus();
     });
 })();

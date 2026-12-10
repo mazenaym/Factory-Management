@@ -1,21 +1,23 @@
-// Shell behaviour: grouped sidebar, collapse, mobile drawer, Ctrl+K palette, "+ جديد", toasts, logo.
+// Shell behaviour: flat module sidebar (TASK-061), collapse, mobile bottom navigation, Ctrl+K palette, "+ جديد", toasts, logo.
 const { test, expect } = require('@playwright/test');
 
-test('sidebar lists every area and marks the current screen', async ({ page }) => {
+test('sidebar lists every module flat and keeps the current one active', async ({ page }) => {
   await page.goto('/Treasury/Movements');
+  await expect(page).toHaveURL(/\/treasury\/movements$/i);
   const nav = page.locator('.app-nav');
-  for (const group of ['الإنتاج', 'المخزون', 'المبيعات', 'المشتريات', 'الخزينة', 'الحسابات', 'التقارير', 'الإعدادات'])
-    await expect(nav.getByRole('button', { name: group, exact: true })).toBeVisible();
-  await expect(nav.locator('a[aria-current=page]')).toHaveText(/حركة الخزينة/);
-  await expect(nav.locator('.app-nav-group[data-group=treasury]')).toHaveClass(/is-open/);
+  for (const module of ['الإنتاج', 'المخزون', 'المبيعات', 'المشتريات', 'الخزينة', 'الحسابات', 'التقارير', 'الإعدادات'])
+    await expect(nav.getByRole('link', { name: module, exact: true })).toBeVisible();
+  await expect(nav.locator('button')).toHaveCount(0);
+  await expect(nav.locator('a.is-active')).toHaveText(/الخزينة/);
+  await expect(page.locator('nav.module-tabs a[aria-current=page]')).toHaveText('حركة الخزينة');
   await expect(page.locator('.app-breadcrumb')).toContainText('الخزينة');
 });
 
-test('every screen in the sidebar is reachable in two clicks', async ({ page }) => {
+test('every screen is two clicks away: module, then card', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'المبيعات', exact: true }).click();
-  await page.locator('.app-nav').getByRole('link', { name: 'العملاء' }).click();
-  await expect(page).toHaveURL(/\/Customers$/);
+  await page.locator('.app-nav').getByRole('link', { name: 'المبيعات', exact: true }).click();
+  await page.locator('.module-hub').locator('a.hub-card[href="/sales/customers"]').click();
+  await expect(page).toHaveURL(/\/sales\/customers$/);
 });
 
 test('sidebar collapses to an icon rail and remembers it', async ({ page }) => {
@@ -23,21 +25,22 @@ test('sidebar collapses to an icon rail and remembers it', async ({ page }) => {
   await page.goto('/');
   await page.locator('.app-collapse-btn').click();
   await expect(page.locator('html')).toHaveClass(/sidebar-collapsed/);
-  expect((await page.locator('.app-sidebar').boundingBox()).width).toBeLessThan(90);
+  await expect.poll(async () => (await page.locator('.app-sidebar').boundingBox()).width).toBeLessThan(90); // after the width transition
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/sidebar-collapsed/);
   await page.locator('.app-collapse-btn').click();
   await expect(page.locator('html')).not.toHaveClass(/sidebar-collapsed/);
 });
 
-test('mobile: sidebar is a drawer opened from the topbar', async ({ page }) => {
+test('mobile: bottom navigation replaces the sidebar', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.locator('.app-sidebar')).not.toBeInViewport();
-  await page.getByRole('button', { name: 'فتح القائمة' }).click();
-  await expect(page.locator('.app-sidebar')).toBeInViewport();
+  await expect(page.locator('.app-sidebar')).toBeHidden();
+  await expect(page.locator('.app-bottom-nav')).toBeVisible();
+  await page.locator('.app-bottom-nav [data-module="more"]').click();
+  await expect(page.locator('#more-sheet')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('body')).not.toHaveClass(/drawer-open/);
+  await expect(page.locator('#more-sheet')).toBeHidden();
 });
 
 test('Ctrl+K opens the palette and Enter opens a screen', async ({ page }) => {
@@ -48,7 +51,7 @@ test('Ctrl+K opens the palette and Enter opens a screen', async ({ page }) => {
   await palette.locator('input').fill('موردين');
   await expect(palette.locator('[role=option][aria-selected=true]')).toContainText('الموردين');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/Suppliers$/);
+  await expect(page).toHaveURL(/\/purchases\/suppliers$/);
 });
 
 test('palette searches records through the existing list filters', async ({ page }) => {
@@ -56,7 +59,7 @@ test('palette searches records through the existing list filters', async ({ page
   await page.locator('[data-palette-open]').click();
   await page.locator('dialog.app-palette input').fill('تجريبي');
   await page.locator('[role=option]', { hasText: 'في العملاء' }).click();
-  await expect(page).toHaveURL(/\/Customers\?q=/);
+  await expect(page).toHaveURL(/\/sales\/customers\?q=/);
   await expect(page.locator('main')).toContainText('عميل تجريبي');
 });
 
@@ -67,7 +70,7 @@ test('"+ جديد" offers the main documents', async ({ page }) => {
   await expect(menu).toBeVisible();
   for (const label of ['فاتورة بيع', 'فاتورة شراء', 'سند قبض / صرف', 'أمر تشغيل']) await expect(menu.getByRole('menuitem', { name: label })).toBeVisible();
   await menu.getByRole('menuitem', { name: 'فاتورة شراء' }).click();
-  await expect(page).toHaveURL(/\/Purchases\/Create/);
+  await expect(page).toHaveURL(/\/purchases\/invoices\/Create/);
 });
 
 test('logo: vector mark in the sidebar, sharp transparent logo with srcset on login, favicon set', async ({ page, browser, baseURL }) => {

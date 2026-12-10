@@ -1,19 +1,23 @@
+@inject PlasticFactoryManagement.Services.StockAlertService StockAlerts
 @using PlasticFactoryManagement.Helpers
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
     var authenticated = User.Identity?.IsAuthenticated == true;
     var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
-    var groups = AppNavigation.For(finance);
-    var active = AppNavigation.Active(groups, Context.Request.Path.Value ?? "/");
-    var activeGroup = AppNavigation.GroupOf(groups, active);
+    var modules = NavigationConfig.For(finance);
+    var here = authenticated ? NavigationConfig.Current(Context, Url, finance) : NavigationConfig.Location.None;
+    var title = ViewData["Title"]?.ToString() ?? "";
+    if (authenticated) Context.Items["nav.lowStock"] = await StockAlerts.LowCount(); // read by _Sidebar and _BottomNav
     var name = User.Identity?.Name ?? "";
     var role = User.IsInRole("Owner") ? "صاحب المصنع" : User.IsInRole("Admin") ? "مسؤول النظام" : "المخزون";
-    // Command palette index: every screen + quick-create actions + keyword search targets (existing ?q= filters).
+    // TASK-061 command palette index, read from NavigationConfig: module hubs, every screen, quick-create, record search.
     var palette = new {
-        screens = groups.SelectMany(g => g.Links.Select(l => new { href = l.Href, label = l.Label, group = g.Label, keywords = l.Keywords ?? [] }))
-            .Prepend(new { href = "/", label = "لوحة التحكم", group = "الرئيسية", keywords = new[] { "الرئيسية", "داشبورد" } }),
-        actions = finance ? AppNavigation.QuickCreate.Select(l => new { href = l.Href, label = "إنشاء " + l.Label, group = "جديد", keywords = l.Keywords ?? [] }) : [],
-        search = finance ? AppNavigation.SearchTargets.Select(t => new { href = t.Href, label = t.Label }) : AppNavigation.SearchTargets.Where(t => t.Href == "/Inventory").Select(t => new { href = t.Href, label = t.Label })
+        screens = modules.SelectMany(m => m.Children.Select(c => new { href = c.Route, label = c.Label, group = m.Label, keywords = c.Keywords ?? [] })
+                .Prepend(new { href = m.Route, label = m.Label + " · نظرة عامة", group = m.Label, keywords = new[] { m.Label, "قسم" } }))
+            .Prepend(finance ? new { href = "/", label = "لوحة التحكم", group = "الرئيسية", keywords = new[] { "الرئيسية", "داشبورد" } } : null)
+            .Where(x => x != null),
+        actions = finance ? NavigationConfig.QuickCreate.Select(l => new { href = l.Route, label = "إنشاء " + l.Label, group = "جديد", keywords = l.Keywords ?? [] }) : [],
+        search = NavigationConfig.SearchTargets.Where(t => NavigationConfig.Allowed(t.Permission, finance)).Select(t => new { href = t.Href, label = t.Label })
     };
     var paletteJson = System.Text.Json.JsonSerializer.Serialize(palette, new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
 }
@@ -37,17 +41,40 @@
     <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
     <script>try{if(localStorage.getItem('app.sidebar')==='collapsed')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}</script>
 </head>
-<body class="ledger-shell app-shell" data-page="@controller">
+<body class="ledger-shell app-shell" data-page="@controller" data-module="@(here.Module?.Key ?? (here.IsHome ? "home" : ""))">
 <a href="#main-content" class="skip-link">انتقل إلى المحتوى</a>
 @if (authenticated) {<partial name="_Sidebar" />}
 <div class="app-main">
     <header class="app-topbar">
         <div class="app-topbar-start">
-            @if (authenticated) {<button type="button" class="app-icon-btn app-nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><partial name="_Icon" model='@("menu")'/></button>}
+            @if (here.Module != null && !here.IsHub)
+            {<a class="app-icon-btn app-back-btn" href="@here.Module.Route" aria-label="رجوع إلى @here.Module.Label"><partial name="_Icon" model='@("chevron")'/></a>}
+            else if (here.IsHub && finance)
+            {<a class="app-icon-btn app-back-btn" href="/" aria-label="رجوع إلى الرئيسية"><partial name="_Icon" model='@("chevron")'/></a>}
             <nav class="app-breadcrumb" aria-label="مسار الصفحة">
-                <a href="/">الرئيسية</a>
-                @if (activeGroup != null) {<span class="app-breadcrumb-sep" aria-hidden="true">/</span><span class="app-breadcrumb-group">@activeGroup.Label</span>}
-                <span class="app-breadcrumb-sep" aria-hidden="true">/</span><b aria-current="page">@ViewData["Title"]</b>
+                <ol>
+                    <li><a href="/">الرئيسية</a></li>
+                    @if (here.Module is { } crumbModule)
+                    {
+                        if (here.IsHub)
+                        {<li><b aria-current="page">@crumbModule.Label</b></li>}
+                        else
+                        {
+                            <li><a href="@crumbModule.Route">@crumbModule.Label</a></li>
+                            if (here.Child is { } crumbChild)
+                            {
+                                if (here.AtChildRoot)
+                                {<li><b aria-current="page">@crumbChild.Label</b></li>}
+                                else
+                                {<li><a href="@crumbChild.Route">@crumbChild.Label</a></li><li><b aria-current="page">@title</b></li>}
+                            }
+                            else
+                            {<li><b aria-current="page">@title</b></li>}
+                        }
+                    }
+                    else if (!here.IsHome)
+                    {<li><b aria-current="page">@title</b></li>}
+                </ol>
             </nav>
         </div>
         @if (authenticated)
@@ -61,8 +88,8 @@
                     <div class="app-menu" data-menu>
                         <button type="button" class="btn btn-primary app-new-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-create"><partial name="_Icon" model='@("plus")'/><span>جديد</span></button>
                         <div class="app-menu-panel" id="quick-create" role="menu" hidden>
-                            @foreach (var item in AppNavigation.QuickCreate)
-                            {<a role="menuitem" href="@item.Href"><partial name="_Icon" model="item.Icon"/><span>@item.Label</span></a>}
+                            @foreach (var item in NavigationConfig.QuickCreate)
+                            {<a role="menuitem" href="@item.Route"><partial name="_Icon" model="item.Icon"/><span>@item.Label</span></a>}
                         </div>
                     </div>
                 }
@@ -73,7 +100,7 @@
                     </button>
                     <div class="app-menu-panel app-menu-panel-end" id="user-menu" role="menu" hidden>
                         <div class="app-menu-meta"><strong dir="auto">@name</strong><small>@role · @BusinessClock.Today.ToString("dd MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("ar-EG"))</small></div>
-                        @if (finance) {<a role="menuitem" href="/CompanySettings"><partial name="_Icon" model='@("settings")'/><span>بيانات الشركة</span></a>}
+                        @if (finance) {<a role="menuitem" href="/settings/company"><partial name="_Icon" model='@("settings")'/><span>بيانات الشركة</span></a>}
                         <form asp-controller="Account" asp-action="Logout" method="post"><button role="menuitem" type="submit"><partial name="_Icon" model='@("logout")'/><span>تسجيل الخروج</span></button></form>
                     </div>
                 </div>
@@ -86,10 +113,11 @@
         <small dir="ltr">@BusinessClock.Today.ToString("yyyy-MM-dd")</small>
     </div>
     <main id="main-content" tabindex="-1">
-        <div class="ledger-content">@RenderBody()</div>
+        <div class="ledger-content">@if (authenticated) {<partial name="_ModuleTabs" />}@RenderBody()</div>
         <footer class="dev-signature">برمجة وتطوير: <strong>Mazen Ayman</strong> <span aria-hidden="true">·</span> <a href="tel:01284628961" dir="ltr">01284628961</a></footer>
     </main>
 </div>
+@if (authenticated) {<partial name="_BottomNav" />}
 <partial name="_Notifications" />
 @if (authenticated)
 {

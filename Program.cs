@@ -1,3 +1,4 @@
+using PlasticFactoryManagement.Helpers;
 using PlasticFactoryManagement.Data.Seeding;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -92,10 +93,11 @@ await AdminSeed.Run(app.Services);
 if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); app.UseHsts(); app.UseHttpsRedirection(); }
 app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage", "?code={0}");
 app.UseRouting();
+app.UseLegacyNavigationRedirects(); // TASK-061: old /{controller}/... GET URLs → /{module}/{screen}/...
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapStaticAssets().AllowAnonymous();
-app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}").WithStaticAssets();
+app.MapNavigationRoutes(); // TASK-061: module hubs + module URLs from NavigationConfig, then the legacy default route
 app.Run();
 
 

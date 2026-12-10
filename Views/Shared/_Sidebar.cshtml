@@ -1,14 +1,12 @@
-@* TASK-060: grouped navigation. Desktop: collapsible to an icon rail (state kept in localStorage).
-   Below 1024px: an off-canvas drawer opened from the topbar. Every screen is one or two clicks away. *@
-@inject PlasticFactoryManagement.Services.StockAlertService StockAlerts
+@* TASK-061: flat navigation, one entry per module (no accordions). A module stays active on every screen inside it.
+   Desktop only (≥ 1024px): collapsible to an icon rail, state kept in localStorage. Below 1024px the bottom navigation
+   (_BottomNav) replaces it. Everything is read from NavigationConfig. *@
 @using PlasticFactoryManagement.Helpers
 @{
     var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
-    var groups = AppNavigation.For(finance);
-    var active = AppNavigation.Active(groups, Context.Request.Path.Value ?? "/");
-    var activeGroup = AppNavigation.GroupOf(groups, active);
-    var onHome = (Context.Request.Path.Value ?? "/").TrimEnd('/') is "" or "/Home" or "/Home/Index";
-    var lowStock = await StockAlerts.LowCount(); // TASK-053 navigation badge
+    var modules = NavigationConfig.For(finance);
+    var here = NavigationConfig.Current(Context, Url, finance);
+    var lowStock = Context.Items["nav.lowStock"] as int? ?? 0; // TASK-053 badge, counted once in _Layout
 }
 <aside class="app-sidebar" id="main-nav" aria-label="القائمة الرئيسية">
     <div class="app-sidebar-head">
@@ -16,37 +14,23 @@
             <img class="app-brand-mark" src="~/images/brand/logo-mark-on-dark.svg" width="36" height="36" alt="" />
             <span class="app-brand-text"><strong>دفتر المصنع</strong><small>Adam Plastic Factory</small></span>
         </a>
-        <button type="button" class="app-icon-btn app-drawer-close" aria-label="إغلاق القائمة"><partial name="_Icon" model='@("x")'/></button>
     </div>
     <nav class="app-nav" aria-label="التنقل الرئيسي">
         @if (finance)
         {
-            <a href="/" class="app-nav-link app-nav-home @(onHome ? "is-active" : "")" aria-current="@(onHome ? "page" : null)" title="لوحة التحكم">
+            <a href="/" class="app-nav-link app-nav-home @(here.IsHome ? "is-active" : "")" aria-current="@(here.IsHome ? "page" : null)" title="لوحة التحكم" data-module="home">
                 <partial name="_Icon" model='@("home")'/><span class="app-nav-text">لوحة التحكم</span>
             </a>
         }
-        @foreach (var group in groups)
+        @foreach (var module in modules)
         {
-            var open = group == activeGroup;
-            var groupBadge = group.Key == "inventory" && lowStock > 0;
-            <div class="app-nav-group @(open ? "is-open" : "")" data-group="@group.Key">
-                <button type="button" class="app-nav-group-btn" aria-expanded="@(open ? "true" : "false")" aria-controls="nav-@group.Key" title="@group.Label">
-                    <partial name="_Icon" model="group.Icon"/>
-                    <span class="app-nav-text">@group.Label</span>
-                    @if (groupBadge) {<span class="app-nav-dot" aria-hidden="true"></span>}
-                    <span class="app-nav-caret" aria-hidden="true"><partial name="_Icon" model='@("chevron")'/></span>
-                </button>
-                <div class="app-nav-sub" id="nav-@group.Key" role="group" aria-label="@group.Label">
-                    @foreach (var link in group.Links)
-                    {
-                        var isActive = link == active;
-                        <a href="@link.Href" class="app-nav-link @(isActive ? "is-active" : "")" aria-current="@(isActive ? "page" : null)">
-                            <span class="app-nav-text">@link.Label</span>
-                            @if (link.Href == "/StockAlerts" && lowStock > 0) {<span class="app-badge app-badge-danger" aria-label="@lowStock مادة تحت الحد الأدنى">@lowStock</span>}
-                        </a>
-                    }
-                </div>
-            </div>
+            var active = here.Module?.Key == module.Key;
+            var badge = module.Key == "inventory" && lowStock > 0;
+            <a href="@module.Route" class="app-nav-link app-nav-module @(active ? "is-active" : "")" aria-current="@(active ? (here.IsHub ? "page" : "location") : null)" title="@module.Label" data-module="@module.Key">
+                <partial name="_Icon" model="module.Icon"/>
+                <span class="app-nav-text">@module.Label</span>
+                @if (badge) {<span class="app-badge app-badge-danger" aria-label="@lowStock مادة تحت الحد الأدنى">@lowStock</span><span class="app-nav-dot" aria-hidden="true"></span>}
+            </a>
         }
     </nav>
     <div class="app-sidebar-foot">
@@ -55,4 +39,3 @@
         </button>
     </div>
 </aside>
-<div class="app-drawer-overlay" hidden></div>

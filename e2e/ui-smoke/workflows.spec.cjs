@@ -14,7 +14,7 @@ test('sales invoice: create, save, open details, print PDF', async ({ page }) =>
   await line.locator('input.price').fill('10');
   await page.locator('#Paid').fill('0');
   await page.keyboard.press('Control+s'); // Ctrl+S saves
-  await expect(page).toHaveURL(/\/Sales\/Details\/\d+/);
+  await expect(page).toHaveURL(/\/sales\/invoices\/Details\/\d+/);
   await expect(page.locator('.app-toast-success')).toBeVisible();
   const pdf = page.locator('.pdf-buttons a').first();
   await expect(pdf).toBeVisible();
@@ -26,7 +26,7 @@ test('sales invoice: create, save, open details, print PDF', async ({ page }) =>
 test('sales invoice: validation messages appear under the fields in Arabic', async ({ page }) => {
   await page.goto('/Sales/Create');
   await page.locator('.form-footer .btn-primary').click();
-  await expect(page).toHaveURL(/\/Sales\/Create/);
+  await expect(page).toHaveURL(/\/sales\/invoices\/Create/);
   await expect(page.locator('#CustomerId:invalid, #CustomerId.input-validation-error')).toHaveCount(1);
   await expect(page.locator('label[for=CustomerId]')).toHaveClass(/is-required/);
 });
@@ -36,7 +36,7 @@ test('Enter moves to the next field instead of posting the invoice', async ({ pa
   const first = page.locator('main form[method=post] input[type=date]').first();
   await first.focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/Purchases\/Create/);
+  await expect(page).toHaveURL(/\/purchases\/invoices\/Create/);
   expect(await page.evaluate(() => document.activeElement?.id)).not.toBe(await first.getAttribute('id'));
 });
 
@@ -54,7 +54,7 @@ test('tables sort by column header', async ({ page }) => {
 
 test('destructive actions ask for confirmation in a dialog', async ({ page }) => {
   await page.goto('/Sales');
-  await page.locator('table.table tbody a[href*="/Sales/Details/"]').first().click();
+  await page.locator('table.table tbody a[href*="/sales/invoices/Details/" i]').first().click();
   const zone = page.locator('details.ledger-danger-zone');
   test.skip(await zone.count() === 0, 'latest invoice cannot be cancelled');
   await zone.locator('summary').click();
@@ -67,7 +67,7 @@ test('destructive actions ask for confirmation in a dialog', async ({ page }) =>
   await expect(dialog).toContainText('لا يمكن التراجع');
   await dialog.getByRole('button', { name: 'إلغاء' }).click();
   await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL(/\/Sales\/Details\/\d+/);
+  await expect(page).toHaveURL(/\/sales\/invoices\/Details\/\d+/);
   await expect(page.locator('.app-toast-success')).toHaveCount(0);
 });
 

@@ -17,6 +17,9 @@
 
 </div>
 </section></div>
+@* TASK-061: one card per module hub, read from NavigationConfig. *@
+<section class="home-modules" aria-labelledby="home-modules-title"><div class="section-heading"><h2 id="home-modules-title">الأقسام</h2></div>
+<ul class="hub-grid hub-grid-modules" role="list">@foreach(var module in PlasticFactoryManagement.Helpers.NavigationConfig.For(User.IsInRole("Admin") || User.IsInRole("Owner"))){<li><a class="hub-card" href="@module.Route" data-module="@module.Key"><span class="hub-card-icon"><partial name="_Icon" model="module.Icon"/></span><span class="hub-card-text"><strong>@module.Label</strong><small>@module.Description</small></span>@if(module.Key=="inventory" && (int)(ViewBag.LowStock??0)>0){<span class="app-badge app-badge-danger hub-card-badge" aria-label="@ViewBag.LowStock مادة تحت الحد الأدنى">@ViewBag.LowStock</span>}<span class="hub-card-go" aria-hidden="true">←</span></a></li>}</ul></section>
 @if(ViewBag.Finance is FinanceSnapshot fin && (User.IsInRole("Admin") || User.IsInRole("Owner"))){
 <section class="balance-strip" aria-label="المؤشرات المحاسبية">
 <a href="/FinancialReports/IncomeStatement?from=@fin.From.ToString("yyyy-MM-dd")&to=@fin.To.ToString("yyyy-MM-dd")"><span class="balance-icon"><partial name="_Icon" model='@("trend")'/></span><div><small>صافي @(fin.NetProfit>=0?"ربح":"خسارة") الفترة @fin.PeriodName · دفتر الأستاذ</small><strong class="@(fin.NetProfit>=0?"":"text-danger")">@fin.NetProfit.ToDisplayNumber() <small>ج.م</small></strong></div></a>

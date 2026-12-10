@@ -1,0 +1,19 @@
+@* TASK-061: horizontal tabs with every screen of the current module, shown on every screen inside it (not on the hub).
+   Rendered before the page body; app-shell.js moves it just under the page header. Sticky under the topbar and
+   horizontally scrollable (swipe) on small screens; the active tab is scrolled into view. *@
+@using PlasticFactoryManagement.Helpers
+@{
+    var finance = User.IsInRole("Admin") || User.IsInRole("Owner");
+    var here = NavigationConfig.Current(Context, Url, finance);
+}
+@if (here.Module is { } module && !here.IsHub)
+{
+    <nav class="module-tabs" aria-label="شاشات @module.Label" data-module-tabs="@module.Key">
+        <a class="module-tab module-tab-overview" href="@module.Route"><partial name="_Icon" model='@("home")'/><span>نظرة عامة</span></a>
+        @foreach (var child in module.Children)
+        {
+            var active = child == here.Child;
+            <a class="module-tab @(active ? "is-active" : "")" href="@child.Route" aria-current="@(active ? "page" : null)">@child.Label</a>
+        }
+    </nav>
+}

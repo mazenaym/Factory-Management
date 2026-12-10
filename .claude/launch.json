@@ -36,6 +36,15 @@
         "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_UI060;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& cd /d C:\\Users\\Home\\AppData\\Local\\Temp\\claude\\s\\020703086139\\scratchpad\\pub&& dotnet PlasticFactoryManagement.dll --urls http://localhost:5095"
       ],
       "port": 5095
+    },
+    {
+      "name": "nav061",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_UI060;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& cd /d C:\\Users\\Home\\AppData\\Local\\Temp\\claude\\s\\408428176699\\scratchpad\\pub&& dotnet PlasticFactoryManagement.dll --urls http://localhost:5096"
+      ],
+      "port": 5096
     }
   ]
 }

@@ -238,6 +238,9 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<DateOnly?>("ActivatedOn")
                         .HasColumnType("date");
 
+                    b.Property<int>("BankFeesAccountId")
+                        .HasColumnType("int");
+
                     b.Property<int>("BankParentAccountId")
                         .HasColumnType("int");
 
@@ -263,6 +266,9 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<int>("EmployeeAdvancesAccountId")
                         .HasColumnType("int");
 
+                    b.Property<int>("InstaPayParentAccountId")
+                        .HasColumnType("int");
+
                     b.Property<int>("InventoryAccountId")
                         .HasColumnType("int");
 
@@ -270,6 +276,9 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("InventoryLossAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MobileWalletsParentAccountId")
                         .HasColumnType("int");
 
                     b.Property<int?>("OpeningEntryId")
@@ -332,6 +341,8 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BankFeesAccountId");
+
                     b.HasIndex("BankParentAccountId");
 
                     b.HasIndex("CashParentAccountId");
@@ -344,11 +355,15 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.HasIndex("EmployeeAdvancesAccountId");
 
+                    b.HasIndex("InstaPayParentAccountId");
+
                     b.HasIndex("InventoryAccountId");
 
                     b.HasIndex("InventoryGainAccountId");
 
                     b.HasIndex("InventoryLossAccountId");
+
+                    b.HasIndex("MobileWalletsParentAccountId");
 
                     b.HasIndex("OpeningEntryId");
 
@@ -680,7 +695,7 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                             t.HasCheckConstraint("CK_JournalEntry_Reversal", "([SourceType]=17 AND [OriginalSourceType] IS NOT NULL AND [Status]=1) OR ([SourceType]<>17 AND [OriginalSourceType] IS NULL AND [ReversalOfEntryId] IS NULL)");
 
-                            t.HasCheckConstraint("CK_JournalEntry_SourceType", "[SourceType] BETWEEN 1 AND 18");
+                            t.HasCheckConstraint("CK_JournalEntry_SourceType", "[SourceType] BETWEEN 1 AND 22");
 
                             t.HasCheckConstraint("CK_JournalEntry_Status", "[Status] IN (1,2)");
                         });
@@ -1034,6 +1049,56 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.ToTable("Items");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Catalog.ItemStockLevel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("MinStockKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal?>("ReorderKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId")
+                        .IsUnique();
+
+                    b.ToTable("ItemStockLevel", t =>
+                        {
+                            t.HasCheckConstraint("CK_ItemStockLevel_Thresholds", "([MinStockKg] IS NULL OR [MinStockKg]>=0) AND ([ReorderKg] IS NULL OR [ReorderKg]>=0) AND ([MinStockKg] IS NULL OR [ReorderKg] IS NULL OR [MinStockKg]<=[ReorderKg]) AND ([ReorderKg] IS NULL OR [MinStockKg] IS NOT NULL)");
+                        });
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Catalog.ProductionStage", b =>
                 {
                     b.Property<int>("Id")
@@ -1073,6 +1138,587 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProductionStage");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.CommercialSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("MaxDocumentDiscountPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal>("MaxLineDiscountPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CommercialSettings", t =>
+                        {
+                            t.HasCheckConstraint("CK_CommercialSettings_Percent", "[MaxLineDiscountPercent] BETWEEN 0 AND 100 AND [MaxDocumentDiscountPercent] BETWEEN 0 AND 100");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.DocumentCommercialTerms", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreditOverrideBy")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("CreditOverrideReason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DaysNet")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("DiscountTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("DocumentDiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("GrossTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("LineDiscountTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("PaymentTermId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentId")
+                        .IsUnique();
+
+                    b.HasIndex("DueDate");
+
+                    b.HasIndex("PaymentTermId");
+
+                    b.ToTable("DocumentCommercialTerms", t =>
+                        {
+                            t.HasCheckConstraint("CK_DocumentCommercialTerms_Days", "[DaysNet] BETWEEN 0 AND 3650");
+
+                            t.HasCheckConstraint("CK_DocumentCommercialTerms_Discount", "[GrossTotal]>=0 AND [LineDiscountTotal]>=0 AND [DocumentDiscountAmount]>=0 AND [DiscountTotal]=[LineDiscountTotal]+[DocumentDiscountAmount] AND [DiscountTotal]<=[GrossTotal]");
+
+                            t.HasCheckConstraint("CK_DocumentCommercialTerms_Override", "LEN([CreditOverrideReason])=0 OR LEN(LTRIM(RTRIM([CreditOverrideBy])))>0");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.DocumentLineCommercial", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("DiscountPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal>("DocumentDiscountShare")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("DocumentLineId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("GrossTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("ListUnitPrice")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<int?>("PriceListItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PriceSource")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentLineId")
+                        .IsUnique();
+
+                    b.HasIndex("PriceListItemId");
+
+                    b.ToTable("DocumentLineCommercial", t =>
+                        {
+                            t.HasCheckConstraint("CK_DocumentLineCommercial_Discount", "[GrossTotal]>=0 AND [DiscountAmount]>=0 AND [DocumentDiscountShare]>=0 AND [DiscountAmount]+[DocumentDiscountShare]<=[GrossTotal] AND ([DiscountPercent] IS NULL OR [DiscountPercent] BETWEEN 0 AND 100)");
+
+                            t.HasCheckConstraint("CK_DocumentLineCommercial_Source", "([PriceSource]=1 AND [PriceListItemId] IS NULL) OR ([PriceSource]=2 AND [PriceListItemId] IS NOT NULL AND [ListUnitPrice] IS NOT NULL)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PartyCommercialTerms", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("CreditLimit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("DefaultPaymentTermId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MaxOverdueDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PartyId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PriceListId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DefaultPaymentTermId");
+
+                    b.HasIndex("PartyId")
+                        .IsUnique();
+
+                    b.HasIndex("PriceListId");
+
+                    b.ToTable("PartyCommercialTerms", t =>
+                        {
+                            t.HasCheckConstraint("CK_PartyCommercialTerms_Limits", "([CreditLimit] IS NULL OR [CreditLimit]>=0) AND ([MaxOverdueDays] IS NULL OR [MaxOverdueDays] BETWEEN 0 AND 3650)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PaymentTerm", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DaysNet")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("PaymentTerm", t =>
+                        {
+                            t.HasCheckConstraint("CK_PaymentTerm_Days", "[DaysNet] BETWEEN 0 AND 3650 AND LEN(LTRIM(RTRIM([Name])))>0");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PriceList", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("ValidFrom")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("ValidTo")
+                        .HasColumnType("date");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Kind")
+                        .IsUnique()
+                        .HasDatabaseName("IX_PriceList_DefaultPerKind")
+                        .HasFilter("[IsDefault]=1");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("PriceList", t =>
+                        {
+                            t.HasCheckConstraint("CK_PriceList_Kind", "[Kind] IN (1,2) AND LEN(LTRIM(RTRIM([Name])))>0");
+
+                            t.HasCheckConstraint("CK_PriceList_Validity", "[ValidFrom] IS NULL OR [ValidTo] IS NULL OR [ValidFrom]<=[ValidTo]");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PriceListItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MinQuantityKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("PriceListId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("PricePerKg")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("PriceListId", "ItemId", "MinQuantityKg")
+                        .IsUnique()
+                        .HasFilter("[IsActive]=1");
+
+                    b.ToTable("PriceListItem", t =>
+                        {
+                            t.HasCheckConstraint("CK_PriceListItem_Values", "[PricePerKg]>=0 AND [PricePerKg]<=999999 AND [MinQuantityKg]>=0");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Documents.CompanySettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Activity")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("CommercialRegister")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FooterText")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("InvoiceTerms")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<byte[]>("LogoBytes")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("LogoContentType")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Phones")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TaxNumber")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<bool>("ThermalReceiptEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CompanySettings");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Documents.DocumentPrintLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DocumentNumber")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("DocumentType")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool>("IsDownload")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PrintNumber")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PrintedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentType", "DocumentId");
+
+                    b.ToTable("DocumentPrintLog");
                 });
 
             modelBuilder.Entity("PlasticFactoryManagement.Models.Documents.MaterialDocument", b =>
@@ -1346,6 +1992,18 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<decimal?>("DailyLimit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("FeePercent")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("FixedFee")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -1355,10 +2013,25 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<bool>("IsDefaultForCash")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsDefaultForInstaPay")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDefaultForVodafoneCash")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("LinkedAccountId")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("MonthlyLimit")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("ProviderName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
@@ -1389,6 +2062,14 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .IsUnique()
                         .HasFilter("[IsDefaultForCash] = 1");
 
+                    b.HasIndex("IsDefaultForInstaPay")
+                        .IsUnique()
+                        .HasFilter("[IsDefaultForInstaPay] = 1");
+
+                    b.HasIndex("IsDefaultForVodafoneCash")
+                        .IsUnique()
+                        .HasFilter("[IsDefaultForVodafoneCash] = 1");
+
                     b.HasIndex("LinkedAccountId");
 
                     b.HasIndex("Name")
@@ -1396,11 +2077,13 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.ToTable("CashAccount", t =>
                         {
-                            t.HasCheckConstraint("CK_CashAccount_Defaults", "([IsDefaultForCash]=0 OR [Type]=1) AND ([IsDefaultForBank]=0 OR [Type]=2)");
+                            t.HasCheckConstraint("CK_CashAccount_Defaults", "([IsDefaultForCash]=0 OR [Type]=1) AND ([IsDefaultForBank]=0 OR [Type]=2) AND ([IsDefaultForVodafoneCash]=0 OR [Type]=3) AND ([IsDefaultForInstaPay]=0 OR [Type]=4)");
+
+                            t.HasCheckConstraint("CK_CashAccount_Fees", "([FeePercent] IS NULL OR ([FeePercent]>=0 AND [FeePercent]<=100)) AND ([FixedFee] IS NULL OR [FixedFee]>=0) AND ([DailyLimit] IS NULL OR [DailyLimit]>0) AND ([MonthlyLimit] IS NULL OR [MonthlyLimit]>0) AND ([Type]<>1 OR ([FeePercent] IS NULL AND [FixedFee] IS NULL))");
 
                             t.HasCheckConstraint("CK_CashAccount_Name", "LEN(LTRIM(RTRIM([Name])))>0");
 
-                            t.HasCheckConstraint("CK_CashAccount_Type", "[Type] IN (1,2)");
+                            t.HasCheckConstraint("CK_CashAccount_Type", "[Type] IN (1,2,3,4)");
                         });
                 });
 
@@ -1443,6 +2126,9 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<int>("Kind")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ParentTransactionId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("PaymentId")
                         .HasColumnType("int");
 
@@ -1480,6 +2166,9 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.HasIndex("ExpenseId");
 
+                    b.HasIndex("ParentTransactionId")
+                        .HasFilter("[ParentTransactionId] IS NOT NULL");
+
                     b.HasIndex("PaymentId");
 
                     b.HasIndex("PayrollId");
@@ -1496,11 +2185,15 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.HasIndex("CashAccountId", "Date");
 
+                    b.HasIndex("Date", "Id");
+
                     b.ToTable("CashTransaction", t =>
                         {
                             t.HasCheckConstraint("CK_CashTransaction_Amount", "[Amount]<>0");
 
-                            t.HasCheckConstraint("CK_CashTransaction_Kind", "[Kind] BETWEEN 1 AND 11");
+                            t.HasCheckConstraint("CK_CashTransaction_Fee", "([Kind]=13 AND [ParentTransactionId] IS NOT NULL AND [Amount]<0) OR ([Kind]<>13 AND [ParentTransactionId] IS NULL)");
+
+                            t.HasCheckConstraint("CK_CashTransaction_Kind", "[Kind] BETWEEN 1 AND 13");
 
                             t.HasCheckConstraint("CK_CashTransaction_Reversal", "([Kind]=10 AND [ReversalOfTransactionId] IS NOT NULL) OR ([Kind]<>10 AND [ReversalOfTransactionId] IS NULL)");
                         });
@@ -2305,6 +2998,100 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.ToTable("BatchOrigin");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.InventoryAdjustment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BatchId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CancellationReason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<decimal>("Cost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Kg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReasonText")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid>("RequestKey")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BatchId");
+
+                    b.HasIndex("DocumentId")
+                        .IsUnique();
+
+                    b.HasIndex("Number")
+                        .IsUnique();
+
+                    b.HasIndex("RequestKey")
+                        .IsUnique();
+
+                    b.HasIndex("Date", "Reason");
+
+                    b.ToTable("InventoryAdjustment", t =>
+                        {
+                            t.HasCheckConstraint("CK_InventoryAdjustment_Kg", "[Kg]<>0");
+
+                            t.HasCheckConstraint("CK_InventoryAdjustment_Reason", "[Reason] BETWEEN 1 AND 7 AND LEN(LTRIM(RTRIM([ReasonText])))>0");
+
+                            t.HasCheckConstraint("CK_InventoryAdjustment_Status", "[Status]<>1 OR LEN(LTRIM(RTRIM([CancellationReason])))>0");
+                        });
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.InventoryBatch", b =>
                 {
                     b.Property<int>("Id")
@@ -2434,6 +3221,175 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.ToTable("InventoryMovement", (string)null);
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.StockCount", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CancellationReason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("PostedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RequestKey")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Stage")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentId")
+                        .IsUnique()
+                        .HasFilter("[DocumentId] IS NOT NULL");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("Number")
+                        .IsUnique();
+
+                    b.HasIndex("RequestKey")
+                        .IsUnique();
+
+                    b.HasIndex("Status", "Date");
+
+                    b.ToTable("StockCount", t =>
+                        {
+                            t.HasCheckConstraint("CK_StockCount_Cancellation", "[Status]<>3 OR LEN(LTRIM(RTRIM([CancellationReason])))>0");
+
+                            t.HasCheckConstraint("CK_StockCount_Document", "([Status]=1 AND [DocumentId] IS NULL) OR ([Status] IN (2,3) AND [DocumentId] IS NOT NULL)");
+
+                            t.HasCheckConstraint("CK_StockCount_Status", "[Status] IN (1,2,3)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.StockCountLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BatchId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("CountedKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("DifferenceKg")
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)")
+                        .HasComputedColumnSql("[CountedKg]-[SystemKg]", true);
+
+                    b.Property<decimal>("PostedCost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("SnapshotMovementId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SnapshotUnitCost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<int>("StockCountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SystemKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BatchId");
+
+                    b.HasIndex("StockCountId", "BatchId")
+                        .IsUnique();
+
+                    b.ToTable("StockCountLine", t =>
+                        {
+                            t.HasCheckConstraint("CK_StockCountLine_Counted", "[CountedKg] IS NULL OR [CountedKg]>=0");
+
+                            t.HasCheckConstraint("CK_StockCountLine_System", "[SystemKg]>=0 AND [SnapshotUnitCost]>=0");
+                        });
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Parties.Party", b =>
                 {
                     b.Property<int>("Id")
@@ -2539,6 +3495,552 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.HasIndex("DocumentId");
 
                     b.ToTable("OperationInput", (string)null);
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.DocumentReturn", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OriginalDocumentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Reason")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReasonText")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<decimal>("RefundAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("RefundCashAccountId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RefundTransactionId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentId")
+                        .IsUnique();
+
+                    b.HasIndex("OriginalDocumentId");
+
+                    b.HasIndex("RefundCashAccountId");
+
+                    b.HasIndex("RefundTransactionId")
+                        .IsUnique()
+                        .HasFilter("[RefundTransactionId] IS NOT NULL");
+
+                    b.ToTable("DocumentReturn", t =>
+                        {
+                            t.HasCheckConstraint("CK_DocumentReturn_Original", "[OriginalDocumentId]<>[DocumentId]");
+
+                            t.HasCheckConstraint("CK_DocumentReturn_Reason", "[Reason] BETWEEN 1 AND 7 AND LEN(LTRIM(RTRIM([ReasonText])))>0");
+
+                            t.HasCheckConstraint("CK_DocumentReturn_Refund", "([RefundAmount]=0 AND [RefundCashAccountId] IS NULL AND [RefundTransactionId] IS NULL) OR ([RefundAmount]>0 AND [RefundCashAccountId] IS NOT NULL AND [RefundTransactionId] IS NOT NULL)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.DocumentReturnLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Condition")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Cost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DocumentLineId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("OriginalLineId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentLineId")
+                        .IsUnique();
+
+                    b.HasIndex("OriginalLineId");
+
+                    b.ToTable("DocumentReturnLine", t =>
+                        {
+                            t.HasCheckConstraint("CK_DocumentReturnLine_Condition", "[Condition] IN (1,2) AND [Cost]>=0 AND [OriginalLineId]<>[DocumentLineId]");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.ReturnAllocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BatchId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Cost")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<int>("ReturnLineId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SalesAllocationId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BatchId");
+
+                    b.HasIndex("ReturnLineId");
+
+                    b.HasIndex("SalesAllocationId");
+
+                    b.ToTable("ReturnAllocation", t =>
+                        {
+                            t.HasCheckConstraint("CK_ReturnAllocation_Quantity", "[Quantity]>0 AND [Cost]>=0");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.DocumentLineOrderLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DocumentLineId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PurchaseOrderLineId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("SalesOrderLineId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentLineId")
+                        .IsUnique();
+
+                    b.HasIndex("PurchaseOrderLineId")
+                        .HasFilter("[PurchaseOrderLineId] IS NOT NULL");
+
+                    b.HasIndex("SalesOrderLineId")
+                        .HasFilter("[SalesOrderLineId] IS NOT NULL");
+
+                    b.ToTable("DocumentLineOrderLink", t =>
+                        {
+                            t.HasCheckConstraint("CK_DocumentLineOrderLink_One", "([SalesOrderLineId] IS NULL AND [PurchaseOrderLineId] IS NOT NULL) OR ([SalesOrderLineId] IS NOT NULL AND [PurchaseOrderLineId] IS NULL)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderChangeLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Field")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("NewValue")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("OldValue")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrderLineId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderLineId");
+
+                    b.HasIndex("OrderId", "Id");
+
+                    b.ToTable("OrderChangeLog", t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderChangeLog_Action", "LEN(LTRIM(RTRIM([Action])))>0");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderHeader", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CloseReason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("DocumentDiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateOnly?>("ExpectedDate")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("GrossTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("LineDiscountTotal")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("PartyId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PaymentTermId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PriceListId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("RequestKey")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("ValidUntil")
+                        .HasColumnType("date");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Number")
+                        .IsUnique();
+
+                    b.HasIndex("PaymentTermId");
+
+                    b.HasIndex("PriceListId");
+
+                    b.HasIndex("RequestKey")
+                        .IsUnique();
+
+                    b.HasIndex("PartyId", "Date");
+
+                    b.HasIndex("Status", "ExpectedDate");
+
+                    b.ToTable("Orders", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Order_Dates", "([ValidUntil] IS NULL OR [ValidUntil]>=[Date]) AND ([ExpectedDate] IS NULL OR [ExpectedDate]>=[Date])");
+
+                            t.HasCheckConstraint("CK_Order_Reason", "[Status] NOT IN (4,10) OR LEN(LTRIM(RTRIM([CloseReason])))>0");
+
+                            t.HasCheckConstraint("CK_Order_Status", "([Kind]=1 AND [Status] BETWEEN 1 AND 6) OR ([Kind] IN (2,3) AND [Status] IN (1,7,8,9,10,11))");
+
+                            t.HasCheckConstraint("CK_Order_Totals", "[GrossTotal]>=0 AND [DocumentDiscountAmount]>=0 AND [Total]>=0 AND [Total]=[GrossTotal]-[DocumentDiscountAmount]-[LineDiscountTotal]");
+                        });
+
+                    b.HasDiscriminator<int>("Kind");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("DiscountPercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<decimal>("DocumentDiscountShare")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("OrderedKg")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("decimal(18,6)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrderLines", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderLine_Values", "[OrderedKg]>0 AND [UnitPrice]>=0 AND [DiscountAmount]>=0 AND [DocumentDiscountShare]>=0 AND [Total]>=0 AND ([DiscountPercent] IS NULL OR [DiscountPercent] BETWEEN 0 AND 100)");
+                        });
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("OverDeliveryTolerancePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OrderSettings", t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderSettings_Tolerance", "[OverDeliveryTolerancePercent] BETWEEN 0 AND 100");
+                        });
                 });
 
             modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.SalesBatchAllocation", b =>
@@ -2665,6 +4167,13 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .HasPrecision(18, 3)
                         .HasColumnType("decimal(18,3)");
 
+                    b.Property<decimal>("Deduction")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("LateMinutes")
+                        .HasColumnType("int");
+
                     b.Property<string>("Notes")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -2672,6 +4181,10 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<decimal>("OvertimeHours")
                         .HasPrecision(18, 3)
                         .HasColumnType("decimal(18,3)");
+
+                    b.Property<string>("Shift")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -3029,6 +4542,10 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("JobTitle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -3042,6 +4559,10 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Shift")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -3131,6 +4652,74 @@ namespace PlasticFactoryManagement.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Purchasing.PurchaseOrder", b =>
+                {
+                    b.HasBaseType("PlasticFactoryManagement.Models.Sales.OrderHeader");
+
+                    b.ToTable(t =>
+                        {
+                            t.HasCheckConstraint("CK_Order_Dates", "([ValidUntil] IS NULL OR [ValidUntil]>=[Date]) AND ([ExpectedDate] IS NULL OR [ExpectedDate]>=[Date])");
+
+                            t.HasCheckConstraint("CK_Order_Reason", "[Status] NOT IN (4,10) OR LEN(LTRIM(RTRIM([CloseReason])))>0");
+
+                            t.HasCheckConstraint("CK_Order_Status", "([Kind]=1 AND [Status] BETWEEN 1 AND 6) OR ([Kind] IN (2,3) AND [Status] IN (1,7,8,9,10,11))");
+
+                            t.HasCheckConstraint("CK_Order_Totals", "[GrossTotal]>=0 AND [DocumentDiscountAmount]>=0 AND [Total]>=0 AND [Total]=[GrossTotal]-[DocumentDiscountAmount]-[LineDiscountTotal]");
+                        });
+
+                    b.HasDiscriminator().HasValue(3);
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.Quotation", b =>
+                {
+                    b.HasBaseType("PlasticFactoryManagement.Models.Sales.OrderHeader");
+
+                    b.Property<int?>("ConvertedSalesOrderId")
+                        .HasColumnType("int");
+
+                    b.HasIndex("ConvertedSalesOrderId")
+                        .IsUnique()
+                        .HasFilter("[ConvertedSalesOrderId] IS NOT NULL");
+
+                    b.ToTable(t =>
+                        {
+                            t.HasCheckConstraint("CK_Order_Dates", "([ValidUntil] IS NULL OR [ValidUntil]>=[Date]) AND ([ExpectedDate] IS NULL OR [ExpectedDate]>=[Date])");
+
+                            t.HasCheckConstraint("CK_Order_Reason", "[Status] NOT IN (4,10) OR LEN(LTRIM(RTRIM([CloseReason])))>0");
+
+                            t.HasCheckConstraint("CK_Order_Status", "([Kind]=1 AND [Status] BETWEEN 1 AND 6) OR ([Kind] IN (2,3) AND [Status] IN (1,7,8,9,10,11))");
+
+                            t.HasCheckConstraint("CK_Order_Totals", "[GrossTotal]>=0 AND [DocumentDiscountAmount]>=0 AND [Total]>=0 AND [Total]=[GrossTotal]-[DocumentDiscountAmount]-[LineDiscountTotal]");
+                        });
+
+                    b.HasDiscriminator().HasValue(1);
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.SalesOrder", b =>
+                {
+                    b.HasBaseType("PlasticFactoryManagement.Models.Sales.OrderHeader");
+
+                    b.Property<int?>("QuotationId")
+                        .HasColumnType("int");
+
+                    b.HasIndex("QuotationId")
+                        .IsUnique()
+                        .HasFilter("[QuotationId] IS NOT NULL");
+
+                    b.ToTable(t =>
+                        {
+                            t.HasCheckConstraint("CK_Order_Dates", "([ValidUntil] IS NULL OR [ValidUntil]>=[Date]) AND ([ExpectedDate] IS NULL OR [ExpectedDate]>=[Date])");
+
+                            t.HasCheckConstraint("CK_Order_Reason", "[Status] NOT IN (4,10) OR LEN(LTRIM(RTRIM([CloseReason])))>0");
+
+                            t.HasCheckConstraint("CK_Order_Status", "([Kind]=1 AND [Status] BETWEEN 1 AND 6) OR ([Kind] IN (2,3) AND [Status] IN (1,7,8,9,10,11))");
+
+                            t.HasCheckConstraint("CK_Order_Totals", "[GrossTotal]>=0 AND [DocumentDiscountAmount]>=0 AND [Total]>=0 AND [Total]=[GrossTotal]-[DocumentDiscountAmount]-[LineDiscountTotal]");
+                        });
+
+                    b.HasDiscriminator().HasValue(2);
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -3196,6 +4785,12 @@ namespace PlasticFactoryManagement.Data.Migrations
                 {
                     b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
                         .WithMany()
+                        .HasForeignKey("BankFeesAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
+                        .WithMany()
                         .HasForeignKey("BankParentAccountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -3232,6 +4827,12 @@ namespace PlasticFactoryManagement.Data.Migrations
 
                     b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
                         .WithMany()
+                        .HasForeignKey("InstaPayParentAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
+                        .WithMany()
                         .HasForeignKey("InventoryAccountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -3245,6 +4846,12 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
                         .WithMany()
                         .HasForeignKey("InventoryLossAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Accounting.Account", null)
+                        .WithMany()
+                        .HasForeignKey("MobileWalletsParentAccountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -3461,6 +5068,97 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("AssociationInstallment");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Catalog.ItemStockLevel", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Catalog.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.DocumentCommercialTerms", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PaymentTerm", "PaymentTerm")
+                        .WithMany()
+                        .HasForeignKey("PaymentTermId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Document");
+
+                    b.Navigation("PaymentTerm");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.DocumentLineCommercial", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocumentLine", "DocumentLine")
+                        .WithMany()
+                        .HasForeignKey("DocumentLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PriceListItem", "PriceListItem")
+                        .WithMany()
+                        .HasForeignKey("PriceListItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DocumentLine");
+
+                    b.Navigation("PriceListItem");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PartyCommercialTerms", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PaymentTerm", "DefaultPaymentTerm")
+                        .WithMany()
+                        .HasForeignKey("DefaultPaymentTermId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PlasticFactoryManagement.Models.Parties.Party", "Party")
+                        .WithMany()
+                        .HasForeignKey("PartyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PriceList", "PriceList")
+                        .WithMany()
+                        .HasForeignKey("PriceListId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DefaultPaymentTerm");
+
+                    b.Navigation("Party");
+
+                    b.Navigation("PriceList");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PriceListItem", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Catalog.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PriceList", "PriceList")
+                        .WithMany("Items")
+                        .HasForeignKey("PriceListId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("PriceList");
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Documents.MaterialDocument", b =>
                 {
                     b.HasOne("PlasticFactoryManagement.Models.Parties.Party", "Party")
@@ -3536,6 +5234,11 @@ namespace PlasticFactoryManagement.Data.Migrations
                         .HasForeignKey("ExpenseId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("PlasticFactoryManagement.Models.Finance.CashTransaction", "ParentTransaction")
+                        .WithMany()
+                        .HasForeignKey("ParentTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("PlasticFactoryManagement.Models.Finance.PartyPayment", "Payment")
                         .WithMany()
                         .HasForeignKey("PaymentId")
@@ -3571,6 +5274,8 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Cheque");
 
                     b.Navigation("Expense");
+
+                    b.Navigation("ParentTransaction");
 
                     b.Navigation("Payment");
 
@@ -3817,6 +5522,25 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("SourceBatch");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.InventoryAdjustment", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Inventory.InventoryBatch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("Document");
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.InventoryBatch", b =>
                 {
                     b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocumentLine", "DocumentLine")
@@ -3855,6 +5579,42 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Document");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.StockCount", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PlasticFactoryManagement.Models.Catalog.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Document");
+
+                    b.Navigation("Item");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.StockCountLine", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Inventory.InventoryBatch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Inventory.StockCount", "StockCount")
+                        .WithMany("Lines")
+                        .HasForeignKey("StockCountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("StockCount");
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Production.TransformationInput", b =>
                 {
                     b.HasOne("PlasticFactoryManagement.Models.Inventory.InventoryBatch", "Batch")
@@ -3872,6 +5632,171 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Batch");
 
                     b.Navigation("Document");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.DocumentReturn", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocument", "Document")
+                        .WithMany()
+                        .HasForeignKey("DocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocument", "OriginalDocument")
+                        .WithMany()
+                        .HasForeignKey("OriginalDocumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Finance.CashAccount", "RefundCashAccount")
+                        .WithMany()
+                        .HasForeignKey("RefundCashAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PlasticFactoryManagement.Models.Finance.CashTransaction", "RefundTransaction")
+                        .WithMany()
+                        .HasForeignKey("RefundTransactionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Document");
+
+                    b.Navigation("OriginalDocument");
+
+                    b.Navigation("RefundCashAccount");
+
+                    b.Navigation("RefundTransaction");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.DocumentReturnLine", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocumentLine", "DocumentLine")
+                        .WithMany()
+                        .HasForeignKey("DocumentLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocumentLine", "OriginalLine")
+                        .WithMany()
+                        .HasForeignKey("OriginalLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DocumentLine");
+
+                    b.Navigation("OriginalLine");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.ReturnAllocation", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Inventory.InventoryBatch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Returns.DocumentReturnLine", "ReturnLine")
+                        .WithMany("Allocations")
+                        .HasForeignKey("ReturnLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.SalesBatchAllocation", "SalesAllocation")
+                        .WithMany()
+                        .HasForeignKey("SalesAllocationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("ReturnLine");
+
+                    b.Navigation("SalesAllocation");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.DocumentLineOrderLink", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Documents.MaterialDocumentLine", "DocumentLine")
+                        .WithMany()
+                        .HasForeignKey("DocumentLineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.OrderLine", "PurchaseOrderLine")
+                        .WithMany()
+                        .HasForeignKey("PurchaseOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.OrderLine", "SalesOrderLine")
+                        .WithMany()
+                        .HasForeignKey("SalesOrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DocumentLine");
+
+                    b.Navigation("PurchaseOrderLine");
+
+                    b.Navigation("SalesOrderLine");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderChangeLog", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.OrderHeader", "Order")
+                        .WithMany()
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.OrderLine", "OrderLine")
+                        .WithMany()
+                        .HasForeignKey("OrderLineId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Order");
+
+                    b.Navigation("OrderLine");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderHeader", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Parties.Party", "Party")
+                        .WithMany()
+                        .HasForeignKey("PartyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PaymentTerm", "PaymentTerm")
+                        .WithMany()
+                        .HasForeignKey("PaymentTermId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("PlasticFactoryManagement.Models.Commercial.PriceList", "PriceList")
+                        .WithMany()
+                        .HasForeignKey("PriceListId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Party");
+
+                    b.Navigation("PaymentTerm");
+
+                    b.Navigation("PriceList");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderLine", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Catalog.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.OrderHeader", "Order")
+                        .WithMany("Lines")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.SalesBatchAllocation", b =>
@@ -4000,6 +5925,26 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Worker");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.Quotation", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.SalesOrder", "ConvertedSalesOrder")
+                        .WithMany()
+                        .HasForeignKey("ConvertedSalesOrderId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ConvertedSalesOrder");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.SalesOrder", b =>
+                {
+                    b.HasOne("PlasticFactoryManagement.Models.Sales.Quotation", "Quotation")
+                        .WithMany()
+                        .HasForeignKey("QuotationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Quotation");
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Accounting.FiscalYear", b =>
                 {
                     b.Navigation("Periods");
@@ -4025,6 +5970,11 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Installments");
                 });
 
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Commercial.PriceList", b =>
+                {
+                    b.Navigation("Items");
+                });
+
             modelBuilder.Entity("PlasticFactoryManagement.Models.Documents.MaterialDocument", b =>
                 {
                     b.Navigation("Inputs");
@@ -4044,6 +5994,21 @@ namespace PlasticFactoryManagement.Data.Migrations
                     b.Navigation("Correction");
 
                     b.Navigation("DirectCostLink");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Inventory.StockCount", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Returns.DocumentReturnLine", b =>
+                {
+                    b.Navigation("Allocations");
+                });
+
+            modelBuilder.Entity("PlasticFactoryManagement.Models.Sales.OrderHeader", b =>
+                {
+                    b.Navigation("Lines");
                 });
 
             modelBuilder.Entity("PlasticFactoryManagement.Models.Workers.AttendanceCorrection", b =>

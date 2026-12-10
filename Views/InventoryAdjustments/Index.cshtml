@@ -1,0 +1,12 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model List<AdjustmentRow>
+@{ViewData["Title"]="تسويات المخزون";}
+<section class="ledger-page ledger-register" data-screen="InventoryAdjustments/Index">
+<div class="page-heading"><div><h1>تسويات المخزون</h1><p class="muted">عجز أو زيادة على دفعة محددة بتكلفة الدفعة، بسبب إلزامي.</p></div></div>
+<div class="toolbar"><a asp-action="Create" class="btn btn-primary">+ تسوية جديدة</a><a asp-action="Shrinkage" class="btn btn-light">تقرير الفاقد</a><a href="/StockCounts" class="btn btn-light">جرد المخزون</a>
+<form method="get" class="d-flex gap-2"><input name="q" value="@Context.Request.Query["q"]" class="form-control" placeholder="الرقم أو المادة أو الدفعة"/><button class="btn btn-light">بحث</button></form></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الرقم</th><th>التاريخ</th><th>المادة</th><th>الدفعة</th><th>كجم</th><th>القيمة ج.م</th><th>السبب</th><th>الحالة</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td><a asp-action="Details" asp-route-id="@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.ItemName</td><td><a href="/Inventory/Details/@r.BatchId">@r.BatchNumber</a></td><td class="@(r.Kg<0?"text-danger":"text-success")">@r.Kg.ToDisplayNumber()</td><td>@r.Cost.ToDisplayNumber()</td><td>@Labels.Stock(r.Reason)</td><td><span class="status-badge @(r.Status==DocumentStatus.Cancelled?"status-danger":"status-success")">@Labels.Name(r.Status)</span></td></tr>}
+@if(Model.Count==0){<tr><td colspan="8" class="empty-state">لا توجد تسويات.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

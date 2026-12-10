@@ -11,5 +11,7 @@ public class CreateAdvanceViewModel
     public decimal Amount { get; set; }
     // Paying account; empty = default cash account.
     public int? PaidFromAccountId { get; set; }
+    // TASK-059: charge the account's service fee as a separate movement.
+    public bool ApplyFee { get; set; }
 }
 

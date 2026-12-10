@@ -11,6 +11,6 @@
 @if(i.PairId!=null && !i.Cleared){<form asp-action="ClearPair" method="post"><input type="hidden" name="id" value="@r.Id"/><input type="hidden" name="transactionId" value="@i.Id"/><button class="btn btn-sm btn-light">تسوية مع العكس</button></form>}</td>}</tr>}
 </tbody></table></div>@if(Model.Items.Count==0){<p class="empty-state">لا توجد بنود.</p>}</div>
 @if(draft){<div class="panel d-print-none"><h2>اعتماد التسوية</h2><form asp-action="Finalize" method="post"><input type="hidden" name="id" value="@r.Id"/>@if(Model.Difference!=0){<div class="ledger-field"><label for="reason">سبب الاعتماد مع وجود فرق @Model.Difference.ToDisplayNumber() ج.م</label><input id="reason" name="reason" class="form-control" required maxlength="1000"/></div>}<button class="btn btn-primary mt-2">اعتماد وقفل البنود</button></form>
-<form asp-action="Discard" method="post" class="mt-3"><input type="hidden" name="id" value="@r.Id"/><button class="btn btn-outline-danger btn-sm">حذف المسودة (تفك التعليمات فقط)</button></form></div>}
+<form asp-action="Discard" method="post" class="mt-3" data-confirm="حذف مسودة التسوية؟ لن تتأثر حركات الخزينة."><input type="hidden" name="id" value="@r.Id"/><button class="btn btn-outline-danger btn-sm">حذف المسودة (تفك التعليمات فقط)</button></form></div>}
 <p class="muted">البنود غير المسواة: @Model.Uncleared.Count · مجموعها @Model.Uncleared.Sum(x=>x.Amount).ToDisplayNumber() ج.م</p>
 </section>

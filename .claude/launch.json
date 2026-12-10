@@ -9,6 +9,33 @@
         "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_Smoke_1796753509;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& dotnet run --no-build --no-launch-profile --urls http://localhost:5090"
       ],
       "port": 5090
+    },
+    {
+      "name": "smoke-commercial",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_Smoke054;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& dotnet run --no-build --no-launch-profile --urls http://localhost:5091"
+      ],
+      "port": 5091
+    },
+    {
+      "name": "smoke-returns",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_Smoke055;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& dotnet run --no-build --no-launch-profile --urls http://localhost:5092"
+      ],
+      "port": 5092
+    },
+    {
+      "name": "ui060",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set \"ConnectionStrings__Factory=Server=DESKTOP-NATUBS0\\SQLEXPRESS;Database=PlasticFactory_UI060;Trusted_Connection=True;TrustServerCertificate=True\"&& set \"ASPNETCORE_ENVIRONMENT=Development\"&& cd /d C:\\Users\\Home\\AppData\\Local\\Temp\\claude\\s\\020703086139\\scratchpad\\pub&& dotnet PlasticFactoryManagement.dll --urls http://localhost:5095"
+      ],
+      "port": 5095
     }
   ]
 }

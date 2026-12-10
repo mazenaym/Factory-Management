@@ -44,6 +44,8 @@ public class WorkersController(ApplicationDbContext db, WorkerService service) :
                 OriginalRowVersion = Convert.ToBase64String(entity.Version),
                 Name = entity.Name,
                 Phone = entity.Phone,
+                JobTitle = entity.JobTitle,
+                Shift = entity.Shift,
                 WeeklyWage = entity.WeeklyWage,
                 OvertimeRate = entity.OvertimeRate,
                 StartDate = entity.StartDate,

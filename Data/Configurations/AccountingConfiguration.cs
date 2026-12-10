@@ -37,7 +37,7 @@ public class JournalEntryConfiguration : IEntityTypeConfiguration<JournalEntry>
         builder.HasOne(x => x.ReversalOf).WithMany().HasForeignKey(x => x.ReversalOfEntryId).OnDelete(DeleteBehavior.Restrict);
         builder.ToTable(t =>
         {
-            t.HasCheckConstraint("CK_JournalEntry_SourceType", "[SourceType] BETWEEN 1 AND 18");
+            t.HasCheckConstraint("CK_JournalEntry_SourceType", "[SourceType] BETWEEN 1 AND 22");
             t.HasCheckConstraint("CK_JournalEntry_Status", "[Status] IN (1,2)");
             t.HasCheckConstraint("CK_JournalEntry_Reversal", "([SourceType]=17 AND [OriginalSourceType] IS NOT NULL AND [Status]=1) OR ([SourceType]<>17 AND [OriginalSourceType] IS NULL AND [ReversalOfEntryId] IS NULL)");
             t.HasCheckConstraint("CK_JournalEntry_Description", "LEN(LTRIM(RTRIM([Description])))>0");

@@ -4,12 +4,13 @@ using PlasticFactoryManagement.Models;
 using PlasticFactoryManagement.ViewModels;
 
 namespace PlasticFactoryManagement.Services;
-public class PurchaseService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger, TreasuryService treasury, JournalPostingService journal, PeriodGuard periods)
+public class PurchaseService(ApplicationDbContext db, PostingService posting, InventoryService stock, LedgerService ledger, TreasuryService treasury, JournalPostingService journal, PeriodGuard periods, CommercialService commercial, OrderService orders)
 {
-    public Task<int> Create(CreatePurchaseViewModel f) => posting.Idempotent(f.RequestKey, "Purchase",
-    // Keep fingerprints of existing purchases without expenses replayable.
-    f.Expenses.Count == 0 ? (object)new { f.Date, f.SupplierId, f.Notes, f.Paid, f.PaymentMethod, f.Lines }
-        : new { f.Date, f.SupplierId, f.Notes, f.Paid, f.PaymentMethod, f.Lines, f.Expenses }, async () =>
+    public Task<int> Create(CreatePurchaseViewModel f) => posting.Idempotent(f.RequestKey, "Purchase", PaymentFingerprint.With(
+    // Keep fingerprints of existing purchases without expenses / TASK-054 terms replayable.
+    f.HasCommercialTerms ? new { f.Date, f.SupplierId, f.Notes, f.Paid, f.PaymentMethod, f.Lines, f.Expenses, f.PaymentTermId, f.DocumentDiscountAmount }
+        : f.Expenses.Count == 0 ? (object)new { f.Date, f.SupplierId, f.Notes, f.Paid, f.PaymentMethod, Lines = f.Lines.Select(l => new { l.ItemId, l.Quantity, l.UnitPrice }) }
+        : new { f.Date, f.SupplierId, f.Notes, f.Paid, f.PaymentMethod, Lines = f.Lines.Select(l => new { l.ItemId, l.Quantity, l.UnitPrice }), f.Expenses }, f.PaymentAccountId, f.PaymentApplyFee), async () =>
     {
         await periods.Require(f.Date); // TASK-052
         Rules.Require(await db.Parties.AnyAsync(x => x.Id == f.SupplierId && x.Kind == PartyKind.Supplier && x.IsActive), "اختر مورداً نشطاً");
@@ -34,19 +35,18 @@ public class PurchaseService(ApplicationDbContext db, PostingService posting, In
         Rules.Require(f.Lines.Count > 0 && f.Lines.Count <= 100, "أدخل بنود الفاتورة");
         foreach (var line in f.Lines)
             await MaterialValidation.Line(db, line.ItemId, line.Quantity, line.UnitPrice);
-        foreach (var l in f.Lines)
+        // TASK-056: lines that fulfil a purchase order are checked inside the serialized posting transaction.
+        var orderId = await orders.ValidateInvoice(OrderKind.PurchaseOrder, f.SupplierId!.Value, f.Lines.Select(l => new OrderService.InvoiceLine(l.PurchaseOrderLineId, l.ItemId, l.Quantity)).ToList());
+        // TASK-054: purchase discounts reduce the batch cost (the batch is received at the NET line value).
+        var commercialLines = f.Lines.Select(l => (new MaterialDocumentLine { Document = d, ItemId = l.ItemId, Quantity = l.Quantity, UnitPrice = l.UnitPrice }, l.DiscountPercent, l.DiscountAmount)).ToList();
+        d.Total = (await commercial.Apply(d, PriceListKind.Purchase, commercialLines, f.DocumentDiscountAmount, f.PaymentTermId)).Net;
+        for (var index = 0; index < f.Lines.Count; index++)
         {
-            var line = new MaterialDocumentLine
-            {
-                Document = d,
-                ItemId = l.ItemId,
-                Quantity = l.Quantity,
-                UnitPrice = l.UnitPrice,
-                Total = Rules.Money(l.Quantity * l.UnitPrice)
-            };
+            var l = f.Lines[index];
+            var line = commercialLines[index].Item1;
             d.Lines.Add(line);
-            d.Total += line.Total;
             d.InputKg += l.Quantity;
+            if (l.PurchaseOrderLineId is { } orderLineId) db.Add(new DocumentLineOrderLink { DocumentLine = line, PurchaseOrderLineId = orderLineId });
             var batch = await stock.Receive(d, line, line.Total);
             db.Add(new BatchOrigin { Batch = batch, SourceBatch = batch, Quantity = batch.OriginalKg });
         }
@@ -56,7 +56,7 @@ public class PurchaseService(ApplicationDbContext db, PostingService posting, In
         Rules.Amount(f.Paid);
         Rules.Require(f.Paid <= d.Total, "السداد أكبر من قيمة الفاتورة");
         if (f.Paid > 0)
-            await ledger.Record(new RecordPaymentViewModel { PartyId = f.SupplierId.Value, DocumentId = d.Id, Date = f.Date, Amount = f.Paid, Method = f.PaymentMethod });
+            await ledger.Record(new RecordPaymentViewModel { PartyId = f.SupplierId.Value, DocumentId = d.Id, Date = f.Date, Amount = f.Paid, Method = f.PaymentMethod, CashAccountId = f.PaymentAccountId, ApplyFee = f.PaymentApplyFee });
         foreach (var expense in f.Expenses)
         {
             // Paid at entry from the default account of its method.
@@ -73,6 +73,7 @@ public class PurchaseService(ApplicationDbContext db, PostingService posting, In
             await journal.PostExpense(saved);
         }
         await db.SaveChangesAsync();
+        if (orderId != null) await orders.Refresh(orderId.Value);
         return d.Id;
     });
 }

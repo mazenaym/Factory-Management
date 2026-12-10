@@ -11,6 +11,8 @@ public class ProfitabilityFilter
     public int? CustomerId { get; set; }
     public int? BatchId { get; set; }
     public int Page { get; set; } = 1;
+    // TASK-058: the Excel export asks for every row; never bound from the request.
+    [Microsoft.AspNetCore.Mvc.ModelBinding.BindNever] public int PageSize { get; set; } = 50;
 }
 
 public record ReportMetric(string Label, decimal? Value, string Format = "N6");

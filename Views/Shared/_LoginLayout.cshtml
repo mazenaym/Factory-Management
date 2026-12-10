@@ -3,13 +3,20 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B1F3A" />
     <title>@ViewData["Title"] · دفتر المصنع</title>
-    <link rel="icon" type="image/webp" href="~/images/logo.webp"/>
-<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="icon" href="~/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="~/images/brand/logo-mark.svg" />
+    <link rel="apple-touch-icon" href="~/images/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="~/site.webmanifest" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cairo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/figma.css" asp-append-version="true"/>
-<link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/figma.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ledger.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
 </head>
 <body class="login-page ledger-shell ledger-auth">
     <main id="main-content" class="login-main">@RenderBody()</main>

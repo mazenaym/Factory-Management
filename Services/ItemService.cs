@@ -8,6 +8,7 @@ public class ItemService(ApplicationDbContext db, PostingService posting)
     {
         Rules.Require(!string.IsNullOrWhiteSpace(f.Name), "الاسم مطلوب");
         Rules.Require(!string.IsNullOrWhiteSpace(f.Code) && f.Code.Length <= 40 && Enum.IsDefined(f.Stage), "الكود والمرحلة مطلوبان");
+        StockAlertService.ValidateThresholds(f.MinStockKg, f.ReorderKg);
         var item = f.Id == 0 ? new Item() : await db.Items.SingleOrDefaultAsync(x => x.Id == f.Id)
             ?? throw new BusinessException("المادة غير موجودة. افتح أحدث نسخة من السجل.");
         if (f.Id == 0)
@@ -23,6 +24,8 @@ public class ItemService(ApplicationDbContext db, PostingService posting)
         item.Stage = f.Stage;
         item.IsActive = f.IsActive;
         item.Notes = f.Notes;
+        await db.SaveChangesAsync();
+        await StockAlertService.SetLevel(db, item.Id, f.MinStockKg, f.ReorderKg);
         await db.SaveChangesAsync();
         return item.Id;
     });

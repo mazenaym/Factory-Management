@@ -1,0 +1,80 @@
+@model OrderDetailsViewModel
+@{
+    var kind = Model.Kind; var o = Model.Order; var one = Labels.OrderOne(kind); var route = Labels.OrderRoute(kind); var purchase = kind == OrderKind.PurchaseOrder;
+    ViewData["Title"] = o.Number;
+    string Num(decimal d) => d.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+    var showStock = Model.Lines.Any(x => x.CommittedKg.HasValue);
+}
+<style>@@media print { .no-print, .factory-sidebar, .factory-topbar { display: none !important } }</style>
+<section class="ledger-page ledger-record" data-screen="@route/Details">
+<div class="page-heading"><div><h1>@one · @o.Number</h1><p class="muted">@Model.PartyName</p></div><a href="/@route" class="btn btn-outline-primary no-print">الرجوع للسجل</a></div>
+<partial name="_PdfButtons" model='@((kind == OrderKind.Quotation ? "quotation|" : kind == OrderKind.SalesOrder ? "sales-order|" : "purchase-order|") + o.Id)'/>
+<div class="panel ledger-record-summary">
+<div class="ledger-evidence-cell"><p>الحالة: <span class="status-badge @Labels.OrderChip(o.Status)">@Labels.Order(o.Status)</span>@if (Model.IsLate) { <span class="status-badge status-danger">متأخر عن @o.ExpectedDate</span> }</p><p>التاريخ: @o.Date</p></div>
+<div class="ledger-evidence-cell"><p>@(kind == OrderKind.Quotation ? "صالح حتى: " + o.ValidUntil : "التسليم المتوقع: " + (o.ExpectedDate?.ToString("yyyy-MM-dd") ?? "—"))</p><p>شرط السداد: @(o.PaymentTerm?.Name ?? "—") · قائمة الأسعار: @(o.PriceList?.Name ?? "يدوي")</p></div>
+<div class="ledger-evidence-cell"><p>الإجمالي: @o.GrossTotal.ToDisplayNumber() · الخصم: @((o.LineDiscountTotal + o.DocumentDiscountAmount).ToDisplayNumber())</p><p>الصافي: <strong>@o.Total.ToDisplayNumber() ج.م</strong></p></div>
+</div>
+@if (o.Notes != "") { <div class="panel"><p>@o.Notes</p></div> }
+@if (o.CloseReason != "" && o.Status is OrderStatus.Rejected or OrderStatus.Cancelled or OrderStatus.Closed) { <p class="notice">السبب: @o.CloseReason</p> }
+@if (Model.LinkedOrderId.HasValue) { <p class="notice">تم تحويل العرض إلى <a href="/SalesOrders/Details/@Model.LinkedOrderId">@Model.LinkedOrderNumber</a>.</p> }
+@if (Model.QuotationId.HasValue) { <p class="notice">منشأ من عرض السعر <a href="/Quotations/Details/@Model.QuotationId">@Model.QuotationNumber</a>.</p> }
+<p class="notice">هذا المستند لا يغيّر المخزون أو حساب الطرف أو الخزنة أو القيود المحاسبية؛ التأثير يحدث عند ترحيل الفاتورة فقط.</p>
+
+@if (Model.IsOrder)
+{
+<section class="panel" aria-label="تقدم التنفيذ"><div class="section-heading"><h2>تقدم @(purchase ? "الاستلام" : "التسليم")</h2><strong>@Model.Percent.ToString("0")%</strong></div>
+<span class="stock-progress" role="img" aria-label="@Model.Percent%"><i data-pct="@Model.Percent.ToString("0", System.Globalization.CultureInfo.InvariantCulture)"></i></span>
+<div class="metrics"><div class="metric">المطلوب كجم<strong>@Model.OrderedKg.ToDisplayNumber()</strong></div><div class="metric">@(purchase ? "المستلم" : "المسلّم") كجم<strong>@Model.FulfilledKg.ToDisplayNumber()</strong></div><div class="metric">المتبقي كجم<strong>@Model.RemainingKg.ToDisplayNumber()</strong></div></div>
+@if (Model.TolerancePercent > 0) { <p class="muted">نسبة السماح بالزيادة @Model.TolerancePercent.ToString("0.##")% من الكمية المطلوبة لكل بند.</p> }</section>
+}
+
+<div class="table-responsive"><table class="table"><thead><tr><th>المادة</th><th>الكمية كجم</th><th>السعر</th><th>الخصم</th><th>الصافي ج.م</th>@if (Model.IsOrder) { <th>@(purchase ? "المستلم" : "المسلّم")</th><th>المتبقي</th> }@if (showStock) { <th>محجوز لكل الأوامر المفتوحة</th><th>متاح بالمخزون</th> }</tr></thead><tbody>
+@foreach (var l in Model.Lines)
+{
+<tr><td><a href="/Inventory/Material/@l.ItemId">@l.ItemName</a></td><td>@l.OrderedKg.ToDisplayNumber()</td><td>@l.UnitPrice.ToDisplayNumber()</td><td>@(l.DiscountPercent.HasValue ? l.DiscountPercent.Value.ToString("0.##") + "%" : l.DiscountAmount.ToDisplayNumber())</td><td>@l.Total.ToDisplayNumber()</td>
+@if (Model.IsOrder) { <td>@l.FulfilledKg.ToDisplayNumber() <span class="stock-progress" role="img" aria-label="@l.Percent%"><i data-pct="@l.Percent.ToString("0", System.Globalization.CultureInfo.InvariantCulture)"></i></span></td><td>@l.RemainingKg.ToDisplayNumber()</td> }
+@if (showStock) { var short_ = l.CommittedKg > l.AvailableKg; <td>@l.CommittedKg!.Value.ToDisplayNumber()</td><td class="@(short_ ? "text-danger" : "")">@l.AvailableKg!.Value.ToDisplayNumber()@if (short_) { <small> (عجز @((l.CommittedKg!.Value - l.AvailableKg!.Value).ToDisplayNumber()))</small> }</td> }</tr>
+}
+</tbody></table></div>
+@if (showStock) { <p class="muted">المحجوز = المتبقي على كل أوامر البيع المفتوحة لنفس المادة، والمتاح هو رصيد المخزون الآن. هذا مؤشر للقراءة فقط ولا يحجز مخزوناً فعلياً؛ يُراجع الرصيد والتخصيص عند ترحيل الفاتورة.</p> }
+
+@if (Model.IsOrder && Model.Documents.Count > 0)
+{
+<section><div class="ledger-results-title"><h2>@(purchase ? "فواتير الوارد المرتبطة" : "فواتير البيع المرتبطة")</h2></div><div class="table-responsive"><table class="table"><thead><tr><th>الرقم</th><th>التاريخ</th><th>كجم</th><th>القيمة ج.م</th><th>الحالة</th></tr></thead><tbody>
+@foreach (var d in Model.Documents) { <tr><td><a href="/@(purchase ? "Purchases" : "Sales")/Details/@d.Id">@d.Number</a></td><td>@d.Date</td><td>@d.Kg.ToDisplayNumber()</td><td>@d.Total.ToDisplayNumber()</td><td><span class="status-badge @(d.Status == DocumentStatus.Cancelled ? "status-danger" : "status-success")">@Labels.Name(d.Status)</span></td></tr> }
+</tbody></table></div></section>
+}
+
+<section class="panel no-print" aria-label="الإجراءات"><h2>الإجراءات</h2><div class="toolbar">
+@if (o.Status == OrderStatus.Draft) { <a asp-action="Edit" asp-route-id="@o.Id" class="btn btn-light">تعديل المسودة</a> }
+@if (kind == OrderKind.Quotation && o.Status == OrderStatus.Draft) { <form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Send"/><input type="hidden" name="version" value="@Model.Version"/><button class="btn btn-primary">إرسال للعميل</button></form> }
+@if (kind == OrderKind.Quotation && o.Status == OrderStatus.Sent) { <form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Accept"/><input type="hidden" name="version" value="@Model.Version"/><button class="btn btn-primary">تسجيل قبول العميل</button></form> }
+@if (kind == OrderKind.Quotation && o.Status == OrderStatus.Accepted) { <form asp-action="Convert" asp-route-id="@o.Id" method="post"><input type="hidden" name="requestKey" value="@Guid.NewGuid()"/><input type="hidden" name="version" value="@Model.Version"/><button class="btn btn-primary">تحويل إلى أمر بيع</button></form> }
+@if (kind != OrderKind.Quotation && o.Status == OrderStatus.Draft) { <form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Confirm"/><input type="hidden" name="version" value="@Model.Version"/><button class="btn btn-primary">تأكيد الأمر</button></form> }
+@if (Model.IsOpen) { <a class="btn btn-primary" href="/@(purchase ? "Purchases/Create?purchaseOrderId=" : "Sales/Create?salesOrderId=")@o.Id">@(purchase ? "إنشاء فاتورة وارد من الأمر" : "إنشاء فاتورة بيع من الأمر")</a> }
+<button type="button" class="btn btn-light" onclick="window.print()">طباعة</button>
+</div>
+@if (kind == OrderKind.Quotation && o.Status == OrderStatus.Sent)
+{ <details class="ledger-danger-zone"><summary>رفض العرض</summary><form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Reject"/><input type="hidden" name="version" value="@Model.Version"/><label>سبب الرفض</label><input name="reason" class="form-control" required maxlength="1000"/><button class="btn btn-danger mt-2">رفض</button></form></details> }
+@if (kind != OrderKind.Quotation && (o.Status == OrderStatus.Draft || (o.Status == OrderStatus.Confirmed && Model.FulfilledKg == 0)))
+{ <details class="ledger-danger-zone"><summary>إلغاء الأمر</summary><p>الإلغاء متاح قبل تنفيذ أي كمية. بعد التنفيذ الجزئي استخدم الإغلاق.</p><form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Cancel"/><input type="hidden" name="version" value="@Model.Version"/><label>سبب الإلغاء</label><input name="reason" class="form-control" required maxlength="1000"/><button class="btn btn-danger mt-2">إلغاء الأمر</button></form></details> }
+@if (kind != OrderKind.Quotation && o.Status is OrderStatus.Confirmed or OrderStatus.PartiallyFulfilled or OrderStatus.Fulfilled)
+{ <details class="ledger-danger-zone"><summary>إغلاق الأمر</summary><p>@(Model.RemainingKg > 0 ? $"المتبقي {Model.RemainingKg.ToDisplayNumber()} كجم لن يُنفّذ؛ اكتب السبب." : "الأمر منفذ بالكامل.")</p><form asp-action="Act" asp-route-id="@o.Id" method="post"><input type="hidden" name="action" value="Close"/><input type="hidden" name="version" value="@Model.Version"/><label>السبب@(Model.RemainingKg > 0 ? " (مطلوب)" : "")</label><input name="reason" class="form-control" maxlength="1000" required="@(Model.RemainingKg > 0)"/><button class="btn btn-danger mt-2">إغلاق الأمر</button></form></details> }
+@if (kind != OrderKind.Quotation && o.Status is OrderStatus.Confirmed or OrderStatus.PartiallyFulfilled)
+{
+<details class="panel"><summary>تعديل أمر مؤكد (الكمية للأقل فقط، والسعر للبنود غير المنفذة)</summary>
+<form asp-action="Amend" asp-route-id="@o.Id" method="post"><input type="hidden" name="version" value="@Model.Version"/>
+@for (var i = 0; i < Model.Lines.Count; i++)
+{ var l = Model.Lines[i]; <div class="line-row"><input type="hidden" name="Lines[@i].LineId" value="@l.Id"/><div><strong>@l.ItemName</strong><small class="muted"> (منفذ @l.FulfilledKg.ToDisplayNumber() كجم)</small></div>
+<div class="ledger-field"><label>الكمية كجم (من @l.FulfilledKg.ToDisplayNumber() إلى @l.OrderedKg.ToDisplayNumber())</label><input type="number" name="Lines[@i].OrderedKg" value="@Num(l.OrderedKg)" min="@Num(Math.Max(l.FulfilledKg, 0.001m))" max="@Num(l.OrderedKg)" step=".001" class="form-control" required/></div>
+<div class="ledger-field"><label>سعر الكيلو@(l.FulfilledKg > 0 ? " (مقفل)" : "")</label><input type="number" name="Lines[@i].UnitPrice" value="@Num(l.UnitPrice)" min="0" step=".0001" class="form-control" required readonly="@(l.FulfilledKg > 0)"/></div></div> }
+<div class="ledger-field"><label>تاريخ @(purchase ? "الاستلام" : "التسليم") المتوقع</label><input type="date" name="ExpectedDate" value="@o.ExpectedDate?.ToString("yyyy-MM-dd")" class="form-control"/></div>
+<div class="ledger-field"><label>سبب التعديل (مطلوب، يُسجل في سجل التغييرات)</label><input name="Reason" class="form-control" required maxlength="1000"/></div>
+<button class="btn btn-primary mt-2">حفظ التعديل</button></form></details>
+}
+</section>
+
+<section><div class="ledger-results-title"><h2>سجل التغييرات</h2></div><div class="table-responsive"><table class="table"><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>البند</th><th>الحقل</th><th>من</th><th>إلى</th><th>السبب</th></tr></thead><tbody>
+@foreach (var c in Model.Changes) { <tr><td>@TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(c.At, DateTimeKind.Utc), TimeZoneInfo.FindSystemTimeZoneById("Africa/Cairo")).ToString("yyyy-MM-dd HH:mm")</td><td>@c.By</td><td>@c.Action</td><td>@c.ItemName</td><td>@c.Field</td><td>@c.OldValue</td><td>@c.NewValue</td><td>@c.Reason</td></tr> }
+</tbody></table></div></section>
+</section>

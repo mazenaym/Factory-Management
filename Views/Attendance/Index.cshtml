@@ -3,6 +3,7 @@
 <section class="ledger-page ledger-attendance" data-screen="Attendance/Index">
 <div class="page-heading"><div><h1>@Model.Title</h1></div></div>
 <partial name="_ScreenContext" model='@(new string[]{"الحضور والأجور","السجل المعتمد بالأجور مقفل. التصحيح المسموح يحفظ القيم السابقة وسبب التعديل."})'/>
+<partial name="_ExportButton" model='@("Report|type=Attendance")'/>
 <div class="toolbar"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a><a href="/Reports?type=@Model.Type" class="btn btn-light">التقرير والفلاتر</a></div>
 <partial name="_ReportTable" model="Model"/><partial name="_Pagination"/>
 </section>

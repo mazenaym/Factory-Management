@@ -13,6 +13,7 @@
 }
 <section class="ledger-page ledger-report" data-screen="FinancialReports/IncomeStatement" data-export="income-statement">
 <div class="page-heading"><div><span class="eyebrow">القوائم المالية</span><h1>قائمة الدخل</h1><p class="muted">@Model.RangeLabel@if(Model.HasCompare){<span> · مقارنة بـ @Model.CompareFrom!.Value.ToString("yyyy/MM/dd") – @Model.CompareTo!.Value.ToString("yyyy/MM/dd")</span>}</p></div></div>
+<partial name="_ExportButton" model='@("IncomeStatement")'/>
 <partial name="_StatementNav"/>
 <partial name="_StatementFilter" model="Model"/>
 <div class="panel"><div class="table-responsive"><table class="table table-sm" data-export-table="income-statement">
@@ -24,7 +25,7 @@
         <tr class="table-light fw-bold"><td colspan="@cols">@s.Title</td></tr>
         foreach (var r in s.Rows)
         {
-            <tr><td style="padding-inline-start:1.2rem"><a href="/Accounting/Ledger?accountId=@r.AccountId&amp;from=@from&amp;to=@to">@r.Code — @r.Name</a></td><td>@N(r.Amount)</td><td>@P(r.Amount, Model.NetSales)</td>
+            <tr><td data-depth="1"><a href="/Accounting/Ledger?accountId=@r.AccountId&amp;from=@from&amp;to=@to">@r.Code — @r.Name</a></td><td>@N(r.Amount)</td><td>@P(r.Amount, Model.NetSales)</td>
             @if(Model.HasCompare){<td><a href="/Accounting/Ledger?accountId=@r.AccountId&amp;from=@cfrom&amp;to=@cto">@N(r.Compare ?? 0)</a></td><td>@P(r.Compare ?? 0, Model.CompareNetSales)</td>}</tr>
         }
         if (showTotal)

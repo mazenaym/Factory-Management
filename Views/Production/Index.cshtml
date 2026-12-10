@@ -3,5 +3,6 @@
 <section class="ledger-page ledger-register" data-screen="Production/Index">
 <div class="page-heading"><div><h1>سجل التشغيل</h1><p>تابع عمليات التصنيع وتكاليفها وكميات المواد الناتجة</p></div><div class="actions"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a></div></div>
 <partial name="_ScreenContext" model='@(new string[]{"ميزان التشغيل","يمكن دمج مدخلات وتقسيم الناتج. أدخل تكلفة هذه العملية الجديدة فقط، ثم راجع تسوية الوزن."})'/>
+<partial name="_ExportButton" model='@("Documents|kind=Production")'/>
 <form method="get" class="toolbar"><input name="q" value="@Context.Request.Query["q"]" placeholder="رقم المستند أو الطرف" aria-label="بحث برقم المستند أو الطرف" class="form-control"/><input name="from" type="date" value="@Context.Request.Query["from"]" class="form-control" aria-label="من"/><input name="to" type="date" value="@Context.Request.Query["to"]" class="form-control" aria-label="إلى"/><button class="btn btn-outline-secondary">بحث</button></form><partial name="_DocumentList" model="Model"/>
 </section>

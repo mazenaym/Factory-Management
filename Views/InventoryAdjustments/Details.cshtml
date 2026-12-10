@@ -1,0 +1,11 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model AdjustmentRow
+@{ViewData["Title"]="تسوية "+Model.Number;}
+<section class="ledger-page ledger-trace" data-screen="InventoryAdjustments/Details">
+<div class="page-heading"><div><span class="eyebrow">تسوية مخزون · @Labels.Name(Model.Status)</span><h1>تسوية @Model.Number</h1><p class="muted">@Model.Date.ToString("yyyy/MM/dd")</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button><a class="btn btn-light" asp-action="Index">رجوع</a></div></div>
+<div class="panel"><p>المادة: <strong>@Model.ItemName</strong> · الدفعة: <a href="/Inventory/Details/@Model.BatchId">@Model.BatchNumber</a></p>
+<p>الكمية: <strong class="@(Model.Kg<0?"text-danger":"text-success")">@Model.Kg.ToDisplayNumber() كجم</strong> · القيمة بتكلفة الدفعة: <strong>@Model.Cost.ToDisplayNumber() ج.م</strong></p>
+<p>السبب: @Labels.Stock(Model.Reason) — @Model.ReasonText</p>
+@if(Model.Status==DocumentStatus.Cancelled){<p class="alert alert-warning">ملغاة: @Model.CancellationReason</p>}</div>
+@if(Model.Status==DocumentStatus.Finalized){<form asp-action="Cancel" method="post" class="panel ledger-danger-zone d-print-none"><h2>إلغاء التسوية</h2><p class="muted">مسموح فقط إذا لم تتحرك الدفعة بعد التسوية؛ يتم بحركة عكسية مع الاحتفاظ بالأصل.</p><input type="hidden" name="id" value="@Model.Id"/><input name="reason" required maxlength="1000" class="form-control" placeholder="سبب الإلغاء"/><button class="btn btn-outline-danger mt-2" data-confirm="إلغاء التسوية بحركة عكسية؟">إلغاء التسوية</button></form>}
+</section>

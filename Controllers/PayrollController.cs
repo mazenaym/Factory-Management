@@ -39,9 +39,9 @@ public class PayrollController(ApplicationDbContext db, PayrollService service, 
     }
 
     [HttpPost]
-    public async Task<IActionResult> MarkPaid(int id, int? cashAccountId)
+    public async Task<IActionResult> MarkPaid(int id, int? cashAccountId, bool applyFee)
     {
-        await Feedback(() => service.MarkPaid(id, cashAccountId));
+        await Feedback(() => service.MarkPaid(id, cashAccountId, applyFee));
         return RedirectToAction(nameof(Details), new { id });
     }
 

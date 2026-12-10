@@ -3,4 +3,5 @@
 <section class="ledger-page ledger-record" data-screen="Customers/Details">
 <partial name="_ScreenContext" model='@(new string[]{"حساب العميل","راجع الرصيد والسداد في كشف الحساب؛ الرصيد الافتتاحي متاح عند الإنشاء فقط."})'/>
 <partial name="_PartyAccount" model="Model"/>
+<section class="panel"><div class="section-heading"><h2>الائتمان والمتأخرات</h2><a href="/CommercialTerms/AgingParty/@Model.Id">أعمار الفواتير ←</a></div><partial name="_CreditStatus" model="(PlasticFactoryManagement.Services.CommercialService.CreditStatus)ViewBag.Credit"/></section>
 </section>

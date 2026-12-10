@@ -12,6 +12,10 @@ public class EditWorkerViewModel
     public bool IsActive { get; set; } = true;
     public string Notes { get; set; } = "";
     public string Phone { get; set; } = "";
+    [StringLength(100, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")]
+    public string? JobTitle { get; set; } = "";
+    [StringLength(100, ErrorMessage = "الحد الأقصى لهذا الحقل {1} حرفاً")]
+    public string? Shift { get; set; } = "";
     public decimal WeeklyWage { get; set; }
     public decimal OvertimeRate { get; set; }
     public DateOnly StartDate { get; set; } = BusinessClock.Today;

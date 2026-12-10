@@ -1,0 +1,33 @@
+@model PlasticFactoryManagement.ViewModels.Returns.ReturnFormViewModel
+@{var sale=Model.Original.Kind==DocumentKind.Sale; var title=sale?"مرتجع مبيعات":"مرتجع مشتريات"; var party=sale?"العميل":"المورد";
+  var originalUrl=DocumentLinks.Details(Model.Original); ViewData["Title"]=title+" عن "+Model.Original.Number;}
+<section class="ledger-page ledger-entry" data-screen="@(sale?"SalesReturns":"PurchaseReturns")/Create">
+<div class="page-heading"><div><span class="eyebrow">@title</span><h1>@title عن <a href="@originalUrl">@Model.Original.Number</a></h1><p class="muted">@party: @Model.Original.Party?.Name · تاريخ المستند @Model.Original.Date.ToString("yyyy/MM/dd") · رصيد الحساب الحالي @Model.PartyBalance.ToDisplayNumber() ج.م</p></div><a href="@originalUrl" class="btn btn-light">رجوع للمستند</a></div>
+@if(Model.Original.Status!=DocumentStatus.Finalized){<p class="alert alert-warning">المستند الأصلي ملغى؛ لا يمكن تسجيل مرتجع عليه.</p>}
+<p class="notice">@(sale
+  ? "القيمة بسعر البيع الصافي الأصلي (شاملاً حصة الخصم). البضاعة السليمة تعود لدفعاتها الأصلية بتكلفة البيع المحفوظة (آخر تخصيص أولاً)، والتالفة لا تدخل المخزون وتُسجل تكلفتها خسارة. يُضاف المرتجع رصيداً دائناً للعميل."
+  : "القيمة بسعر الشراء الصافي الأصلي. البضاعة تخرج من دفعة الوارد نفسها بتكلفتها، ولا يمكن إرجاع كميات خرجت من الدفعة إلى الفرز أو التصنيع أو البيع. يُخصم المرتجع من مستحق المورد.")</p>
+<form method="post" class="panel ledger-entry-form">
+<div asp-validation-summary="All" role="alert"></div>
+<input asp-for="Input.RequestKey" type="hidden"/><input asp-for="Input.OriginalDocumentId" type="hidden"/>
+<div class="ledger-field"><label asp-for="Input.Date">تاريخ المرتجع</label><input asp-for="Input.Date" type="date" class="form-control" min="@Model.Original.Date.ToString("yyyy-MM-dd")" required/></div>
+<div class="ledger-field"><label asp-for="Input.Reason">سبب الإرجاع</label><select asp-for="Input.Reason" class="form-select">@foreach(var r in Enum.GetValues<ReturnReason>()){<option value="@r">@Labels.Returns(r)</option>}</select></div>
+<div class="ledger-field"><label asp-for="Input.ReasonText">شرح السبب (إلزامي)</label><textarea asp-for="Input.ReasonText" class="form-control" maxlength="1000" required></textarea></div>
+<h2>البنود</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>الصنف</th><th>الكمية الأصلية</th><th>أُرجع سابقاً</th><th>الحد الأقصى الآن</th><th>سعر الكيلو الصافي</th>@if(!sale){<th>الدفعة / المتاح</th>}<th>الكمية المرتجعة كجم</th>@if(sale){<th>الحالة</th>}<th>ملاحظة</th></tr></thead><tbody>
+@for(var i=0;i<Model.Input.Lines.Count;i++){var line=Model.Lines.SingleOrDefault(x=>x.LineId==Model.Input.Lines[i].OriginalLineId); if(line==null){continue;}
+<tr><td>@line.ItemName<input type="hidden" name="Input.Lines[@i].OriginalLineId" value="@line.LineId"/></td><td>@line.Quantity.ToDisplayNumber()</td><td>@line.Returned.ToDisplayNumber()</td><td><strong>@line.Limit.ToDisplayNumber()</strong></td><td>@line.NetUnitPrice.ToDisplayNumber()</td>
+@if(!sale){<td>@if(line.BatchId!=null){<a href="/Inventory/Details/@line.BatchId">@line.BatchNumber</a><span> · متاح @line.BatchAvailableKg?.ToDisplayNumber()</span>}</td>}
+<td><input name="Input.Lines[@i].Quantity" value="@(Model.Input.Lines[i].Quantity==0?"":Model.Input.Lines[i].Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture))" type="number" min="0" max="@line.Limit.ToString(System.Globalization.CultureInfo.InvariantCulture)" step=".001" inputmode="decimal" class="form-control" @(line.Limit<=0?"disabled":"")/></td>
+@if(sale){<td><select name="Input.Lines[@i].Condition" class="form-select">@foreach(var c in Enum.GetValues<ReturnCondition>()){<option value="@c" selected="@(Model.Input.Lines[i].Condition==c)">@Labels.Returns(c)</option>}</select></td>}else{<input type="hidden" name="Input.Lines[@i].Condition" value="Good"/>}
+<td><input name="Input.Lines[@i].Note" value="@Model.Input.Lines[i].Note" maxlength="500" class="form-control"/></td></tr>}
+</tbody></table></div>
+<details class="panel" open="@(Model.Input.RefundAmount>0)"><summary>@(sale?"رد نقدية للعميل (اختياري)":"استرداد نقدية من المورد (اختياري)")</summary>
+<p class="muted">يُسمح بالرد فقط بقدر الرصيد الدائن بعد المرتجع (إذا كانت الفاتورة مسددة). بدونه يبقى المرتجع رصيداً على الحساب.</p>
+<div class="ledger-field"><label asp-for="Input.RefundAmount">المبلغ ج.م</label><input asp-for="Input.RefundAmount" type="number" min="0" step=".01" class="form-control"/></div>
+<div class="ledger-field"><label asp-for="Input.RefundMethod">الطريقة</label><select asp-for="Input.RefundMethod" class="form-select">@foreach(var rm in new[]{PaymentMethod.Cash,PaymentMethod.BankTransfer,PaymentMethod.VodafoneCash,PaymentMethod.InstaPay}){<option value="@rm" selected="@(Model.Input.RefundMethod==rm)">@Labels.Method(rm)</option>}</select></div>
+<div class="ledger-field"><label asp-for="Input.RefundCashAccountId">الحساب</label><select asp-for="Input.RefundCashAccountId" class="form-select" data-cash-account-select="Input_RefundMethod"><option value="">الحساب الافتراضي للطريقة</option>@foreach(var a in Model.Accounts){<option value="@a.Id" data-account-type="@a.Type" data-default="@(a.IsDefault?"true":"false")">@a.Name · @Labels.Treasury(a.Type)</option>}</select></div><partial name="~/Views/Treasury/_ApplyFee.cshtml" model='"Input.RefundApplyFee"'/>
+</details>
+<div class="form-footer"><button class="btn btn-primary btn-lg" data-confirm="ترحيل المرتجع؟ يتعدل المخزون وحساب الطرف فوراً.">ترحيل المرتجع</button><a href="@originalUrl">إلغاء</a></div>
+</form>
+</section>

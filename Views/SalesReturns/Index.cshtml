@@ -1,0 +1,4 @@
+@model List<PlasticFactoryManagement.ViewModels.Returns.ReturnRow>
+@{ViewData["Title"]="مرتجعات المبيعات";}
+@{ViewData["ReturnKind"]=DocumentKind.SaleReturn;}
+<partial name="_ReturnIndex" model="Model" view-data="ViewData"/>

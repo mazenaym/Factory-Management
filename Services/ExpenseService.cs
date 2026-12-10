@@ -13,6 +13,7 @@ public class ExpenseService(ApplicationDbContext db, PostingService posting, Exp
                 f.AccountingTreatment, f.InventoryBatchId, f.ConfirmIncludedInOperationCost };
         if (f.PurchaseDocumentId.HasValue) payload = new { Expense = payload, f.PurchaseDocumentId };
         if (f.PaidFromAccountId.HasValue) payload = new { Expense = payload, f.PaidFromAccountId };
+        if (f.ApplyFee) payload = new { Expense = payload, f.ApplyFee }; // TASK-059
         return posting.Idempotent(f.RequestKey, "Expense", payload, async () =>
         {
             Rules.Require(f.Amount > 0 && !string.IsNullOrWhiteSpace(f.Name) && f.Name.Length <= 500, "المبلغ والوصف مطلوبان؛ الوصف حتى 500 حرف");
@@ -31,9 +32,10 @@ public class ExpenseService(ApplicationDbContext db, PostingService posting, Exp
             var expense = new Expense { Date = f.Date, Amount = f.Amount, ExpenseCategoryId = f.CategoryId, Description = f.Name.Trim(), Notes = f.Notes, Method = f.Method, Reference = f.Reference,
                 DocumentId = f.DocumentId, PurchaseDocumentId = f.PurchaseDocumentId, InventoryBatchId = f.InventoryBatchId, AccountingTreatment = f.AccountingTreatment, AllocationStatus = status, PaidFromAccountId = account.Id };
             db.Add(expense);
-            treasury.Post(account, new CashTransaction { Date = f.Date, Amount = -f.Amount, Kind = CashTransactionKind.ExpensePayment, Expense = expense, Description = "مصروف: " + expense.Description });
+            var movement = treasury.Post(account, new CashTransaction { Date = f.Date, Amount = -f.Amount, Kind = CashTransactionKind.ExpensePayment, Expense = expense, Description = "مصروف: " + expense.Description });
             if (f.AccountingTreatment == ExpenseAccountingTreatment.DirectProduction) classification.Link(expense, f.DocumentId!.Value, f.Reference);
             await journal.PostExpense(expense);
+            await treasury.ApplyFee(account, movement, f.ApplyFee); // TASK-059
             await db.SaveChangesAsync();
             return expense.Id;
         });

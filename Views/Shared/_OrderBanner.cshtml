@@ -1,0 +1,7 @@
+@model OrderBannerViewModel
+@* TASK-056: shown on the invoice / receipt form opened from an order. *@
+<section class="panel" aria-label="الأمر المرتبط"><div class="section-heading"><h2>@(Model.Kind == OrderKind.PurchaseOrder ? "فاتورة وارد من أمر الشراء" : "فاتورة بيع من أمر البيع") <a href="/@Labels.OrderRoute(Model.Kind)/Details/@Model.OrderId">@Model.Number</a></h2></div>
+<p class="muted">الكميات مملوءة بالمتبقي من الأمر ويمكن تقليلها للتنفيذ الجزئي@(Model.TolerancePercent > 0 ? $"؛ يُسمح بزيادة حتى {Model.TolerancePercent:0.##}%" : "؛ لا يُقبل أكثر من الكمية المطلوبة"). المخزون والتخصيص يُراجعان عند الحفظ.</p>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>المادة</th><th>المطلوب كجم</th><th>المنفذ كجم</th><th>المتبقي كجم</th></tr></thead><tbody>
+@foreach (var l in Model.Lines) { <tr><td>@l.ItemName</td><td>@l.OrderedKg.ToDisplayNumber()</td><td>@l.FulfilledKg.ToDisplayNumber()</td><td>@l.RemainingKg.ToDisplayNumber()</td></tr> }
+</tbody></table></div></section>

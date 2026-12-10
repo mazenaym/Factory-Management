@@ -15,6 +15,12 @@
 <div class="ledger-field"><label asp-for="Category">الفئة</label>
 <input asp-for="Category" type="text" class="form-control" /></div>
 <h2 class="ledger-group-title">المرحلة والملاحظات</h2><div class="ledger-field"><label>المرحلة</label><select asp-for="Stage" class="form-select">@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s">@Labels.Name(s)</option>}</select></div><div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control"></textarea></div>
+<h2 class="ledger-group-title">حدود المخزون</h2>
+<div class="ledger-field"><label asp-for="MinStockKg">الحد الأدنى كجم (اختياري)</label>
+<input asp-for="MinStockKg" type="number" min="0" max="999999999" step=".001" class="form-control" inputmode="decimal"/></div>
+<div class="ledger-field"><label asp-for="ReorderKg">كمية إعادة الطلب كجم (اختياري)</label>
+<input asp-for="ReorderKg" type="number" min="0" max="999999999" step=".001" class="form-control" inputmode="decimal"/></div>
+<p class="muted">يظهر التنبيه عندما يصل إجمالي المتاح من المادة إلى الحد الأدنى أو أقل. الكمية المقترحة للشراء = إعادة الطلب − المتاح.</p>
 <label><input asp-for="IsActive"/> نشط</label><button class="btn btn-primary mt-4">حفظ</button>
 @if(Model.Id != 0){<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-light mt-4">فتح أحدث نسخة</a>}
 </form>

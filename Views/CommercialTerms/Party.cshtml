@@ -1,0 +1,18 @@
+@model EditPartyTermsViewModel
+@{var party=(Party)ViewBag.Party;var customer=party.Kind==PartyKind.Customer;ViewData["Title"]="الشروط التجارية: "+party.Name;var credit=ViewBag.Credit as PlasticFactoryManagement.Services.CommercialService.CreditStatus;}
+<section class="ledger-page ledger-entry" data-screen="CommercialTerms/Party">
+<div class="page-heading"><div><span class="eyebrow">@(customer?"عميل":"مورد")</span><h1>@party.Name</h1><p class="muted">شروط السداد وقائمة الأسعار@(customer?" وحد الائتمان":"")</p></div><a href="/@(customer?"Customers":"Suppliers")/Details/@party.Id" class="btn btn-outline-secondary">رجوع للحساب ←</a></div>
+@if(credit!=null){<partial name="_CreditStatus" model="credit"/>}
+<form method="post" class="panel ledger-entry-form">
+<div asp-validation-summary="All"></div>
+<input asp-for="PartyId" type="hidden"/>
+<div class="ledger-field"><label asp-for="DefaultPaymentTermId">شرط السداد الافتراضي</label><select asp-for="DefaultPaymentTermId" class="form-select"><option value="">نقدي (افتراضي النظام)</option>@foreach(PaymentTerm t in ViewBag.Terms){<option value="@t.Id">@t.Name</option>}</select></div>
+<div class="ledger-field"><label asp-for="PriceListId">قائمة الأسعار</label><select asp-for="PriceListId" class="form-select"><option value="">القائمة الافتراضية</option>@foreach(PriceList l in ViewBag.Lists){<option value="@l.Id">@l.Name@(l.IsActive?"":" (موقوفة)")</option>}</select></div>
+@if(customer){
+<h2 class="ledger-group-title">الائتمان</h2>
+<div class="ledger-field"><label asp-for="CreditLimit">حد الائتمان ج.م (فارغ = بلا حد)</label><input asp-for="CreditLimit" type="number" step=".01" min="0" class="form-control"/></div>
+<div class="ledger-field"><label asp-for="MaxOverdueDays">أقصى أيام تأخير مسموحة (فارغ = بلا قيد)</label><input asp-for="MaxOverdueDays" type="number" step="1" min="0" max="3650" class="form-control"/></div>
+<p class="muted">البيع الذي يتجاوز الحد أو مع فواتير متأخرة أكثر من المسموح يُوقف، إلا إذا أكد المدير/المالك بسبب مكتوب يُحفظ على الفاتورة.</p>}
+<button class="btn btn-primary mt-3">حفظ الشروط</button>
+</form>
+</section>

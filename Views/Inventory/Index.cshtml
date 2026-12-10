@@ -3,7 +3,8 @@
 <section class="ledger-page ledger-trace" data-screen="Inventory/Index">
 <div class="page-heading"><h1>مخزون المواد</h1></div>
 <partial name="_ScreenContext" model='@(new string[]{"دفتر المخزون","رصيد واحد لكل مادة يجمع الكميات المتاحة من كل الوارد والنواتج. افتح المادة لمراجعة حركتها."})'/>
-@if(finance){<a asp-action="Opening" class="btn btn-primary mb-3">+ رصيد افتتاحي</a>}
+<partial name="_ExportButton" model='@("Inventory")'/>
+@if(finance){<div class="toolbar"><a asp-action="Opening" class="btn btn-primary">+ رصيد افتتاحي</a><a href="/StockCounts" class="btn btn-light">جرد المخزون</a><a href="/InventoryAdjustments" class="btn btn-light">تسويات المخزون</a><a href="/StockAlerts" class="btn btn-light">نواقص المخزون</a></div>}else{<a href="/StockAlerts" class="btn btn-light mb-3">نواقص المخزون</a>}
 <form class="toolbar"><input name="q" value="@Context.Request.Query["q"]" placeholder="اسم المادة أو الكود" class="form-control"/><button class="btn btn-primary">بحث</button></form>
 <div class="table-responsive"><table class="table mb-0"><thead><tr><th>المادة</th><th>المرحلة</th><th>المتاح كجم</th>@if(finance){<th>قيمة المخزون ج.م</th><th>متوسط التكلفة / كجم</th><th>التشغيل</th>}</tr></thead><tbody>
 @foreach(var stock in Model){<tr><td><a asp-action="Material" asp-route-id="@stock.ItemId">@stock.Name</a> <small>@stock.Code @(!stock.IsActive?"· مؤرشفة":"")</small></td><td>@Labels.Name(stock.Stage)</td><td>@stock.Quantity.ToDisplayNumber()</td>@if(finance){<td>@stock.Cost.ToDisplayNumber()</td><td>@((stock.Quantity==0?0:stock.Cost/stock.Quantity).ToDisplayNumber())</td><td>@if(stock.IsActive && stock.Quantity>0){<a href="/Operations?itemId=@stock.ItemId">تشغيل كمية</a>}</td>}</tr>}

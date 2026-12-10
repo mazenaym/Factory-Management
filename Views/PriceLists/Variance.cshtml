@@ -1,0 +1,13 @@
+@model List<PriceVarianceRow>
+@{ViewData["Title"]="فرق السعر عن قائمة الأسعار";DateOnly from=ViewBag.From,to=ViewBag.To;PriceListKind? kind=ViewBag.Kind;bool only=ViewBag.OnlyDifferent;decimal total=ViewBag.Total;}
+<section class="ledger-page ledger-register" data-screen="PriceLists/Variance">
+<div class="page-heading"><div><h1>فرق السعر عن قائمة الأسعار</h1><p class="muted">مقارنة سعر البند المرحّل بسعر القائمة المحفوظ وقت الترحيل</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<form method="get" class="panel toolbar d-print-none"><input type="date" name="from" value="@from.ToString("yyyy-MM-dd")" class="form-control" aria-label="من"/><input type="date" name="to" value="@to.ToString("yyyy-MM-dd")" class="form-control" aria-label="إلى"/>
+<select name="kind" class="form-select" aria-label="النوع"><option value="">البيع والشراء</option><option value="Sales" selected="@(kind==PriceListKind.Sales)">بيع</option><option value="Purchase" selected="@(kind==PriceListKind.Purchase)">شراء</option></select>
+<label><input type="checkbox" name="onlyDifferent" value="true" checked="@only"/> المختلف فقط</label><input type="hidden" name="onlyDifferent" value="false"/><button class="btn btn-primary">عرض</button></form>
+<div class="metrics"><div class="metric">إجمالي قيمة الفرق<strong>@total.ToDisplayNumber()</strong><small>موجب = أعلى من القائمة</small></div></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>المستند</th><th>التاريخ</th><th>الطرف</th><th>المادة</th><th>كجم</th><th>سعر البند</th><th>سعر القائمة</th><th>الفرق / كجم</th><th>قيمة الفرق</th><th>المصدر</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td><a href="/@(r.Kind==DocumentKind.Sale?"Sales":"Purchases")/Details/@r.DocumentId">@r.Number</a></td><td>@r.Date</td><td>@r.Party</td><td>@r.Item</td><td>@r.Quantity.ToDisplayNumber()</td><td>@r.UnitPrice.ToDisplayNumber()</td><td>@r.ListUnitPrice.ToDisplayNumber()</td><td class="@(r.Variance<0?"text-danger":"")">@r.Variance.ToDisplayNumber()</td><td>@r.VarianceValue.ToDisplayNumber()</td><td>@Labels.Commercial(r.Source)</td></tr>}
+@if(Model.Count==0){<tr><td colspan="10" class="empty-state">لا توجد فروق في الفترة.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

@@ -17,6 +17,8 @@ public class WorkerService(ApplicationDbContext db, PostingService posting)
             RowVersionGuard.Apply(db, w, f.OriginalRowVersion);
         w.Name = f.Name;
         w.Phone = f.Phone;
+        w.JobTitle = (f.JobTitle ?? "").Trim();
+        w.Shift = (f.Shift ?? "").Trim();
         w.WeeklyWage = f.WeeklyWage;
         w.OvertimeRate = f.OvertimeRate;
         w.StartDate = f.StartDate;

@@ -1,0 +1,15 @@
+@model OrderShortfallViewModel
+@{ViewData["Title"] = "العجز عن تلبية الأوامر";}
+<section class="ledger-page ledger-register" data-screen="SalesOrders/Shortfall">
+<div class="page-heading"><div><h1>العجز عن تلبية الأوامر</h1><p class="muted">أوامر البيع المفتوحة (مؤكدة أو منفذة جزئياً) مقابل رصيد المخزون الآن. لا يوجد حجز فعلي؛ يُغطّى المخزون بترتيب تاريخ التسليم المتوقع.</p></div><a href="/SalesOrders" class="btn btn-outline-secondary no-print">رجوع لأوامر البيع</a></div>
+<section class="ledger-results-title"><h2>حسب المادة</h2></section>
+<div class="table-responsive"><table class="table"><thead><tr><th>المادة</th><th>عدد الأوامر</th><th>المطلوب المتبقي كجم</th><th>المتاح كجم</th><th>العجز كجم</th></tr></thead><tbody>
+@foreach (var i in Model.Items) { <tr><td><a href="/Inventory/Material/@i.ItemId">@i.ItemName</a></td><td>@i.Orders</td><td>@i.CommittedKg.ToDisplayNumber()</td><td>@i.AvailableKg.ToDisplayNumber()</td><td class="@(i.ShortKg > 0 ? "text-danger" : "")"><strong>@i.ShortKg.ToDisplayNumber()</strong></td></tr> }
+@if (Model.Items.Count == 0) { <tr><td colspan="5" class="empty-state">لا توجد أوامر بيع مفتوحة.</td></tr> }
+</tbody></table></div>
+<section class="ledger-results-title"><h2>الأوامر غير المغطاة</h2></section>
+<div class="table-responsive"><table class="table"><thead><tr><th>الأمر</th><th>العميل</th><th>التسليم المتوقع</th><th>المادة</th><th>المتبقي كجم</th><th>المغطى كجم</th><th>العجز كجم</th></tr></thead><tbody>
+@foreach (var r in Model.Rows) { <tr><td><a href="/SalesOrders/Details/@r.OrderId">@r.OrderNumber</a></td><td>@r.PartyName</td><td>@(r.ExpectedDate?.ToString("yyyy-MM-dd") ?? "—")</td><td>@r.ItemName</td><td>@r.RemainingKg.ToDisplayNumber()</td><td>@r.CoveredKg.ToDisplayNumber()</td><td class="text-danger"><strong>@r.ShortKg.ToDisplayNumber()</strong></td></tr> }
+@if (Model.Rows.Count == 0) { <tr><td colspan="7" class="empty-state">✓ المخزون يغطي كل الأوامر المفتوحة.</td></tr> }
+</tbody></table></div>
+</section>

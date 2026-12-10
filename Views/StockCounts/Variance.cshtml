@@ -1,0 +1,14 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model VarianceReportViewModel
+@{ViewData["Title"]="تقرير فروق الجرد";}
+<section class="ledger-page ledger-register" data-screen="StockCounts/Variance">
+<div class="page-heading"><div><span class="eyebrow">تقارير المخزون</span><h1>تقرير فروق الجرد</h1><p class="muted">الجرد المرحّل من @Model.From.ToString("yyyy/MM/dd") إلى @Model.To.ToString("yyyy/MM/dd"). القيمة = التكلفة المرحّلة بتكلفة الدفعة.</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button></div></div>
+<partial name="_ExportButton" model='@("StockVariance")'/>
+<form method="get" class="panel toolbar d-print-none"><div class="ledger-field"><label for="from">من</label><input id="from" type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" class="form-control"/></div><div class="ledger-field"><label for="to">إلى</label><input id="to" type="date" name="to" value="@Model.To.ToString("yyyy-MM-dd")" class="form-control"/></div>
+<div class="ledger-field"><label for="itemId">المادة</label><select id="itemId" name="itemId" class="form-select"><option value="">كل المواد</option>@foreach(var i in Model.Items){<option value="@i.Id" selected="@(Model.ItemId==i.Id)">@i.Name (@i.Code)</option>}</select></div><button class="btn btn-primary">عرض</button></form>
+<div class="metrics"><div class="metric"><span>عجز كجم</span><strong>@Model.LossKg.ToDisplayNumber()</strong><small>@Model.LossValue.ToDisplayNumber() ج.م</small></div><div class="metric"><span>زيادة كجم</span><strong>@Model.GainKg.ToDisplayNumber()</strong><small>@Model.GainValue.ToDisplayNumber() ج.م</small></div><div class="metric"><span>صافي القيمة</span><strong>@((Model.GainValue-Model.LossValue).ToDisplayNumber())</strong><small>ج.م</small></div></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الجرد</th><th>التاريخ</th><th>المادة</th><th>الدفعة</th><th>النظام كجم</th><th>المعدود كجم</th><th>الفرق كجم</th><th>القيمة ج.م</th><th>السبب</th></tr></thead><tbody>
+@foreach(var r in Model.Rows){<tr><td><a href="/StockCounts/Details/@r.CountId">@r.CountNumber</a></td><td>@r.Date</td><td>@r.ItemName</td><td>@r.BatchNumber</td><td>@r.SystemKg.ToDisplayNumber()</td><td>@r.CountedKg.ToDisplayNumber()</td><td class="@(r.DifferenceKg<0?"text-danger":"text-success")">@r.DifferenceKg.ToDisplayNumber()</td><td>@r.Value.ToDisplayNumber()</td><td>@r.Reason</td></tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="9" class="empty-state">لا توجد فروق جرد مرحّلة في الفترة.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

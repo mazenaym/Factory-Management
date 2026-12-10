@@ -1,0 +1,19 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model CreateInventoryAdjustmentViewModel
+@{ViewData["Title"]="تسوية مخزون"; int? itemId=ViewBag.ItemId; List<InventoryBatch> batches=ViewBag.Batches;}
+<section class="ledger-page ledger-entry" data-screen="InventoryAdjustments/Create">
+<div class="page-heading"><div><h1>تسوية مخزون</h1></div></div>
+<p class="notice">العجز يُخصم بتكلفة الدفعة النسبية (وآخر خصم يأخذ المتبقي)، والزيادة تُضاف بتكلفة الكيلو الحالية للدفعة دون إعادة تقييم. لا يُسمح برصيد سالب.</p>
+<form method="get" class="panel toolbar"><div class="ledger-field"><label for="itemId">1) اختر المادة</label><select id="itemId" name="itemId" class="form-select" onchange="this.form.submit()"><option value="">اختر المادة</option>@foreach(Item i in ViewBag.Items){<option value="@i.Id" selected="@(itemId==i.Id)">@i.Name — @Labels.Name(i.Stage) (@i.Code)</option>}</select></div><noscript><button class="btn btn-light">عرض الدفعات</button></noscript></form>
+@if(itemId!=null){
+<form method="post" class="panel ledger-entry-form">
+<div asp-validation-summary="All" role="alert"></div>
+<input asp-for="RequestKey" type="hidden"/><input type="hidden" name="itemId" value="@itemId"/>
+<div class="ledger-field"><label asp-for="BatchId">2) الدفعة</label><select asp-for="BatchId" class="form-select" required><option value="">اختر الدفعة</option>@foreach(var b in batches){<option value="@b.Id">@b.Number · @b.Date · متاح @b.AvailableKg.ToDisplayNumber() كجم من @b.OriginalKg.ToDisplayNumber() · @((b.AvailableKg>0?b.RemainingCost/b.AvailableKg:b.OriginalCost/b.OriginalKg).ToDisplayNumber()) ج.م/كجم</option>}</select></div>
+<div class="ledger-field"><label asp-for="Date">التاريخ</label><input asp-for="Date" type="date" class="form-control" required/></div>
+<div class="ledger-field"><label asp-for="Kg">الكمية كجم (سالب = عجز، موجب = زيادة)</label><input asp-for="Kg" type="number" min="-999999999" max="999999999" step=".001" inputmode="decimal" class="form-control form-control-lg" required/></div>
+<div class="ledger-field"><label asp-for="Reason">السبب</label><select asp-for="Reason" class="form-select">@foreach(var r in Enum.GetValues<AdjustmentReason>()){<option value="@r">@Labels.Stock(r)</option>}</select></div>
+<div class="ledger-field"><label asp-for="ReasonText">شرح السبب (إلزامي)</label><textarea asp-for="ReasonText" class="form-control" maxlength="1000" required></textarea></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">ترحيل التسوية</button><a asp-action="Index">رجوع</a></div>
+</form>}
+</section>

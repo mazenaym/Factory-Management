@@ -1,0 +1,12 @@
+@model AgingPartyRow
+@{var party=(Party)ViewBag.Party;DateOnly asOf=ViewBag.AsOf;var customer=party.Kind==PartyKind.Customer;ViewData["Title"]="أعمار الديون: "+party.Name;}
+<section class="ledger-page ledger-record" data-screen="CommercialTerms/AgingParty">
+<div class="page-heading"><div><span class="eyebrow">@(customer?"عميل":"مورد")</span><h1>@party.Name</h1><p class="muted">الفواتير المفتوحة حتى @asOf</p></div><div class="actions d-print-none"><a href="/CommercialTerms/Aging?kind=@party.Kind&asOf=@asOf.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary">رجوع للتقرير</a><a href="/@(customer?"Customers":"Suppliers")/Details/@party.Id" class="btn btn-light">كشف الحساب</a></div></div>
+<div class="metrics"><div class="metric">الرصيد<strong>@Model.Balance.ToDisplayNumber()</strong></div>@for(int i=0;i<5;i++){<div class="metric">@Labels.Aging(i)<strong class="@(i>0&&Model.Buckets[i]>0?"text-danger":"")">@Model.Buckets[i].ToDisplayNumber()</strong></div>}</div>
+@if(Model.Unlinked>0){<p class="notice">رصيد غير مرتبط بفاتورة (افتتاحي أو تسويات): @Model.Unlinked.ToDisplayNumber() ج.م — لا يدخل في أعمار الفواتير.</p>}
+@if(Model.UnappliedCredit>0){<p class="notice">رصيد دائن زائد غير مطبق: @Model.UnappliedCredit.ToDisplayNumber() ج.م</p>}
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>الاستحقاق</th><th>الصافي</th><th>سداد مرتبط</th><th>رصيد دائن مقترح (FIFO)</th><th>المفتوح</th><th>أيام التأخير</th><th>الفئة</th></tr></thead><tbody>
+@foreach(var d in Model.Documents){<tr><td><a href="/@(customer?"Sales":"Purchases")/Details/@d.DocumentId">@d.Number</a></td><td>@d.Date</td><td>@d.DueDate</td><td>@d.Total.ToDisplayNumber()</td><td>@d.LinkedPaid.ToDisplayNumber()</td><td>@d.SuggestedCredit.ToDisplayNumber()</td><td><strong>@d.Open.ToDisplayNumber()</strong></td><td class="@(d.DaysOverdue>0&&d.Open>0?"text-danger":"")">@(d.DaysOverdue>0?d.DaysOverdue:0)</td><td>@(d.Open>0?Labels.Aging(PlasticFactoryManagement.Services.AgingService.BucketOf(d.DaysOverdue)):"مسددة")</td></tr>}
+@if(Model.Documents.Count==0){<tr><td colspan="9" class="empty-state">لا توجد فواتير.</td></tr>}
+</tbody></table></div>
+</section>

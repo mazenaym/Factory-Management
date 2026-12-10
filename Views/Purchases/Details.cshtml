@@ -2,11 +2,15 @@
 @{ViewData["Title"]=Model.Number;}
 <section class="ledger-page ledger-record" data-screen="Purchases/Details">
 <div class="page-heading"><div><h1>المشتريات · @Model.Number</h1></div></div>
+<partial name="_PdfButtons" model='@("purchase-receipt|" + Model.Id)'/>
 <partial name="_ScreenContext" model='@(new string[]{"سجل الوارد","الفاتورة والكميات والسداد تُحفظ معاً. الدفعة تحفظ التكلفة التاريخية وأصل الوارد."})'/>
 <div class="panel ledger-record-summary"><div class="ledger-evidence-cell"><p>التاريخ: @Model.Date · الحالة: @Labels.Name(Model.Status)</p></div><div class="ledger-evidence-cell"><p>@Model.Notes</p></div><div class="ledger-evidence-cell"><p>القيمة / التكلفة: @Model.Total.ToDisplayNumber() ج.م</p></div>@if(Model.Status==DocumentStatus.Cancelled){<div class="ledger-evidence-cell"><p>سبب الإلغاء: @Model.CancellationReason</p></div>}</div>
-@{var payments=(List<PartyPayment>)ViewBag.Payments;}
-<div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p><p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
+@{var payments=(List<PartyPayment>)ViewBag.Payments;var returns=(PlasticFactoryManagement.ViewModels.Returns.OriginalReturnsViewModel)ViewBag.Returns;ViewData["ReturnedByLine"]=returns.ReturnedByLine;}
+<div class="panel"><a href="@DocumentLinks.Party(Model.Party!)">@Model.Party!.Name — كشف الحساب</a><p>السداد المرتبط: @payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount).ToDisplayNumber()</p>@if(returns.ReturnedValue>0){<p>المرتجعات المعتمدة: @returns.ReturnedValue.ToDisplayNumber()</p>}<p>المتبقي على المستند: @(((Model.Status==DocumentStatus.Cancelled?0:Model.Total-returns.ReturnedValue)-payments.Where(x=>!x.Cancelled).Sum(x=>x.Amount)).ToDisplayNumber())</p></div>
+@if(ViewBag.OrderLink is ValueTuple<OrderKind,int,string> orderLink){<p class="notice">هذا المستند منفذ من @Labels.OrderOne(orderLink.Item1) <a href="/@Labels.OrderRoute(orderLink.Item1)/Details/@orderLink.Item2">@orderLink.Item3</a>. إلغاؤه يعيد الكمية المفتوحة إلى الأمر تلقائياً.</p>}
+<partial name="_DocumentCommercial" model="(DocumentCommercialViewModel)ViewBag.Commercial"/>
 <partial name="_DocumentLines" model="Model"/>
+<partial name="_OriginalReturns" model="returns"/>
 @{var expenses=(List<Expense>)ViewBag.Expenses;}
 <div class="panel"><div class="section-heading"><h2>مصاريف الوارد الإضافية</h2><a href="/Expenses" class="btn btn-outline-primary">دفتر المصروفات والحسابات</a></div>
 <p class="muted">مصاريف مستقلة عن قيمة الفاتورة وسعر الكيلو ومستحق المورد. إلغاء الوارد لا يعكس المصاريف المدفوعة؛ يمكن عكس المصروف من تفاصيله.</p>

@@ -1,0 +1,14 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model List<StockCountListRow>
+@{ViewData["Title"]="جرد المخزون"; StockCountStatus? status=ViewBag.Status;}
+<section class="ledger-page ledger-register" data-screen="StockCounts/Index">
+<div class="page-heading"><div><h1>جرد المخزون</h1><p class="muted">لقطة رصيد الدفعات، ثم العد الفعلي، ثم ترحيل الفروق بتكلفة الدفعة.</p></div></div>
+<partial name="_ScreenContext" model='@(new string[]{"دفتر المخزون","الجرد يسجل فروق العد كحركات تسوية بتكلفة الدفعة ويحتفظ بالسجل الأصلي. الإلغاء بحركات عكسية فقط."})'/>
+<partial name="_ExportButton" model='@("StockCounts")'/>
+<div class="toolbar"><a asp-action="Create" class="btn btn-primary">+ جرد جديد</a><a href="/InventoryAdjustments" class="btn btn-light">تسويات المخزون</a><a asp-action="Variance" class="btn btn-light">تقرير فروق الجرد</a>
+<form method="get" class="d-flex gap-2"><select name="status" class="form-select" aria-label="الحالة"><option value="">كل الحالات</option>@foreach(var s in Enum.GetValues<StockCountStatus>()){<option value="@s" selected="@(status==s)">@Labels.Stock(s)</option>}</select><button class="btn btn-light">عرض</button></form></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>الرقم</th><th>التاريخ</th><th>النطاق</th><th>السطور</th><th>تم عدّه</th><th>فروق</th><th>الحالة</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td><a asp-action="Details" asp-route-id="@r.Id">@r.Number</a></td><td>@r.Date</td><td>@r.Scope</td><td>@r.Lines</td><td>@r.Counted</td><td>@r.Differences</td><td><span class="status-badge @(r.Status==StockCountStatus.Cancelled?"status-danger":r.Status==StockCountStatus.Posted?"status-success":"")">@Labels.Stock(r.Status)</span></td></tr>}
+@if(Model.Count==0){<tr><td colspan="7" class="empty-state">لا توجد عمليات جرد. ابدأ جرداً جديداً من الزر أعلاه.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

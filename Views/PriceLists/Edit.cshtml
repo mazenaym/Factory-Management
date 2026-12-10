@@ -1,0 +1,37 @@
+@model EditPriceListViewModel
+@{ViewData["Title"]=Model.Id==0?"قائمة أسعار جديدة":"قائمة الأسعار: "+Model.Name;var items=(List<Item>)ViewBag.Items;}
+<section class="ledger-page ledger-entry" data-screen="PriceLists/Edit">
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p class="muted">تعديل جماعي للأسعار. حذف سطر يوقفه ويحتفظ به كتاريخ للأسعار.</p></div><a href="/PriceLists" class="btn btn-outline-secondary">رجوع ←</a></div>
+<form method="post" class="panel ledger-entry-form" id="price-list-form">
+<div asp-validation-summary="All"></div>
+<input asp-for="Id" type="hidden"/><input asp-for="OriginalRowVersion" type="hidden"/>
+<div class="form-grid"><div class="ledger-field"><label asp-for="Name">اسم القائمة</label><input asp-for="Name" class="form-control" maxlength="120" required/></div>
+<div class="ledger-field"><label asp-for="Kind">النوع</label><select asp-for="Kind" class="form-select"><option value="Sales">@Labels.Commercial(PriceListKind.Sales)</option><option value="Purchase">@Labels.Commercial(PriceListKind.Purchase)</option></select></div>
+<div class="ledger-field"><label asp-for="ValidFrom">يسري من (اختياري)</label><input asp-for="ValidFrom" type="date" class="form-control"/></div>
+<div class="ledger-field"><label asp-for="ValidTo">يسري حتى (اختياري)</label><input asp-for="ValidTo" type="date" class="form-control"/></div></div>
+<label><input asp-for="IsActive"/> نشطة</label> <label><input asp-for="IsDefault"/> القائمة الافتراضية لهذا النوع</label>
+<h2 class="ledger-group-title">الأسعار</h2>
+<p class="muted">لكل مادة يمكن إضافة أكثر من شريحة: يُطبق سعر أعلى "حد أدنى للكمية" لا يتجاوز كمية البند.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>المادة</th><th>من كمية كجم</th><th>سعر الكيلو ج.م</th><th>حذف</th></tr></thead><tbody id="price-rows">
+@for(int i=0;i<Model.Rows.Count;i++){<tr class="price-row"><td><input type="hidden" asp-for="Rows[i].Id"/><select asp-for="Rows[i].ItemId" class="form-select" aria-label="المادة">@foreach(var item in items){<option value="@item.Id">@item.Name · @item.Code</option>}</select></td><td><input asp-for="Rows[i].MinQuantityKg" type="number" step=".001" min="0" class="form-control" aria-label="من كمية"/></td><td><input asp-for="Rows[i].PricePerKg" type="number" step=".0001" min="0" class="form-control" aria-label="سعر الكيلو" required/></td><td><label><input type="checkbox" asp-for="Rows[i].Remove"/> حذف</label></td></tr>}
+</tbody></table></div>
+<template id="price-row-template"><tr class="price-row"><td><input type="hidden" name="Rows[__i__].Id" value="0"/><select name="Rows[__i__].ItemId" class="form-select" aria-label="المادة">@foreach(var item in items){<option value="@item.Id">@item.Name · @item.Code</option>}</select></td><td><input name="Rows[__i__].MinQuantityKg" type="number" step=".001" min="0" value="0" class="form-control" aria-label="من كمية"/></td><td><input name="Rows[__i__].PricePerKg" type="number" step=".0001" min="0" class="form-control" aria-label="سعر الكيلو" required/></td><td><button type="button" class="btn btn-sm btn-outline-danger" data-remove-price-row>حذف</button></td></tr></template>
+<button type="button" class="btn btn-outline-secondary" id="add-price-row">+ إضافة سعر</button>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ القائمة</button><a href="/PriceLists">رجوع</a></div>
+</form>
+</section>
+@section Scripts{<script>
+(() => {
+    const body = document.getElementById('price-rows');
+    const template = document.getElementById('price-row-template');
+    document.getElementById('add-price-row').addEventListener('click', () => {
+        const index = body.querySelectorAll('.price-row').length;
+        body.insertAdjacentHTML('beforeend', template.innerHTML.replaceAll('__i__', index));
+    });
+    body.addEventListener('click', e => {
+        if (!e.target.matches('[data-remove-price-row]')) return;
+        e.target.closest('tr').remove();
+        body.querySelectorAll('.price-row').forEach((row, i) => row.querySelectorAll('[name^="Rows["]').forEach(el => el.name = el.name.replace(/Rows\[\d+\]/, `Rows[${i}]`)));
+    });
+})();
+</script>}

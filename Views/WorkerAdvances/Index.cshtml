@@ -3,6 +3,7 @@
 <section class="ledger-page ledger-register" data-screen="WorkerAdvances/Index">
 <div class="page-heading"><div><h1>@Model.Title</h1></div></div>
 <partial name="_ScreenContext" model='@(new string[]{"سلف العمال","راجع الخصم المسجل والمتبقي. السلفة المعكوسة تحتفظ بأصلها ودليل التصحيح."})'/>
+<partial name="_ExportButton" model='@("Report|type=Advance")'/>
 <div class="toolbar"><a asp-action="Create" class="btn btn-primary">تسجيل جديد</a><a href="/Reports?type=@Model.Type" class="btn btn-light">التقرير والفلاتر</a></div>
 <partial name="_ReportTable" model="Model"/><partial name="_Pagination"/>
 </section>

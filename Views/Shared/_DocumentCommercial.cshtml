@@ -1,0 +1,12 @@
+@model DocumentCommercialViewModel
+@* TASK-054: gross, discount, net, payment term, due date and credit override (sale / purchase details, Admin/Owner). *@
+<div class="metrics" aria-label="القيم التجارية">
+<div class="metric">الإجمالي قبل الخصم<strong>@Model.Gross.ToDisplayNumber()</strong></div>
+<div class="metric">الخصم<strong>@Model.Discount.ToDisplayNumber()</strong>@if(Model.Terms!=null&&Model.Discount>0){<small>بنود @Model.Terms.LineDiscountTotal.ToDisplayNumber() · فاتورة @Model.Terms.DocumentDiscountAmount.ToDisplayNumber()</small>}</div>
+<div class="metric">الصافي المستحق<strong>@Model.Net.ToDisplayNumber()</strong></div>
+<div class="metric">شرط السداد<strong>@Model.TermName</strong><small>الاستحقاق @Model.DueDate</small></div>
+</div>
+@if(Model.Terms!=null&&!string.IsNullOrEmpty(Model.Terms.CreditOverrideReason)){<p class="notice" role="note">تم تجاوز شروط الائتمان بموافقة <strong>@Model.Terms.CreditOverrideBy</strong>: @Model.Terms.CreditOverrideReason</p>}
+@if(Model.Lines.Count>0){<details class="panel"><summary>خصومات البنود ومصدر السعر</summary><div class="table-responsive"><table class="table mb-0"><thead><tr><th>البند</th><th>الإجمالي</th><th>خصم البند</th><th>حصة خصم الفاتورة</th><th>مصدر السعر</th><th>سعر القائمة</th></tr></thead><tbody>
+@foreach(var l in Model.Lines.Values.OrderBy(x=>x.DocumentLineId)){<tr><td>#@l.DocumentLineId</td><td>@l.GrossTotal.ToDisplayNumber()</td><td>@l.DiscountAmount.ToDisplayNumber()@(l.DiscountPercent.HasValue?" ("+l.DiscountPercent.Value.ToDisplayNumber()+"%)":"")</td><td>@l.DocumentDiscountShare.ToDisplayNumber()</td><td>@Labels.Commercial(l.PriceSource)</td><td>@(l.ListUnitPrice?.ToDisplayNumber() ?? "—")</td></tr>}
+</tbody></table></div></details>}

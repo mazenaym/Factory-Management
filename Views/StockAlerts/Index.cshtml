@@ -1,0 +1,14 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model LowStockViewModel
+@{ViewData["Title"]="نواقص المخزون";}
+<section class="ledger-page ledger-register" data-screen="StockAlerts/Index">
+<div class="page-heading"><div><h1>نواقص المخزون</h1><p class="muted">المواد التي وصل إجمالي المتاح منها إلى الحد الأدنى أو أقل (@Model.Total مادة).</p></div><div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button>@if(Model.ShowPurchaseData){<a href="/StockAlerts/Thresholds" class="btn btn-light">تعديل الحدود</a>}</div></div>
+<partial name="_ExportButton" model='@("LowStock")'/>
+<form method="get" class="panel toolbar d-print-none"><input name="q" value="@Model.Query" class="form-control" placeholder="اسم المادة أو الكود" aria-label="بحث"/>
+<select name="stage" class="form-select" aria-label="المرحلة"><option value="">كل المراحل</option>@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s" selected="@(Model.Stage==s)">@Labels.Name(s)</option>}</select>
+<select name="category" class="form-select" aria-label="الفئة"><option value="">كل الفئات</option>@foreach(var c in Model.Categories){<option value="@c" selected="@(Model.Category==c)">@c</option>}</select><button class="btn btn-primary">عرض</button></form>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>المادة</th><th>المرحلة</th><th>المتاح كجم</th><th>الحد الأدنى</th><th>إعادة الطلب</th><th>الكمية المقترحة للشراء</th>@if(Model.ShowPurchaseData){<th>آخر سعر شراء</th><th>آخر مورد</th>}</tr></thead><tbody>
+@foreach(var r in Model.Rows){<tr><td><a href="/Inventory/Material/@r.ItemId">@r.Name</a> <small>@r.Code @r.Category</small></td><td>@Labels.Name(r.Stage)</td><td class="text-danger"><strong>@r.CurrentKg.ToDisplayNumber()</strong></td><td>@r.MinStockKg.ToDisplayNumber()</td><td>@(r.ReorderKg?.ToDisplayNumber() ?? "—")</td><td><strong>@r.SuggestedKg.ToDisplayNumber()</strong></td>@if(Model.ShowPurchaseData){<td>@(r.LastPrice?.ToDisplayNumber() ?? "—")</td><td>@(r.LastSupplier ?? "—") <small>@r.LastPurchaseDate</small></td>}</tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="8" class="empty-state">✓ لا توجد نواقص مطابقة.</td></tr>}
+</tbody></table></div><partial name="_Pagination"/>
+</section>

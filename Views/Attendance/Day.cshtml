@@ -1,19 +1,67 @@
 @model DailyAttendanceViewModel
-@{ViewData["Title"]="حضور اليوم";var recorded=(List<Attendance>)ViewBag.Recorded;}
-<section class="ledger-page ledger-attendance" data-screen="Attendance/Day">
-<div class="page-heading"><div><span class="eyebrow">العمال</span><h1>حضور اليوم</h1><p class="muted">حدد حالة كل عامل واحفظ اليوم كله مرة واحدة.</p></div><a href="/Workers">العمال ←</a></div>
-<partial name="_ScreenContext" model='@(new string[]{"الحضور والأجور","السجل المعتمد بالأجور مقفل. التصحيح المسموح يحفظ القيم السابقة وسبب التعديل."})'/>
+@{
+    ViewData["Title"] = "الحضور اليومي";
+    var recorded = (List<Attendance>)ViewBag.Recorded;
+    var allRecorded = (List<Attendance>)ViewBag.AllRecorded;
+    var locked = (List<PayrollLine>)ViewBag.Locked;
+    var shifts = (List<string>)ViewBag.Shifts;
+    string shiftFilter = ViewBag.Shift;
+    int totalWorkers = ViewBag.TotalWorkers;
+    var statuses = new[] { AttendanceStatus.Present, AttendanceStatus.Absent, AttendanceStatus.PaidLeave, AttendanceStatus.UnpaidLeave, AttendanceStatus.Holiday, AttendanceStatus.PartialDay };
+    var nonWorking = new[] { AttendanceStatus.Absent, AttendanceStatus.PaidLeave, AttendanceStatus.UnpaidLeave, AttendanceStatus.Holiday };
+    int presentCount = allRecorded.Count(x => x.Status is AttendanceStatus.Present or AttendanceStatus.PartialDay);
+    int absentCount = allRecorded.Count(x => x.Status is AttendanceStatus.Absent or AttendanceStatus.UnpaidLeave);
+    int leaveCount = allRecorded.Count(x => x.Status is AttendanceStatus.PaidLeave or AttendanceStatus.Holiday);
+    var arabic = System.Globalization.CultureInfo.GetCultureInfo("ar-EG");
+    string Late(int minutes) => minutes == 0 ? "—" : (minutes / 60) + ":" + (minutes % 60).ToString("D2") + " س";
+}
+<section class="ledger-page ledger-attendance att-day" data-screen="Attendance/Day" data-recorded="@allRecorded.Count" data-recorded-present="@presentCount">
+<div class="att-stats">
+    <div class="att-stat"><span>إجمالي العمال</span><strong>@totalWorkers</strong><small>عامل نشط في هذا اليوم</small></div>
+    <div class="att-stat"><span>الحضور والغياب</span><strong><b class="att-ok">@presentCount</b> حاضر <i>·</i> <b class="att-bad">@absentCount</b> غائب</strong><small>@(totalWorkers - allRecorded.Count) لم يُسجلوا بعد</small></div>
+    <div class="att-stat"><span>إجازات وعطلات</span><strong>@leaveCount</strong><small>إجازة مدفوعة وعطلة</small></div>
+    <div class="att-stat"><span>إضافي وخصومات اليوم</span><strong>@allRecorded.Sum(x => x.OvertimeHours).ToDisplayNumber() <small>ساعة</small></strong><small>خصومات @allRecorded.Sum(x => x.Deduction).ToDisplayNumber() ج.م</small></div>
+</div>
 
-<form method="get" class="toolbar"><div class="ledger-field"><label for="attendance-date">اليوم</label><input id="attendance-date" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control"/></div><button class="btn btn-outline-primary">عرض اليوم</button></form>
-<form method="post" class="panel"><div asp-validation-summary="All"></div><input asp-for="Date" type="hidden"/>
-@if(Model.Rows.Count>0){<div class="section-heading"><h2>@Model.Rows.Count عامل لم يُسجل</h2><button type="button" class="btn btn-outline-primary" id="all-present">تحديد الكل حاضر</button></div>
-<section class="ledger-attendance-register" aria-label="العمال المؤهلون غير المسجلين"><div class="attendance-roster">@for(int i=0;i<Model.Rows.Count;i++){<div class="attendance-row" id="worker-@Model.Rows[i].WorkerId"><input asp-for="Rows[i].WorkerId" type="hidden"/><strong>@Model.Rows[i].Name</strong><fieldset><legend class="visually-hidden">حالة @Model.Rows[i].Name</legend>@foreach(var status in new[]{AttendanceStatus.Present,AttendanceStatus.Absent,AttendanceStatus.PartialDay}){<label class="attendance-choice"><input type="radio" asp-for="Rows[i].Status" value="@status" id="status-@i-@status" required/> @Labels.Name(status)</label>}</fieldset><div><div class="ledger-field"><label for="overtime-@i">ساعات إضافية</label><input asp-for="Rows[i].OvertimeHours" id="overtime-@i" type="number" min="0" max="24" step=".001" class="form-control"/></div></div><details><summary>جزء يوم / ملاحظة</summary><div class="ledger-field"><label>نسبة اليوم الجزئي (مثلاً 0.5)</label><input asp-for="Rows[i].DayFraction" type="number" min=".001" max=".999" step=".001" class="form-control"/></div><div class="ledger-field"><label>ملاحظات</label><input asp-for="Rows[i].Notes" class="form-control"/></div></details></div>}</div></section>
-<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ حضور اليوم</button><small>لا يُحفظ أي صف إذا احتاج أحد الصفوف تصحيحاً.</small></div>
-}else{<p class="empty-state">✓ لا يوجد عمال غير مسجلين لهذا اليوم.</p>}
+<div class="att-heading"><h1>الحضور اليومي</h1><div class="att-actions"><a class="btn btn-outline-secondary" href="/Attendance?from=@Model.Date.ToString("yyyy-MM-dd")&to=@Model.Date.ToString("yyyy-MM-dd")">تقرير الحضور</a><a class="btn btn-outline-secondary" href="/Attendance/Create">تسجيل يدوي لعامل</a></div></div>
+<p class="muted att-lead">كشف واحد لليوم (والوردية): سجل لكل عامل حالته، والتأخير والساعات الإضافية والخصم. الحفظ يضيف الحضور للعمال المحددين فقط ولا يستبدل السجلات المحفوظة؛ التصحيح من رابط «تصحيح». السجل المعتمد بالأجور مقفل.</p>
+
+<form method="get" class="panel att-filter"><div class="ledger-field"><label for="attendance-date">اليوم</label><input id="attendance-date" type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control" onchange="this.form.submit()"/></div>
+<div class="ledger-field"><label for="attendance-shift">الوردية (اختياري)</label><select id="attendance-shift" name="shift" class="form-select" onchange="this.form.submit()"><option value="">كل الموظفين</option>@foreach(var s in shifts){<option value="@s" selected="@(s == shiftFilter)">@s</option>}</select></div><noscript><button class="btn btn-outline-primary">عرض</button></noscript></form>
+
+<form method="post" class="panel att-register"><div asp-validation-summary="All"></div><input asp-for="Date" type="hidden"/><input type="hidden" name="shiftFilter" value="@shiftFilter"/>
+<div class="att-register-head"><div><strong>@arabic.DateTimeFormat.GetDayName(Model.Date.DayOfWeek) @Model.Date.ToString("yyyy/MM/dd")</strong> — @(Model.Rows.Count + recorded.Count + locked.Count) عامل</div>
+<div class="att-counter">حاضر: <b id="att-present">@presentCount</b> / مسجل: <b id="att-recorded">@allRecorded.Count</b></div>
+@if(Model.Rows.Count>0){<button type="button" class="btn btn-outline-primary" id="att-all-present">✓ الكل حاضر</button>}</div>
+
+@if(Model.Rows.Count>0){
+<div class="att-roster">
+@for(int i=0;i<Model.Rows.Count;i++){var r=Model.Rows[i];
+<div class="att-row" id="worker-@r.WorkerId" data-status="@(r.Status?.ToString() ?? "")">
+<input asp-for="Rows[i].WorkerId" type="hidden"/>
+<div class="att-who"><strong>@r.Name</strong><small>@(string.IsNullOrEmpty(r.JobTitle) ? "" : r.JobTitle + " — ")@r.Code</small></div>
+<fieldset class="att-status"><legend class="visually-hidden">حالة @r.Name</legend>
+@foreach(var status in statuses){<label class="att-chip att-chip-@status"><input type="radio" asp-for="Rows[i].Status" value="@status" id="status-@i-@status"/><span>@Labels.Name(status)</span></label>}
+<button type="button" class="att-clear" title="مسح الاختيار" aria-label="مسح الحالة">—</button></fieldset>
+<div class="att-fields">
+<div class="att-late"><label>تأخير (ساعة : دقيقة)</label><div class="att-pair"><input asp-for="Rows[i].LateHours" type="number" min="0" max="24" placeholder="ساعة" class="form-control" data-work/><input asp-for="Rows[i].LateMinutes" type="number" min="0" max="59" placeholder="دقيقة" class="form-control" data-work/></div></div>
+<div><label>إضافي (ساعة)</label><input asp-for="Rows[i].OvertimeHours" type="number" min="0" max="24" step=".001" class="form-control" data-work/></div>
+<div><label>خصم (ج.م)</label><input asp-for="Rows[i].Deduction" type="number" min="0" step=".01" class="form-control"/></div>
+<div class="att-fraction"><label>نسبة اليوم</label><input asp-for="Rows[i].DayFraction" type="number" min=".001" max=".999" step=".001" class="form-control"/></div>
+<div><label>الوردية</label><select asp-for="Rows[i].Shift" class="form-select"><option value="">—</option>@foreach(var s in shifts){<option value="@s" selected="@(s == r.Shift)">@s</option>}</select></div>
+<div class="att-notes"><label>ملاحظات</label><input asp-for="Rows[i].Notes" class="form-control"/></div>
+</div></div>}
+</div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ حضور اليوم</button><small>يُحفظ فقط العمال الذين حددت حالتهم. لا يُحفظ أي صف إذا احتاج أحد الصفوف تصحيحاً.</small></div>
+}else if(recorded.Count==0&&locked.Count==0){<p class="empty-state">لا يوجد عمال لهذا اليوم أو هذه الوردية.</p>}else{<p class="empty-state">✓ لا يوجد عمال غير مسجلين لهذا اليوم.</p>}
+
+@if(recorded.Count>0){<div class="att-roster att-saved">
+@foreach(var a in recorded){<div class="att-row att-done" data-status="@a.Status">
+<div class="att-who"><strong>@a.Worker.Name</strong><small>@(string.IsNullOrEmpty(a.Worker.JobTitle) ? "" : a.Worker.JobTitle + " — ")@a.Worker.Code</small></div>
+<div class="att-status"><span class="att-chip att-chip-@a.Status att-on">@Labels.Name(a.Status)@(a.Status==AttendanceStatus.PartialDay?" ("+a.DayFraction.ToDisplayNumber()+")":"")</span></div>
+<div class="att-fields att-readonly"><div><small>تأخير</small>@Late(a.LateMinutes)</div><div><small>إضافي</small>@a.OvertimeHours.ToDisplayNumber()</div><div><small>خصم</small>@a.Deduction.ToDisplayNumber()</div><div><small>الوردية</small>@(string.IsNullOrEmpty(a.Shift)?"—":a.Shift)</div><div class="att-notes"><small>ملاحظات</small>@(string.IsNullOrEmpty(a.Notes)?"—":a.Notes)</div><a href="/Attendance/Edit/@a.Id">تصحيح / السجل</a></div></div>}
+</div>}
+@foreach(var line in locked){<div class="att-row att-done att-locked"><div class="att-who"><strong>@line.Worker.Name</strong><small>@line.Worker.Code</small></div><div class="att-status"><span class="att-chip">🔒 مقفل بأجور معتمدة</span></div><div class="att-fields att-readonly"><a href="/Payroll/Details/@line.PayrollId">عرض أجور الفترة</a></div></div>}
 </form>
-@if(((List<PayrollLine>)ViewBag.Locked).Count>0){<section class="panel"><h2>أيام مقفلة بأجور معتمدة</h2>@foreach(PayrollLine line in ViewBag.Locked){<p>@line.Worker.Name · <a href="/Payroll/Details/@line.PayrollId">عرض أجور الفترة</a></p>}<p class="muted">هذا اليوم داخل فترة أجور معتمدة، فلا يمكن إضافة أو تغيير الحضور لها.</p></section>}
-@if(recorded.Count>0){<section class="panel"><h2>تم تسجيلهم بالفعل</h2>@foreach(var a in recorded){<div class="activity-row"><strong>@a.Worker.Name</strong><span class="status-badge">@Labels.Name(a.Status)</span><span>@a.OvertimeHours.ToDisplayNumber() ساعة إضافية</span><a href="/Attendance/Edit/@a.Id">تصحيح / السجل</a></div>}<p class="muted">السجلات المحفوظة لا تُستبدل عند حفظ بقية العمال.</p></section>}
-
-
-
 </section>
+<script src="~/js/attendance-day.js" asp-append-version="true"></script>

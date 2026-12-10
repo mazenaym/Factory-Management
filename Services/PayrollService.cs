@@ -35,13 +35,13 @@ public class PayrollService(ApplicationDbContext db, PostingService posting, Tre
 
     private static void SetPeriodAttendance(PayrollLine line, List<Attendance> days, int periodDays)
     {
-        line.PresentDays = days.Count(x => x.Status == AttendanceStatus.Present);
+        line.PresentDays = days.Count(x => x.Status is AttendanceStatus.Present or AttendanceStatus.PaidLeave or AttendanceStatus.Holiday);
         line.PartialDays = days.Count(x => x.Status == AttendanceStatus.PartialDay);
         line.UnrecordedDays = periodDays - days.Count;
-        line.AbsentDays = days.Count(x => x.Status == AttendanceStatus.Absent) + line.UnrecordedDays;
+        line.AbsentDays = days.Count(x => x.Status is AttendanceStatus.Absent or AttendanceStatus.UnpaidLeave) + line.UnrecordedDays;
         line.PaidDayFraction = days.Sum(x => x.DayFraction);
         line.BaseWage = Rules.Money(line.DailyWage * periodDays);
-        line.AbsenceDeduction = line.BaseWage - Rules.Money(line.DailyWage * line.PaidDayFraction);
+        line.AbsenceDeduction = line.BaseWage - Rules.Money(line.DailyWage * line.PaidDayFraction) + Rules.Money(days.Sum(x => x.Deduction));
     }
 
     public Task<int> Generate(DateOnly start, int workingDays) => posting.Atomic(async () =>
@@ -64,7 +64,7 @@ public class PayrollService(ApplicationDbContext db, PostingService posting, Tre
             var days = await db.Set<Attendance>().Where(x => x.WorkerId == w.Id && x.Date >= start && x.Date <= end).ToListAsync();
             Rules.Require(days.Count == workingDays, "يجب تسجيل أيام العمل المطلوبة لكل عامل قبل حساب الأجور: " + w.Name);
             var baseWage = w.WeeklyWage;
-            var deduction = Rules.Money(baseWage / workingDays * days.Sum(x => 1 - x.DayFraction));
+            var deduction = Rules.Money(baseWage / workingDays * days.Sum(x => 1 - x.DayFraction)) + Rules.Money(days.Sum(x => x.Deduction));
             var overtime = Rules.Money(days.Sum(x => x.OvertimeHours) * w.OvertimeRate);
             var advances = await db.Set<WorkerAdvance>().Where(x => x.Correction == null && x.WorkerId == w.Id && x.Date <= end).SumAsync(x => x.Amount - x.DeductedAmount);
             var advance = Math.Min(advances, Math.Max(0, baseWage - deduction + overtime));
@@ -95,7 +95,7 @@ public class PayrollService(ApplicationDbContext db, PostingService posting, Tre
             else
             {
                 Rules.Require(days.Count == period.WorkingDays, "راجع عدد أيام الحضور المسجلة للفترة قبل التصحيح");
-                absence = Rules.Money(line.BaseWage / period.WorkingDays * days.Sum(x => 1 - x.DayFraction));
+                absence = Rules.Money(line.BaseWage / period.WorkingDays * days.Sum(x => 1 - x.DayFraction)) + Rules.Money(days.Sum(x => x.Deduction));
             }
             var newHours = days.Sum(x => x.OvertimeHours);
             // Preserve the saved amount when only status/notes change. Older drafts did not
@@ -133,8 +133,8 @@ public class PayrollService(ApplicationDbContext db, PostingService posting, Tre
         return l.PayrollId;
     });
     public Task<int> FinalizePayroll(int id) => ChangeState(id, PayrollStatus.Draft);
-    public Task<int> MarkPaid(int id, int? cashAccountId = null) => ChangeState(id, PayrollStatus.Finalized, cashAccountId);
-    private Task<int> ChangeState(int id, PayrollStatus expected, int? cashAccountId = null) => posting.Atomic(async () =>
+    public Task<int> MarkPaid(int id, int? cashAccountId = null, bool applyFee = false) => ChangeState(id, PayrollStatus.Finalized, cashAccountId, applyFee);
+    private Task<int> ChangeState(int id, PayrollStatus expected, int? cashAccountId = null, bool applyFee = false) => posting.Atomic(async () =>
     {
         var p = await db.Set<Payroll>().Include(x => x.Lines).SingleAsync(x => x.Id == id);
         Rules.Require(p.Status == expected, "تغيرت حالة كشف الأجور؛ أعد فتحه قبل تنفيذ الإجراء");
@@ -168,9 +168,11 @@ public class PayrollService(ApplicationDbContext db, PostingService posting, Tre
             var net = p.Lines.Sum(x => x.Net);
             p.PaidDate = BusinessClock.Today;
             p.PaidFromAccountId = account.Id;
+            CashTransaction? movement = null;
             if (net != 0)
-                treasury.Post(account, new CashTransaction { Date = p.PaidDate.Value, Amount = -net, Kind = CashTransactionKind.SalaryPayment, Payroll = p, Description = "صرف أجور " + p.Number });
+                movement = treasury.Post(account, new CashTransaction { Date = p.PaidDate.Value, Amount = -net, Kind = CashTransactionKind.SalaryPayment, Payroll = p, Description = "صرف أجور " + p.Number });
             await journal.PostPayrollPayment(p, account, p.PaidDate.Value);
+            if (movement != null) await treasury.ApplyFee(account, movement, applyFee); // TASK-059
             p.Status = PayrollStatus.Paid;
         }
         return id;

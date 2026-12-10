@@ -1,0 +1,42 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model StockCountDetailsViewModel
+@{var c=Model.Count; ViewData["Title"]="جرد "+c.Number; var draft=c.Status==StockCountStatus.Draft;}
+<section class="ledger-page ledger-trace" data-screen="StockCounts/Details">
+<div class="page-heading"><div><span class="eyebrow">جرد المخزون · @Labels.Stock(c.Status)</span><h1>جرد @c.Number</h1><p class="muted">@c.Date.ToString("yyyy/MM/dd") · @(c.Item?.Name ?? "كل المواد")@(c.Stage!=null?" · "+Labels.Name(c.Stage):"") @c.Notes</p></div>
+<div class="actions d-print-none"><button type="button" class="btn btn-outline-primary" onclick="window.print()">طباعة</button><a class="btn btn-light" asp-action="Index">رجوع</a></div></div>
+<div class="metrics">
+<div class="metric"><span>تم عدّه</span><strong>@Model.CountedLines / @Model.TotalLines</strong></div>
+<div class="metric"><span>عجز كجم</span><strong>@Model.LossKg.ToDisplayNumber()</strong><small>@Model.LossValue.ToDisplayNumber() ج.م</small></div>
+<div class="metric"><span>زيادة كجم</span><strong>@Model.GainKg.ToDisplayNumber()</strong><small>@Model.GainValue.ToDisplayNumber() ج.م</small></div>
+@if(draft){<div class="metric"><span>سطور تحتاج إعادة عد</span><strong class="@(Model.StaleLines>0?"text-danger":"")">@Model.StaleLines</strong></div>}
+</div>
+@if(draft && Model.StaleLines>0){<div class="alert alert-danger">حدثت حركة على @Model.StaleLines دفعة بعد لقطة الجرد. أعد عدّها قبل الترحيل.<form asp-action="Recount" method="post" class="d-inline"><input type="hidden" name="id" value="@c.Id"/><input type="hidden" name="q" value="@Model.Query"/><button class="btn btn-sm btn-danger ms-2">إعادة العد للسطور المتغيرة</button></form></div>}
+@if(c.Status==StockCountStatus.Posted && c.Document!=null){<p class="notice">تم الترحيل بالمستند @c.Document.Number. الفروق سُجلت كحركات تسوية بتكلفة الدفعة وقت الترحيل.</p>}
+@if(c.Status==StockCountStatus.Cancelled){<p class="alert alert-warning">ملغى: @c.CancellationReason — الحركات الأصلية والعكسية محفوظة في سجل الدفعات.</p>}
+<form method="get" class="toolbar d-print-none"><input type="hidden" name="id" value="@c.Id"/><input type="search" name="q" value="@Model.Query" class="form-control form-control-lg" placeholder="ابحث بالمادة أو الكود أو رقم الدفعة" aria-label="بحث"/><button class="btn btn-light btn-lg">بحث</button></form>
+<form asp-action="Save" method="post">
+<input type="hidden" name="Id" value="@c.Id"/><input type="hidden" name="q" value="@Model.Query"/><input type="hidden" name="page" value="@Model.Page"/>
+<div class="count-lines">
+@for(var i=0;i<Model.Lines.Count;i++){var l=Model.Lines[i]; var diff=l.DifferenceKg;
+<article class="count-card @(l.Stale?"is-stale":diff is decimal d && d!=0?"is-diff":"")" id="line-@l.LineId">
+<header><strong>@l.ItemName <small class="muted">@l.ItemCode · @Labels.Name(l.Stage)</small></strong><a href="/Inventory/Details/@l.BatchId">@l.BatchNumber</a></header>
+<div class="count-facts"><span>رصيد النظام: <strong>@l.SystemKg.ToDisplayNumber()</strong> كجم</span><span>تكلفة الكيلو: @l.SnapshotUnitCost.ToDisplayNumber()</span>@if(diff!=null){<span>الفرق: <strong class="@(diff<0?"text-danger":diff>0?"text-success":"")">@diff.Value.ToDisplayNumber()</strong> كجم</span>}@if(!draft && l.PostedCost!=0){<span>القيمة المرحّلة: @l.PostedCost.ToDisplayNumber() ج.م</span>}</div>
+@if(l.Stale){<p class="text-danger mb-0">تحركت الدفعة بعد اللقطة؛ أعد العد.</p>}
+@if(draft){
+<input type="hidden" name="Lines[@i].LineId" value="@l.LineId"/>
+<label class="visually-hidden" for="counted-@l.LineId">الكمية المعدودة كجم</label>
+<input id="counted-@l.LineId" name="Lines[@i].CountedKg" value="@(l.CountedKg?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))" type="number" min="0" max="999999999" step=".001" inputmode="decimal" class="form-control count-input" placeholder="الكمية المعدودة كجم"/>
+<input name="Lines[@i].Reason" value="@l.Reason" maxlength="500" class="form-control" placeholder="سبب الفرق (مطلوب إذا وُجد فرق)" aria-label="سبب الفرق"/>
+}else{<p class="mb-0">المعدود: <strong>@(l.CountedKg?.ToDisplayNumber() ?? "—")</strong> كجم @if(!string.IsNullOrEmpty(l.Reason)){<span>· @l.Reason</span>}</p>}
+</article>}
+@if(Model.Lines.Count==0){<p class="panel empty-state">لا توجد سطور مطابقة للبحث.</p>}
+</div>
+@if(draft && Model.Lines.Count>0){<div class="count-save-bar"><span>احفظ تقدم العد لهذه الصفحة</span><button class="btn btn-light">حفظ كمسودة</button></div>}
+</form>
+<partial name="_Pagination"/>
+@if(draft){
+<section class="panel d-print-none"><h2>ترحيل الجرد</h2><p class="muted">يجب عد كل السطور (اكتب صفراً للدفعة غير الموجودة) وكتابة سبب لكل فرق. يُرفض الترحيل إذا تحركت أي دفعة بعد اللقطة.</p>
+<form asp-action="Post" method="post"><input type="hidden" name="Id" value="@c.Id"/><input type="hidden" name="RequestKey" value="@Model.PostKey"/><button class="btn btn-primary btn-lg" data-confirm="ترحيل الجرد وتسجيل الفروق في المخزون؟">ترحيل الجرد</button></form></section>}
+@if(c.Status==StockCountStatus.Posted){
+<form asp-action="Cancel" method="post" class="panel ledger-danger-zone d-print-none"><h2>إلغاء الجرد</h2><p class="muted">مسموح فقط إذا لم تحدث حركة لاحقة على الدفعات المتأثرة. يتم بحركات عكسية مع الاحتفاظ بالأصل.</p><input type="hidden" name="id" value="@c.Id"/><input name="reason" required maxlength="1000" class="form-control" placeholder="سبب الإلغاء"/><button class="btn btn-outline-danger mt-2" data-confirm="إلغاء الجرد بحركات عكسية؟">إلغاء الجرد</button></form>}
+</section>

@@ -25,13 +25,22 @@
         calculate();
     }
     function calculate() {
-        let total = 0;
+        let total = 0, gross = 0;
         rows().forEach(row => {
-            const amount = Math.round(number(row.querySelector('.quantity')) * number(row.querySelector('.price')) * 100) / 100;
+            const lineGross = Math.round(number(row.querySelector('.quantity')) * number(row.querySelector('.price')) * 100) / 100;
+            // TASK-054 preview only; the server recalculates discounts when saving.
+            const percent = row.querySelector('.discount-percent'), fixed = row.querySelector('.discount-amount');
+            const discount = percent && number(percent) > 0 ? Math.round(lineGross * number(percent)) / 100 : fixed ? number(fixed) : 0;
+            const amount = lineGross - discount;
+            gross += lineGross;
             total += amount;
             const output = row.querySelector('.line-total');
             if (output) output.textContent = DecimalFormatting.display(amount);
         });
+        const header = form.querySelector('[name="DocumentDiscountAmount"]');
+        if (header) total -= number(header);
+        show('gross-total', gross);
+        show('discount-total', gross - total);
         show('document-total', total, 2);
         show('remaining-total', total - number(form.querySelector('[name="Paid"]')), 2);
         const used = new Map();

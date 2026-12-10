@@ -48,10 +48,11 @@ public class ChequesController(ApplicationDbContext db, ChequeService service, R
     }
 
     [HttpPost]
-    public async Task<IActionResult> ChangeStatus(int id, ChequeStatus status, int? cashAccountId)
+    public async Task<IActionResult> ChangeStatus(int id, ChequeStatus status, int? cashAccountId, DateOnly? cashDate, bool applyFee, string? returnTo)
     {
-        await Feedback(() => service.ChangeStatus(id, status, cashAccountId));
-        return RedirectToAction(nameof(Index));
+        await Feedback(() => service.ChangeStatus(id, status, cashAccountId, cashDate, applyFee));
+        // The treasury cheque portfolio posts here too and returns to itself.
+        return returnTo == "portfolio" ? RedirectToAction("Cheques", "Treasury") : RedirectToAction(nameof(Index));
     }
 
     private async Task Feedback(Func<Task> action)

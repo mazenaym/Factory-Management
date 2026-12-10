@@ -1,0 +1,9 @@
+@* TASK-058: "طباعة PDF" (opens inline) + "تحميل" (attachment). Model = "type|id" or "type|id|key=value&key=value" or "type|id|query|label suffix". Every click writes a print-log row. *@
+@model string
+@{
+    var parts = Model.Split('|');
+    var extra = parts.Length > 2 && parts[2].Length > 0 ? "&" + parts[2] : "";
+    var label = parts.Length > 3 ? " " + parts[3] : "";
+    var href = "/Documents/Pdf?type=" + System.Net.WebUtility.UrlEncode(parts[0]) + "&id=" + System.Net.WebUtility.UrlEncode(parts[1]) + extra;
+}
+<span class="pdf-buttons no-print"><a class="btn btn-outline-primary" href="@href" target="_blank" rel="noopener">طباعة PDF@label</a> <a class="btn btn-outline-secondary" href="@href&download=true">تحميل@label</a></span>

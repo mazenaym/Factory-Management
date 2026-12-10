@@ -3,6 +3,7 @@
 <section class="ledger-page" data-screen="Operations/Index">
 <div class="page-heading"><h1>تشغيل المخزون</h1><a href="/Inventory">كل المواد</a></div>
 <partial name="_ScreenContext" model='@(new string[]{"التشغيل من مخزون المادة","اختر المادة والكمية؛ السحب من إجمالي المخزون تلقائيًا، وتظل تفاصيل الوارد والتكلفة محفوظة."})'/>
+<partial name="_ExportButton" model='@("Batches")'/>
 @if(selected!=null){<section class="panel"><h2>@selected.Name · @Labels.Name(selected.Stage)</h2><p>إجمالي المتاح: <strong>@selected.Quantity.ToDisplayNumber() كجم</strong></p>
 @if(selected.IsActive && selected.Quantity>0){<div class="actions">
 @if(selected.Stage==MaterialStage.Mixed){<a class="btn btn-primary" href="/Sorting/Create?itemId=@selected.ItemId">فرز كمية</a>}

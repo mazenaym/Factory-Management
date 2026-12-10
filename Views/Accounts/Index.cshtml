@@ -3,6 +3,7 @@
 <section class="ledger-page ledger-register" data-screen="Accounts/Index">
 <div class="page-heading"><div><span class="eyebrow">فلوس المصنع</span><h1>الحسابات</h1></div><div class="actions"><a class="btn btn-primary" href="/Payments/Pay">+ تحصيل / سداد</a><a class="btn btn-outline-primary" href="/Expenses/Create">+ مصروف</a></div></div>
 <partial name="_ScreenContext" model='@(new string[]{"الحسابات الحالية","المستحقات هنا قبل خصم الأرصدة الدائنة؛ كشف الطرف يحتفظ بالدليل التاريخي لكل حركة."})'/>
+<partial name="_ExportButton" model='@("Report|type=Balances")'/>
 
 <div class="ledger-account-workspace"><aside class="ledger-account-summary" aria-label="موقف الحسابات"><div class="metrics"><div class="metric">لينا<strong>@Model.Receivables.ToDisplayNumber() <small>ج.م</small></strong><small>مستحق على العملاء، قبل خصم الأرصدة الدائنة</small></div><div class="metric">علينا<strong>@Model.Payables.ToDisplayNumber() <small>ج.م</small></strong><small>مستحق للموردين، قبل خصم الأرصدة الدائنة</small></div><a class="metric" href="/Cheques">شيكات قريبة ومتأخرة<strong>@Model.Cheques.Count</strong></a><a class="metric" href="/Expenses">مصروفات الشهر<strong>@Model.MonthExpenses.ToDisplayNumber() <small>ج.م</small></strong></a></div>
 </aside><section class="ledger-account-register" aria-label="حسابات الأطراف"><partial name="_AccountsNav"/>

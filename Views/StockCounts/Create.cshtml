@@ -1,0 +1,19 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model CreateStockCountViewModel
+@{ViewData["Title"]="جرد جديد";}
+<section class="ledger-page ledger-entry" data-screen="StockCounts/Create">
+<div class="page-heading"><div><h1>جرد جديد</h1></div></div>
+<p class="notice">يُنشئ الجرد لقطة لرصيد كل دفعة بها مخزون حتى تاريخ الجرد. أي حركة على دفعة بعد اللقطة تتطلب إعادة عدّها قبل الترحيل.</p>
+<form method="post" class="panel ledger-entry-form">
+<div asp-validation-summary="All" role="alert"></div>
+<input asp-for="RequestKey" type="hidden"/>
+<div class="ledger-field"><label asp-for="Date">تاريخ الجرد</label><input asp-for="Date" type="date" class="form-control" required/></div>
+<h2 class="ledger-group-title">النطاق (اختياري)</h2>
+<div class="ledger-field"><label asp-for="ItemId">مادة واحدة</label>
+<input type="search" data-filter-select="ItemId" class="form-control mb-2" placeholder="ابحث عن المادة" aria-label="ابحث عن المادة"/>
+<select asp-for="ItemId" class="form-select"><option value="">كل المواد</option>@foreach(Item i in ViewBag.Items){<option value="@i.Id">@i.Name — @Labels.Name(i.Stage) (@i.Code)</option>}</select></div>
+<div class="ledger-field"><label asp-for="Stage">المرحلة</label><select asp-for="Stage" class="form-select"><option value="">كل المراحل</option>@foreach(var s in Enum.GetValues<MaterialStage>()){<option value="@s">@Labels.Name(s)</option>}</select></div>
+<div class="ledger-field"><label asp-for="Notes">ملاحظات</label><textarea asp-for="Notes" class="form-control" maxlength="1000"></textarea></div>
+<div class="form-footer"><button class="btn btn-primary btn-lg">إنشاء الجرد وبدء العد</button><a asp-action="Index">رجوع</a></div>
+</form>
+</section>

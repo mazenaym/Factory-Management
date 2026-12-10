@@ -3,6 +3,7 @@
 <section class="ledger-page ledger-payroll" data-screen="Payroll/Index">
 <div class="page-heading"><div><h1>الأجور</h1></div></div>
 <partial name="_ScreenContext" model='@(new string[]{"مراجعة أجور الفترة","راجع الحضور والخصومات والصافي في المسودة، ثم الاعتماد، ثم تأكيد الدفع كخطوة مستقلة."})'/>
+<partial name="_ExportButton" model='@("Report|type=Payroll")'/>
 <a asp-action="Create" class="btn btn-primary mb-3">تسجيل جديد</a><section class="panel" aria-label="فترات الأجور"><h2>فترات الأجور وحالة الاعتماد</h2>@foreach(var p in Model){<p class="ledger-output-row"><a asp-action="Details" asp-route-id="@p.Id">@p.Number</a> · @p.Start — @p.End · @Labels.Name(p.Status) · @p.Lines.Sum(x=>x.Net).ToDisplayNumber() ج.م</p>}@if(Model.Count==0){<p class="empty-state">لا توجد فترات أجور مسجلة. ابدأ بفترة للمراجعة من الزر أعلاه.</p>}</section><partial name="_Pagination"/>
 
 </section>

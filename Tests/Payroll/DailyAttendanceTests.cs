@@ -39,5 +39,15 @@ public static class DailyAttendanceTests
         await service.Create(new RecordAttendanceViewModel { Date = next, WorkerId = existingWorker.Id, AttendanceStatus = AttendanceStatus.Absent });
         await service.CreateDay(new DailyAttendanceViewModel { Date = next, Rows = [new() { WorkerId = newWorker.Id, Status = AttendanceStatus.Present }] });
         check(await db.Set<Attendance>().CountAsync(x => x.Date == next) == 2 && await db.Set<Attendance>().AnyAsync(x => x.Date == next && x.WorkerId == existingWorker.Id && x.Status == AttendanceStatus.Absent), "daily roster preserves previously recorded workers");
+        var leaveDay = next.AddDays(1);
+        await service.CreateDay(new DailyAttendanceViewModel { Date = leaveDay, Rows = [
+            new() { WorkerId = existingWorker.Id, Status = AttendanceStatus.PaidLeave },
+            new() { WorkerId = newWorker.Id, Status = null }] });
+        check(await db.Set<Attendance>().CountAsync(x => x.Date == leaveDay) == 1, "daily roster skips workers without a selected status");
+        check(await db.Set<Attendance>().AnyAsync(x => x.Date == leaveDay && x.WorkerId == existingWorker.Id && x.DayFraction == 1), "paid leave counts as a full paid day");
+        var lateDay = leaveDay.AddDays(1);
+        await service.CreateDay(new DailyAttendanceViewModel { Date = lateDay, Rows = [new() { WorkerId = newWorker.Id, Status = AttendanceStatus.Present, LateHours = 1, LateMinutes = 15, Deduction = 30, Shift = "A" }] });
+        check(await db.Set<Attendance>().AnyAsync(x => x.Date == lateDay && x.LateMinutes == 75 && x.Deduction == 30 && x.Shift == "A"), "daily roster stores delay, deduction and shift");
+        await reject(() => service.CreateDay(new DailyAttendanceViewModel { Date = lateDay.AddDays(1), Rows = [new() { WorkerId = newWorker.Id, Status = AttendanceStatus.Present, Deduction = -5 }] }), "daily roster rejects a negative deduction");
     }
 }

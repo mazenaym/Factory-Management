@@ -1,0 +1,17 @@
+@using PlasticFactoryManagement.ViewModels.Inventory
+@model ThresholdGridViewModel
+@{ViewData["Title"]="حدود المخزون";}
+<section class="ledger-page ledger-entry" data-screen="StockAlerts/Thresholds">
+<div class="page-heading"><div><h1>حدود المخزون وإعادة الطلب</h1><p class="muted">الحد الأدنى ≤ كمية إعادة الطلب. اترك الخانة فارغة لإلغاء التنبيه. القيم بالكيلو (ثلاث منازل).</p></div><a class="btn btn-light" href="/StockAlerts">نواقص المخزون</a></div>
+<form method="get" class="toolbar"><input name="q" value="@Model.Query" class="form-control" placeholder="اسم المادة أو الكود"/><button class="btn btn-light">بحث</button></form>
+<form method="post"><input type="hidden" name="q" value="@Model.Query"/><input type="hidden" name="page" value="@Model.Page"/>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>المادة</th><th>المرحلة</th><th>المتاح كجم</th><th>الحد الأدنى كجم</th><th>إعادة الطلب كجم</th></tr></thead><tbody>
+@for(var i=0;i<Model.Rows.Count;i++){var r=Model.Rows[i];var d=Model.Display[i];
+<tr><td>@d.Name <small>@d.Code</small><input type="hidden" name="rows[@i].ItemId" value="@r.ItemId"/><input type="hidden" name="rows[@i].OriginalRowVersion" value="@r.OriginalRowVersion"/></td><td>@Labels.Name(d.Stage)</td><td>@d.CurrentKg.ToDisplayNumber()</td>
+<td><input name="rows[@i].MinStockKg" value="@(r.MinStockKg?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))" type="number" min="0" max="999999999" step=".001" inputmode="decimal" class="form-control" aria-label="الحد الأدنى @d.Name"/></td>
+<td><input name="rows[@i].ReorderKg" value="@(r.ReorderKg?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))" type="number" min="0" max="999999999" step=".001" inputmode="decimal" class="form-control" aria-label="إعادة الطلب @d.Name"/></td></tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="5" class="empty-state">لا توجد مواد نشطة مطابقة.</td></tr>}
+</tbody></table></div>
+@if(Model.Rows.Count>0){<div class="form-footer"><button class="btn btn-primary btn-lg">حفظ حدود هذه الصفحة</button></div>}
+</form><partial name="_Pagination"/>
+</section>

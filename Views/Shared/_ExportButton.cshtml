@@ -1,0 +1,15 @@
+@* TASK-058: "تصدير Excel". Model = "Action" or "Action|key=value&key=value". The current query string (the screen's filters) is forwarded; paging is not. *@
+@model string
+@{
+    var parts = Model.Split('|', 2);
+    var fixedQuery = parts.Length > 1 ? System.Web.HttpUtility.ParseQueryString(parts[1]) : new System.Collections.Specialized.NameValueCollection();
+    var pairs = new List<string>();
+    foreach (string? key in fixedQuery.AllKeys) if (key != null) pairs.Add(System.Net.WebUtility.UrlEncode(key) + "=" + System.Net.WebUtility.UrlEncode(fixedQuery[key]));
+    var skip = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "page", "focusId", "__RequestVerificationToken" };
+    foreach (var item in Context.Request.Query)
+    {
+        if (skip.Contains(item.Key) || fixedQuery.AllKeys.Contains(item.Key, StringComparer.OrdinalIgnoreCase)) continue;
+        foreach (var value in item.Value) if (!string.IsNullOrEmpty(value)) pairs.Add(System.Net.WebUtility.UrlEncode(item.Key) + "=" + System.Net.WebUtility.UrlEncode(value));
+    }
+}
+<div class="export-bar no-print"><a class="btn btn-outline-primary" href="/Export/@parts[0]@(pairs.Count > 0 ? "?" + string.Join("&", pairs) : "")" data-export-excel>تصدير Excel</a> <small class="muted">يشمل كل الصفوف المطابقة للمرشحات الحالية (حتى @PlasticFactoryManagement.Services.ExportService.Cap.ToString("N0") صف) وليس الصفحة الحالية فقط.</small></div>
